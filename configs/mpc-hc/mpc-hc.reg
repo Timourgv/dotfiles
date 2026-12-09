@@ -659,7 +659,6 @@ Windows Registry Editor Version 5.00
 "BlockVSFilter"=dword:00000001
 "EnableWorkerThreadForOpening"=dword:00000001
 "ReportFailedPins"=dword:00000001
-"DVDPath"="D:\\Torrents\\Point Break (2015) DVD5\\VIDEO_TS"
 "UseDVDPath"=dword:00000000
 "MenuLang"=dword:00000000
 "AudioLang"=dword:00000000

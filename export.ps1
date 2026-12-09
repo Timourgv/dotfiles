@@ -86,6 +86,7 @@ foreach ($k in $regKeys.Keys) {
             }
             if (-not $keep) { continue }
             if ($line -match '^"Name') { continue }                          # favorite entries
+            if ($line -match '^"(DVDPath|SnapshotPath)"=') { continue }   # media folder paths
             if ($line.Contains('C:\\Users\\')) { continue }             # user paths (any username)
             if ($line -match 'OpenSubtitles|SubtitlesProviders') { continue } # login/credential
             $line
