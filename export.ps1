@@ -41,7 +41,7 @@ Copy-IntoRepo "$HOME\Documents\PowerShell\powershell.config.json" 'configs/power
 Copy-IntoRepo "$HOME\Documents\PowerShell\install-wt-schemes.ps1" 'configs/install-wt-schemes.ps1'
 
 # oh-my-posh: fallback theme + the custom themes pack
-Copy-IntoRepo 'D:\Backup\catppuccin.omp.json' 'configs/catppuccin.omp.json'
+Copy-IntoRepo "$HOME\Documents\PowerShell\themes\catppuccin.omp.json" 'configs/catppuccin.omp.json'
 New-Item "$dst\themes" -ItemType Directory -Force | Out-Null
 if (Test-Path "$HOME\Documents\PowerShell\themes") {
     Get-ChildItem "$HOME\Documents\PowerShell\themes" -Filter 'catppuccin_*.omp.json' |

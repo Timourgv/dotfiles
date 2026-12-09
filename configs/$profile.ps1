@@ -8,7 +8,7 @@
 $ompCache = "$env:TEMP\omp_cache.ps1"
 # Active oh-my-posh theme: the remembered choice from 'theme <name>', else the default
 $themePrefFile = "$HOME\Documents\PowerShell\.posh-theme"
-$ompConfig     = 'D:\Backup\catppuccin.omp.json'
+$ompConfig     = "$HOME\Documents\PowerShell\themes\catppuccin.omp.json"
 if (Test-Path $themePrefFile) {
     $savedTheme = (Get-Content $themePrefFile -Raw).Trim()
     if ($savedTheme -and (Test-Path $savedTheme)) { $ompConfig = $savedTheme }
@@ -684,7 +684,8 @@ function Set-PoshTheme {
     .DESCRIPTION
     'theme' lists available themes; 'theme <name>' applies one immediately,
     no reload needed, and new shells keep using it.
-    Themes are searched in D:\Backup first, then the built-in oh-my-posh theme pack.
+    Themes are searched in the local themes pack (~\Documents\PowerShell\themes),
+    then the built-in oh-my-posh theme pack.
     .EXAMPLE
     theme catppuccin
     #>
@@ -692,7 +693,7 @@ function Set-PoshTheme {
         [ArgumentCompleter({
             param($commandName, $parameterName, $wordToComplete)
             # Complete theme names from the same folders Set-PoshTheme searches
-            $themeDirs = @('D:\Backup', "$HOME\Documents\PowerShell\themes")
+            $themeDirs = @("$HOME\Documents\PowerShell\themes")
             if ($env:POSH_THEMES_PATH -and (Test-Path $env:POSH_THEMES_PATH)) { $themeDirs += $env:POSH_THEMES_PATH }
             $typed = $wordToComplete -replace '\.omp\.json$','' -replace '\.omp$','' -replace '\.json$',''
             $themeDirs | ForEach-Object {
@@ -717,7 +718,7 @@ function Set-PoshTheme {
 
     # Candidate theme folders: the current config's folder, then the local themes
     # pack (~\Documents\PowerShell\themes), then the built-in oh-my-posh pack
-    $themeDirs = @('D:\Backup', "$HOME\Documents\PowerShell\themes")
+    $themeDirs = @("$HOME\Documents\PowerShell\themes")
     if ($env:POSH_THEMES_PATH -and (Test-Path $env:POSH_THEMES_PATH)) { $themeDirs += $env:POSH_THEMES_PATH }
 
     if (-not $Name) {

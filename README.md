@@ -53,7 +53,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/powershell.config.json` | `~\Documents\PowerShell\powershell.config.json` (ExecutionPolicy RemoteSigned) |
 | `configs/WindowsTerminal.settings.json` | Windows Terminal `settings.json` (kept unless `-ResetWt`; backup made as `.bak`) |
 | `configs/install-wt-schemes.ps1` | Windows Terminal Catppuccin color schemes |
-| `configs/catppuccin.omp.json` | `D:\Backup\catppuccin.omp.json` (prompt theme fallback) |
+| `configs/catppuccin.omp.json` | `~\Documents\PowerShell\themes\catppuccin.omp.json` (prompt theme fallback) |
 | `configs/.gitconfig` | `~\.gitconfig` |
 | `configs/fastfetch.config.jsonc` | `~\.config\fastfetch\config.jsonc` |
 | `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
@@ -119,7 +119,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 ## Quirks worth knowing
 
 - **Scoop refuses admin.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
-- **D:\Backup fallback.** The profile looks for `D:\Backup\catppuccin.omp.json`; on machines without D: the themes pack covers it.
+- **Portable theme fallback.** The fallback theme lives in `~\Documents\PowerShell\themes\` next to the theme pack, so nothing depends on a specific drive letter (this used to be `D:\Backup\`).
 - **Windows Terminal schemes** are injected into the existing `settings.json` by `configs/install-wt-schemes.ps1`, so they survive Terminal updates; the full settings file is only applied with `-ResetWt` (a `.bak` is made first).
 - **Close Firefox before restoring** its profile files; install.ps1 warns and skips if Firefox is running. A `.bak` of each overwritten file is made in the profile folder.
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.

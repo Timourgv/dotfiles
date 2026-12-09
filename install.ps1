@@ -151,13 +151,8 @@ if (Test-Path $themeFile) {
     Write-Warning "Prompt theme '$PromptTheme' not found in themes\; the profile fallback will be used."
 }
 
-# Fallback theme path hardcoded in the profile
-if (Test-Path 'D:\') {
-    New-Item 'D:\Backup' -ItemType Directory -Force | Out-Null
-    Copy-Item "$src\configs\catppuccin.omp.json" 'D:\Backup\catppuccin.omp.json' -Force
-} else {
-    Write-Warning "No D: drive - skipped D:\Backup\catppuccin.omp.json (the themes\ pack covers it)."
-}
+# Fallback theme: kept with the theme pack, so no drive letter is hardcoded
+Copy-Item "$src\configs\catppuccin.omp.json" "$psDir\themes\catppuccin.omp.json" -Force
 
 Write-Host "==> git config" -ForegroundColor Cyan
 Copy-Item "$src\configs\.gitconfig" "$HOME\.gitconfig" -Force
