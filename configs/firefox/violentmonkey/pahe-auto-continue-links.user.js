@@ -1912,3 +1912,1204 @@ domains.add(["exeygo.com", "exe-links.com", "exe-urls.com", "exego.app", "exnion
             const res = await net.post(url, formData);
 
             const shortlink = sessionStorage.getItem("acs-shortlink");
+            const destination = new URL(res.url);
+
+            // console.log("shortlink=", shortlink);
+            // console.log("destination=", destination);
+
+            bypass.save(shortlink, destination.href);
+        });
+    },
+    continue() {
+        el.click("#free-submit-form #submit-button:not([disabled])");
+        el.click(captcha.turnstile("#submit-button:not([disabled])"));
+        el.click("#submit-button:not([disabled])");
+    },
+    patcher() {
+        hook.trap(win, "vhit.detectAdblock", () => false);
+        hook.apply(win.JSON, "stringify", ({ call }) => {
+            const result = call();
+            if (!result.includes("network_control_blocked")) return call();
+        });
+    },
+});
+
+domains.add(["cuttty.com", "cety.app", "cutlink.net", "cutnet.net", "cuttlinks.com"], {
+    shortlink: bypass.SLUG_PATTERN,
+    gate: /^\/go\/[A-Za-z0-9_-]{3,}$/,
+    cache() {
+        if (this.shortlink.test(location.pathname + location.search)) {
+            bypass.cache(location.href);
+            sessionStorage.setItem("acs-shortlink", location.href);
+        }
+
+        navigation.addEventListener("navigate", async event => {
+            const { formData, destination: { url } } = event;
+            const token = formData?.get("_token");
+            if (!token || !url.includes("/go/")) return;
+
+            event.preventDefault();
+
+            const res = await net.post(url, formData);
+
+            const shortlink = sessionStorage.getItem("acs-shortlink");
+            const destination = new URL(res.url);
+
+            // console.log("shortlink=", shortlink);
+            // console.log("destination=", destination);
+
+            bypass.save(shortlink, destination.href);
+        });
+    },
+    continue() {
+        el.click("#submit-button:not([disabled])", { limit: 2, wait: 500 });
+    },
+    patcher() {
+        hook.trap(win, "vhit.detectAdblock", () => false);
+        hook.apply(win.JSON, "stringify", ({ call }) => {
+            const result = call();
+            if (!result.includes("network_control_blocked")) return call();
+        });
+    },
+});
+
+domains.add(["boost.ink", "bst.gg"], {
+    async continue() {
+        const { data } = await net.request(location.href);
+        const match = /unlock.js.+[a-z]+="([^"]+)"/.exec(data);
+        if (!match) return;
+
+        const target = safe.url(atob(match[1]));
+        if (target) location.assign(target);
+    },
+});
+
+domains.add(["invest.datapendidikan.com", "crm.urlwebsite.com", "go.fakta.id"], {
+    patcher() {
+        const AD_SELECTORS = ".adsbox, .pub_300x250, .ad-banner, .ad-unit, .text-ad, .adsbygoogle, .ad-placement, .textads, .banner-ads, #adsense";
+        const isAd = (node) => node.matches(AD_SELECTORS);
+
+        el.hide(".crumb, .post-title, .post-meta, .share, figure, .toc, .site-footer, .side, .section-title, h1");
+        hook.mask(AD_SELECTORS, { styles: { display: "block", visibility: "visible" } });
+
+        hook.getter(win.HTMLElement.prototype, "offsetParent", (getter, self) => {
+            return isAd(self) ? document.body : getter();
+        });
+        hook.getter(win.HTMLElement.prototype, "offsetHeight", (getter, self) => {
+            return isAd(self) ? 1 : getter();
+        });
+        hook.getter(win.HTMLElement.prototype, "offsetWidth", (getter, self) => {
+            return isAd(self) ? 1 : getter();
+        });
+        hook.setter(win.HTMLImageElement.prototype, "src", (value, setter, self) => {
+            self.onerror = undefined;
+            self.onload();
+        });
+    },
+    continue() {
+        el.click("#go-btn:not([disabled])");
+        el.click("#step-top .step-btn:not([disabled])");
+        el.click("#step-bottom .step-btn:not([disabled])", { limit: 2 });
+    },
+});
+
+domains.add(["xut.io", "textfrog.com", "eduify.app", "gamescrate.app"], generics.getLink, {
+    continue() {
+        el.click("#sl-primary:not([disabled])", { match: { visible: true } });
+    },
+});
+
+domains.add(["fc-lc.xyz", "oii.io"], {
+    patcher() {
+        hook.constant(win, "AdscoreInit", () => { });
+    },
+    async continue() {
+        el.click(captcha.hcaptcha("button#hCaptchaShortlink"));
+        el.click(captcha.turnstile("button#submitBtn"));
+
+        setInterval(() => document.dispatchEvent(new MouseEvent("mousemove")), 100);
+    },
+});
+
+domains.add(["premium.hairmova.com", "product.hairmova.com", "business.hairmova.com"], {
+    patcher() {
+        el.hide(".single-content > :not(div), #masthead, .post-navigation, .entry-related, #comments, footer");
+    },
+    continue() {
+        el.scroll("#safegate-wait1").done.then(async () => {
+            await safe.sleep(1000);
+            el.scroll("#safegate-wait1");
+        });
+        el.click("#safegate-proceed-btn", { match: { visible: true } });
+        el.click("#safegate-go", { match: { visible: true } });
+
+        dom.watch("#safegate-reveal-overlay > div > div > span", node => {
+            storage.global().set("no-bots-allowed", node.textContent.trim());
+            window.close();
+        });
+    },
+});
+
+domains.add("pahe.ink", generics.antiAdbCore, generics.pahe);
+
+domains.add("linegee.net", generics.antiAdbCore, generics.pahe, {
+    shortlink: bypass.SLUG_PATTERN,
+    cache() {
+        if (this.shortlink.test(location.pathname + location.search)) {
+            bypass.cache(location.href);
+            sessionStorage.setItem("acs-shortlink", location.href);
+        }
+
+        const shortlink = sessionStorage.getItem("acs-shortlink");
+        if (shortlink) bypass.listener(shortlink);
+    },
+    continue() {
+        el.click(".btn-primary", { wait: 4000 });
+    },
+});
+
+domains.add("pahe.plus", generics.antiAdbCore, generics.pahe, {
+    shortlink: bypass.SLUG_PATTERN,
+    patcher() {
+        el.hide(".banner, body > [style*='fixed'], html > div");
+    },
+    continue() {
+        el.click(captcha.hcaptcha("#invisibleCaptchaShortlink:not([disabled])"), { event: { bubbles: false } });
+        el.follow(".get-link[href^='https://']:not(.disabled)");
+    },
+});
+
+domains.add("intercelestial.com", generics.antiAdbCore, generics.pahe, {
+    shortlink: /^\/\?ht=[a-zA-Z0-9%]+$/,
+    async cache() {
+        if (this.shortlink.test(location.pathname + location.search)) {
+            bypass.cache(location.href);
+            sessionStorage.setItem("acs-shortlink", location.href);
+        }
+
+        const xxc = await dom.find("#xxc[href]");
+        const shortlink = sessionStorage.getItem("acs-shortlink");
+        if (xxc && shortlink) {
+            window.stop();
+            bypass.save(shortlink, xxc.href);
+        }
+    },
+    continue() {
+        el.click(".myButton", { limit: 3, event: { bubbles: false } });
+    },
+    patcher() {
+        hook.apply(win, "open", () => { });
+        hook.constant(win, "LLct", "1");
+        hook.getter(win, "LLpd", () => Date.now() - 284);
+
+        el.hide(`.right-sidebar.penci_sidebar.container, .penci-home-popular-posts.container, p, ul, li, [href*="s0-greate"], #sidebar, .post-pagination, .single-breadcrumb.penci-breadcrumb.container, .penci-move-title-above.post-image, #footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption, #target.pk-page-ready > #sales-banner, html > div`);
+    },
+});
+
+domains.add("vexfile.com", {
+    continue() {
+        el.follow(".generate-link[href]:not(.blocked)");
+    },
+});
+
+domains.add("filespayouts.com", generics.haste({ text: "tick" }), {
+    continue() {
+        el.click("#method_free");
+        el.click(captcha.turnstile("#downloadbtn"));
+    },
+});
+
+domains.add("modsfire.com", generics.haste(), {
+    continue() { el.click(".download-button"); },
+});
+
+domains.add("www.file-upload.org", {
+    continue() {
+        el.click("button[name='method_free']");
+        el.click(captcha.hcaptcha("#downloadbtn:not([disabled])"));
+    },
+});
+
+domains.add("upfilesgo.com", {
+    continue() {
+        el.click("#link-button-free:not([disabled])");
+        el.click(captcha.turnstile("#file-captcha #link-button:not([disabled])"));
+        el.click(".get-link:not(.disabled, [disabled])");
+    },
+    patcher() {
+        hook.trap(win, "vhit.detectAdblock", () => false);
+        hook.apply(win.JSON, "stringify", ({ call }) => {
+            const result = call();
+            if (!result.includes("network_control_blocked")) return call();
+        });
+    },
+});
+
+domains.add("safefileku.com", generics.haste(), {
+    continue() {
+        el.click(captcha.turnstile("button[type='submit']"));
+    },
+});
+
+domains.add("uploadrar.com", {
+    continue() {
+        el.click("button[name='method_free']");
+        el.click("#downloadbtn:not([disabled])");
+        el.click("a.btn-primary.active[href]");
+    },
+});
+
+domains.add("shrinkme.click", generics.getLink, {
+    shortlink: bypass.SLUG_PATTERN,
+    continue() {
+        el.click(captcha.turnstile(":is(#invisibleCaptchaShortlink, .btn-captcha):not([disabled])"));
+    },
+});
+
+domains.add(["themezon.net", "themepluginblog.com"], generics.visible, {
+    continue() {
+        el.click("#smg-spot-header #j-start", { wait: 1000 });
+        el.click("#j-next:not([disabled])");
+        el.click("#smg-spot-end #j-start", { wait: 1000 });
+    },
+    patcher() {
+        el.hide("nav, header, .entry > :not(#smg-spot-end), .feat, aside, .author-box, .related, footer, .share-in");
+        el.remove("#j-adblock");
+
+        hook.apply(win.Element.prototype, "getAttribute", ({ args: [name], call }) => {
+            return name === "data-adblock" ? undefined : call();
+        });
+    },
+});
+
+domains.add("en.mrproblogger.com", generics.getLink, { shortlink: bypass.SLUG_PATTERN });
+
+domains.add(["horrorpay.online", "icutlink.com"], generics.getLink);
+
+domains.add("aradmag.online", generics.haste(), {
+    continue() {
+        el.click("[id^='ow_step']:last-of-type button");
+        el.click("#offerContinueBtn");
+        el.click("#continueBtn:not([disabled])");
+    },
+    patcher() {
+        hook.apply(win, "open", () => { });
+    },
+});
+
+domains.add("uploady.io", {
+    continue() {
+        el.click("#free_dwn");
+        el.click("#downloadbtn");
+    },
+});
+
+domains.add("apkadmin.com", {
+    continue() {
+        el.click("#downloadbtn");
+    },
+});
+
+domains.add("www.up-4ever.net", {
+    continue() {
+        el.click(`button[name="method_free"]`);
+        el.click("#downloadbtn.is-ready");
+        el.follow("a#dl2btn[href]");
+    },
+    patcher() {
+        el.remove("#u4ab_modal");
+    },
+});
+
+domains.add("cloud.unblockedgames.world", {
+    continue() {
+        el.click("a[onclick]", { match: { text: "Start Verification" } });
+        el.click("#verify_button2");
+        el.click("#verify_button");
+
+        el.follow("#two_steps_btn[href]");
+    },
+});
+
+domains.add("jobzhub.store", {
+    continue() {
+        el.click("#next", { match: { visible: true } });
+        el.click("#scroll", { match: { visible: true } });
+        el.click("#glink", { match: { visible: true } });
+        el.click(captcha.turnstile("#surl:not(.disabled)"));
+    },
+});
+
+domains.add("aknewz.xyz", {
+    continue() {
+        el.click("#next");
+        el.click("#scroll:not(.hidden)", { limit: 2 });
+        el.click(captcha.turnstile("#surl"));
+    },
+});
+
+domains.add("toolskitpro.net", {
+    continue() {
+        el.remove("div", { match: { css: { position: "fixed" } } });
+        el.click(".show #afterBtn");
+        el.click("#nxt");
+        el.click("#getl");
+    },
+});
+
+domains.add(["lnbz.la", "lnbzi.com"], generics.antiAdbCore, generics.getLink, {
+    shortlink: bypass.SLUG_PATTERN,
+    gate: bypass.GATE_PATTERN,
+    continue() {
+        el.click(captcha.turnstile("button.btn-primary"), { match: { text: "Continue", visible: true }, event: { cancelable: false } });
+        el.click("button.btn-primary", { match: { text: "Get Link", visible: true }, event: { bubbles: false, cancelable: false } });
+    },
+    patcher() {
+        hook.apply(win.Object, "getOwnPropertyDescriptor", ({ args: [obj, prop], call }) => {
+            const desc = call();
+            return prop === "isTrusted" && obj instanceof Event ? { ...desc, get: () => true } : desc;
+        });
+    },
+});
+
+domains.add("avnsgames.com", {
+    continue() {
+        el.click(":has([name='next_page']) #getnewlink");
+        el.click(":not(:has([name='next_page'])) #getnewlink", { wait: 26_000 });
+    },
+});
+
+domains.add("zdrive.to", {
+    continue() {
+        el.click("#freeBtn", { wait: 500 });
+        el.click("#down_1Form button", { match: { visible: true } });
+        el.click("#down_2Form button", { match: { visible: true } });
+        el.click(".btn-download:not(.disabled)");
+    },
+});
+
+domains.add("cloudfam.io", {
+    continue() {
+        el.follow("#btn-clean-continue[href]");
+        el.follow("#cf-btn-free[href]");
+        el.follow("#free-btn[href]");
+        el.follow("#cf-dl-btn[href]");
+    },
+});
+
+domains.add("uiil.ink", {
+    shortlink: bypass.SLUG_PATTERN,
+    continue() {
+        el.click("#form-continue [type='submit']");
+        el.click(captcha.turnstile("#invisibleCaptchaShortlink"));
+        el.click(`#multiLinkBtn:not(.disabled)`);
+    },
+});
+
+domains.add("coinclix.co", {
+    async continue() {
+        el.click("#link-card > #btnVerification");
+        el.follow("#link-card > .btn-primary[href]");
+
+        const linkInstructions = await dom.find("#link-instructions-body");
+        const keys = linkInstructions.querySelectorAll("kbd");
+        const key = keys[keys.length - 1];
+        const url = `https://geekgrove.net/?key=${key.textContent}`;
+
+        GM_openInTab(`https://www.google.com/url?sa=t&source=web&rct=j&url=${encodeURIComponent(url)}&ved=2ahUKEwjS8I_fjaDdAhXqKsAKHQLeD3cQFjAAegQIABAB`, {
+            active: true,
+            insert: true,
+        });
+
+        storage.global().watch("geekgrove-return-key", async (newValue) => {
+            prop.set("#link-card input#verificationCode", { value: newValue });
+            el.click("#link-card button#btnVerification");
+        });
+    },
+});
+
+domains.add("geekgrove.net", {
+    async continue() {
+        const key = new URLSearchParams(location.search).get("key");
+        if (key) {
+            const resp = await fetch("/link/process/", {
+                "method": "POST",
+                "credentials": "include",
+                "headers": { "Content-Type": "application/json" },
+                "referrer": "https://geekgrove.net/",
+                "body": `{"linkInit":"${key}"}`,
+            });
+            const text = await resp.text();
+            const match = /href=\\"([^\\]+)/.exec(text);
+            if (!match) return;
+
+            const target = safe.url(match[1]);
+            if (target) location.assign(target);
+        };
+
+        el.click("#btnLinkStart", { match: { text: "Start" } });
+        el.click("#btnLinkContinue", { wait: 1000, match: { text: "Verify" } });
+        el.click("#btnLinkContinue", { match: { text: "Verify" } });
+        el.click("#btnLpcont", { match: { text: "Continue" } });
+
+        const returnKey = await dom.find("#linkResHeader kbd");
+        storage.global().set("geekgrove-return-key", returnKey.textContent);
+        window.close();
+    },
+    patcher() {
+        hook.constant(win.document, "activeElement", { tagName: "IFRAME" });
+        hook.apply(win.Document.prototype, "hasFocus", () => false);
+        hook.listener({ type: "click", target: { not: "button" } });
+
+        el.remove(".container-fluid:has(h2), body > .row, nav ~ .row, body .▶, .revbid-bottom-container, html > iframe, .▭, body > div:has(#accept-btn), div[style*='z-index']");
+    },
+});
+
+domains.add("www.google.com", {
+    continue() {
+        el.follow("a[href^='https://'], a[href^='/goto?url=']");
+    },
+});
+
+domains.add("toolkit.inshorturl.com", {
+    continue() {
+        el.follow("#lkActions a[href]");
+    },
+});
+
+domains.add("mahitimanch.in", {
+    continue() {
+        el.click("#link");
+        el.click("#linkx");
+        el.follow("#gtelinkbtn[href]");
+    },
+});
+
+domains.add("inshorturl.in", {
+    continue() {
+        el.follow("#ts-get-link[href^='https']");
+    },
+});
+
+domains.add("blog.adlink.click", generics.getLink);
+
+domains.add("bit.ly", {
+    continue() {
+        el.follow(`a#${CSS.escape("action:continue")}`);
+    },
+});
+
+domains.add("adfoc.us", {
+    continue() {
+        el.click(".nv-skip, #showSkip > a");
+    },
+});
+
+domains.add("speedy-links.com", {
+    shortlink: /^\/s\?[A-Za-z0-9_-]{3,}$/,
+    continue() {
+        el.click("[class*='task-list'] > *");
+        el.click("[class*='unlock-btn'].enabled");
+    },
+    patcher() {
+        hook.apply(win, "fetch", async ({ args: [, init], call }) => {
+            if (init?.method === "POST" && typeof init.body === "string") {
+                const body = init.body.replaceAll(/(?<="num_of_tasks":|"max_tasks":)\d+/g, "1");
+                init.body = body;
+            }
+
+            const response = await call();
+            const clone = response.clone();
+            const isJson = response.headers.get("content-type")?.includes("application/json");
+
+            if (isJson) {
+                const json = await clone.json();
+                if (!Array.isArray(json)) return response;
+
+                const tasks = json.filter(t => t.title === "Confirm you are human");
+
+                return Response.json(tasks, {
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: response.headers,
+                });
+            }
+
+            return response;
+        });
+    },
+});
+
+domains.add("nerventualken.com", {
+    continue() {
+        el.click(captcha.turnstile("#go"));
+    },
+});
+
+domains.add("datanodes.to", {
+    continue() {
+        el.click("#method_free:not([disabled])");
+        el.click("[data-dl-free]");
+    },
+});
+
+domains.add("fuckingfast.co", {
+    continue() {
+        el.click(".link-button", { wait: 500 });
+    },
+});
+
+domains.add("filekeeper.net", {
+    continue() {
+        el.click("#download-button");
+    },
+});
+
+domains.add("linkvertise.com", {
+    shortlink: /^\/(?:access\/)?\d+\/\w+$/,
+    continue() {
+        el.follow("a[href]:has(> button)", { match: { text: "Get access" } });
+        el.click("ui-divider + lv-membership-plan-option");
+        el.click(":has(ui-divider + lv-membership-plan-option > div.active) .membership-plan-selection__button button");
+        el.click(".skip-button > *", { limit: 4 });
+        el.click(":not(:has(ui-popover)) .success-card button[data-color='orange']", { wait: 500 });
+        el.click("ui-popover [aria-label='Close']");
+    },
+    patcher() {
+        hook.haste({ factor: 0.05 });
+
+        hook.apply(win.HTMLElement.prototype, "click", ({ self, call }) => {
+            if (self.nodeName === "A" && self.href) location.assign(self.href);
+            return call();
+        });
+    },
+});
+
+domains.add("app.khaddavi.net", {
+    continue() {
+        el.click("button.ready", { limit: 4 });
+    },
+});
+
+domains.add("sfl.gl", {
+    continue() {
+        el.click("button", { match: { text: "OPEN LINK" } });
+    },
+});
+
+domains.add("link4m.net", generics.getLink, {
+    patcher() {
+        el.remove("body > div", { match: { text: "Adblock" } });
+    },
+});
+
+domains.add("gplinks.co", {
+    continue() {
+        el.follow(".gate-btn-skip[href]");
+        el.follow(captcha.turnstile("#captchaButton[href]:not(.disabled)"));
+    },
+});
+
+domains.add("skrresults.com", generics.haste({ factor: 0.01 }), {
+    continue() {
+        el.click("#VerifyBtn", { match: { visible: true } });
+        el.click("#NextBtn", { match: { visible: true } });
+    },
+});
+
+domains.add("rekonise.com", {
+    shortlink: /^\/[A-Za-z0-9_-]{3,}$/,
+    continue() {
+        el.click(".action-button:not([disabled])", { limit: 10 });
+        el.click(":has(.all-done-row) .cta-button:not([disabled])", { wait: 2000 });
+    },
+    patcher() {
+        hook.apply(win, "open", ({ args: [url] }) => {
+            if (!document.querySelector(".all-done-row")) return;
+            location.assign(url);
+        });
+    },
+});
+
+domains.add("safelinkearn.com", {
+    continue() {
+        el.click(".open-btn");
+    },
+});
+
+domains.add("www.mirrored.to", {
+    continue() {
+        el.click(".get_btn");
+        el.follow(".highlight a[href]:has(.get_btn)");
+    },
+});
+
+domains.add("www.nexusmods.com", {
+    continue() {
+        el.click("mod-file-download >>> .nxm-button-secondary-filled-weak");
+    },
+});
+
+domains.add("f95zone.to", {
+    cache() {
+        const params = new URLSearchParams(location.search);
+        const k = params.get("k");
+        if (!k) return;
+
+        const url = `${location.origin}${location.pathname}?k=${k}`;
+        bypass.cache(url);
+        bypass.listener(url);
+    },
+    continue() {
+        el.click(":has([name='w'][value]) .f95dl-go button", { match: { when: () => document.readyState === "complete" } });
+    },
+});
+
+domains.add("online-fix.me", generics.haste(), {
+    shortlink: /^\/ext\/.+$/,
+    continue() {
+        el.click(".dl_content button[onclick]");
+    },
+});
+
+domains.add("anon.to", {
+    continue() {
+        el.follow("a#continue[href]");
+    },
+});
+
+domains.add("devuploads.com", {
+    continue() {
+        el.click("[type='submit'][name='method_free']:not([disabled], [value*='Please wait'])", { wait: 1000, limit: 2 });
+        el.click(".dl-actions button[type='submit']", { wait: 1000 });
+        el.click(".dl-actions button.is-ready", { wait: 1000 });
+        el.click(".dl-actions a[href]", { wait: 1000, match: { text: "Download File" } });
+        el.click(".dl-actions a[href].is-ready", { wait: 1000, match: { text: "Download File" } });
+    },
+    patcher() {
+        el.hide(".dl-promo, .dl-promo-mini, section.card-pad, .signup-band");
+    },
+});
+
+domains.add("datavaults.co", {
+    continue() {
+        el.click("#original");
+        el.click(captcha.recaptcha("#downloadbtn:not([disabled])"));
+    },
+});
+
+domains.add("link.snipcash.com", generics.getLink, {
+    shortlink: bypass.SLUG_PATTERN,
+    continue() {
+        el.click(captcha.recaptcha("#invisibleCaptchaShortlink:not([disabled])"));
+    },
+});
+
+domains.add("fdsite.lat", {
+    continue() {
+        el.click(".dl-card button.btn-primary", { wait: 1000, match: { visible: true } });
+    },
+});
+
+domains.add("topshare.in", {
+    continue() {
+        el.click("#btn-download", { match: { visible: true } });
+    },
+    patcher() {
+        el.hide(".post-content-container, #normal");
+    },
+});
+
+domains.add("dailyuploads.net", generics.haste(), {
+    continue() {
+        el.click(".du-dl-opt.is-free");
+        el.click("#downloadbtn:not([disabled])");
+    },
+});
+
+domains.add("psarips.is", {
+    async cache() {
+        const entry = await dom.find(".entry-inner:has(> .sp-wrap)");
+        const headsNode = entry.querySelectorAll(".sp-head");
+
+        const titles = [...headsNode].filter(head => matcher.node(head, { text: /-(?:PSA|ASP|ETHEL|GRACE)$/m })).map(n => n.textContent.trim()).filter(Boolean);
+        if (titles.length === 0) return;
+
+        const links = await bypass.lookup(titles);
+        for (const link of links) {
+            if (!link.found) continue;
+
+            dom.watch(".sp-head", n => {
+                const downloadIcon = n.nextElementSibling?.querySelector(".fa-download");
+                const body = downloadIcon?.closest(".sp-body");
+                const nodeLinks = link.links.map(l => `<a href="${l}">${l}</a>`).join("<br>");
+                body?.insertAdjacentHTML("afterbegin", `<p>${nodeLinks}</p>`);
+            }, { match: { text: link.title } });
+        }
+    },
+});
+
+domains.add("get-to.link", {
+    async cache() {
+        const { titleNode, pNode } = await dom.finds({
+            titleNode: "#content-box center h2",
+            pNode: "#content-box p:has(a[href][target='_blank'])",
+        });
+
+        const title = titleNode.textContent.trim();
+        const links = [...pNode.querySelectorAll("a[href][target='_blank']")].map(l => l.href);
+
+        bypass.title(title, links);
+    },
+    async continue() {
+        if (!location.pathname.startsWith("/safegate/")) return;
+
+        const fire = (target, type, clientX, clientY) => target.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX, clientY }));
+
+        const drag = (thumb, rail) => {
+            const maxLeft = rail.offsetWidth - thumb.offsetWidth - 4;
+            const rect = thumb.getBoundingClientRect();
+
+            const x = rect.left + (maxLeft - ((Number(thumb.style.left) || 2) - 2)) + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            fire(thumb, "mousedown", rect.left + rect.width / 2, y);
+            fire(thumb, "mousemove", x, y);
+            fire(thumb, "mouseup", x, y);
+        };
+
+        const rail = await dom.find("#sg-track");
+        const thumb = rail.querySelector("#sg-thumb");
+        drag(thumb, rail);
+
+        dom.watch("#sg-code-a", async (node) => {
+            storage.global().set("no-bots-allowed", node.textContent.trim());
+            GM_openInTab("https://no-bots-allowed.org", { active: true, insert: true });
+
+            const { input, button } = await dom.finds({
+                input: "input.sg-input",
+                button: "button.sg-btn",
+            });
+            storage.global().watch("no-bots-allowed", (newValue) => {
+                input.value = newValue;
+                button.click();
+            });
+
+            return { stop: true };
+        });
+    },
+});
+
+domains.add("no-bots-allowed.org", {
+    continue() {
+        const code = storage.global().get("no-bots-allowed");
+
+        dom.watch("input#nba-code", node => {
+            if (!code) return { stop: true };
+            node.value = code;
+        });
+
+        el.click(":has(input#nba-code:not(:placeholder-shown)) .nba-btn");
+    },
+});
+
+domains.add("fileroy.com", {
+    continue() {
+        el.click(".fr-gate-button:not([disabled])");
+        el.click(".download-file-link", { wait: 1000 });
+    },
+});
+
+domains.add("en.thenaukriadda.in", {
+    shortlink: /^\/\?sid=.+$/,
+    cache() {
+        if (this.shortlink.test(location.pathname + location.search)) {
+            bypass.cache(location.href);
+            sessionStorage.setItem("acs-shortlink", location.href);
+        }
+
+        const shortlink = sessionStorage.getItem("acs-shortlink");
+        if (shortlink) bypass.listener(shortlink);
+    },
+    continue() {
+        el.click(".wp-block-button__link", { wait: 500, limit: 10 });
+    },
+});
+
+domains.add("filesyard.com", generics.haste(), {
+    continue() {
+        el.click(".download-button");
+    },
+});
+
+domains.add("www.keeplinks.org", {
+    continue() {
+        el.click("#btnproceedsubmit");
+    },
+});
+
+domains.add("rapidgator.net", {
+    continue() {
+        hook.fire({ type: "click", target: ".free .btn-free, .btn-download" });
+        el.click(captcha.turnstile("#submit-button"));
+        el.click(".btn-download");
+    },
+});
+
+domains.add("flycutlink.com", {
+    continue() {
+        el.click("#form-continue button.btn-primary:not([disabled])");
+        el.click(captcha.hcaptcha("#invisibleCaptchaShortlink:not([disabled])"));
+        el.click(".get-link:not(.disabled)");
+    },
+});
+
+domains.add(["pixq.online", "xdue.online"], {
+    continue() {
+        el.scroll("#wait-cta");
+        el.click(".btn-primary:not([disabled])");
+        el.click("#wait-cta button[type='button']", { wait: 1000 });
+
+        dom.find("#wait-cta p.font-bold").then(async node => {
+            const match = /\d+\s*(?:[+\-*])\s*\d+/.exec(node.textContent);
+            if (!match) return;
+
+            // eslint-disable-next-line sonarjs/code-eval
+            const result = new Function(`return (${match[0]})`)();
+            const input = await dom.find("form input.field");
+            input.value = result;
+
+            el.click("form button[type='submit']");
+        });
+    },
+    patcher() {
+        el.hide("section");
+
+        hook.construct(win, "Promise", ({ args, call }) => {
+            const [executor, ...rest] = args;
+            if (typeof executor !== "function") return call();
+
+            const wrapper = (resolve, reject) => {
+                const resolveMod = (value) => {
+                    if (value === false) return resolve(true);
+                    return resolve(value);
+                };
+                return executor(resolveMod, reject);
+            };
+            return call([wrapper, ...rest]);
+        });
+    },
+});
+
+domains.add("www.sub2get.com", {
+    continue() {
+        el.follow("#butunlock #updateHiddenUnlocks[href]");
+    },
+});
+
+domains.add("www.uploadedpremiumlink.net", {
+    continue() {
+        el.follow(".container a.primary[href]", { match: { text: "GO NEXT STEP" } });
+    },
+});
+
+domains.add(["mtc1.thehiddenatlas.in", "mtc1.questain.com"], {
+    continue() {
+        el.follow("#check-redirect-main-button[data-view-url]", { attr: "data-view-url" });
+    },
+});
+
+domains.add("shortxlinks.com", {
+    continue() {
+        el.handle("a.btn", async () => await safe.sleep(3000) || location.reload(), { match: { text: "Try Again" } });
+        el.follow("a.get-link[href]");
+    },
+});
+
+domains.add(["mtc1.higgsdominorpapk.com", "mtc1.jobyojna.com"], {
+    continue() {
+        el.handle("form#wpsafelink-landing", node => node.submit());
+        el.follow("#wpsafe-link > a[href]");
+    },
+});
+
+domains.add(["echo.cararabic.com", "prime.poetryinurdu.pk", "esladvice.com", "noble.resultlogin.com.bd", "noble.ogrenciyardim.net", "biosjourney.com", "echo.infotipsnet.com"], generics.visible, {
+    continue() {
+        el.click("#sf-go-btn:not([disabled])", { wait: 1000 }).done.then(() => {
+            el.click("#sf-go-btn2:not([disabled])", { limit: 2, scroll: true });
+        });
+        el.click(":has(#redirect-link[style*='display: none']) #sf-go-btn-t:not([disabled])", { wait: 1000 }).done.then(() => {
+            el.click("#sf-go-btn2-t:not([disabled])", { limit: 2, scroll: true });
+        });
+    },
+    patcher() {
+        // Patches from: https://github.com/uBlockOrigin/uAssets/discussions/27472#discussioncomment-12437078
+        cookieStore.set({ name: "adScriptCooldown", value: "1", path: "/" });
+
+        hook.apply(win.Storage.prototype, "setItem", ({ args: [key, value], call }) => {
+            if (/^(?:mustClickAd|viewTask)\d+$/.test(key) && String(value) === "1") return;
+            return call();
+        });
+
+        for (const key of Object.keys(sessionStorage)) {
+            if (/^(?:mustClickAd|viewTask)\d+$/.test(key)) sessionStorage.removeItem(key);
+        }
+
+        el.others("#click, #redirect-link, [class^='btn-'], #captcha-container, #switchCaptcha, [src*='/recaptcha/'], .text-ad, .sflink-verify-box, .sflink-timer-box, #sf-go-btn2, #sf-grp-t form");
+    },
+});
+
+domains.add("shortlink.click", {
+    continue() {
+        el.click("input#gw-human");
+        el.click("#gw-continue:not([disabled])");
+        el.click(".gw-btn-go");
+    },
+});
+
+domains.add("imagec.at", {
+    continue() {
+        el.click("#slg-continue:not([disabled])", { count: 20 });
+    },
+});
+
+domains.add("down.mdiaload.com", generics.antiAdbCore, {
+    continue() {
+        el.click("input[name='method_free'][type='submit']");
+        el.scroll(".download-option-btn");
+
+        dom.find("#countdown", { match: { text: /[\t\n]0[\t\n]+/ } }).then(() => [
+            el.click(captcha.turnstile(".download-option-btn button")),
+        ]);
+
+        el.click("a.btn-dow[href*='/files/']");
+    },
+});
+
+domains.add("linkjust.com", {
+    shortlink: bypass.SLUG_PATTERN,
+    cache() {
+        if (!this.shortlink.test(location.pathname)) return;
+
+        const { origin, pathname } = location;
+        bypass.cache(origin + pathname);
+        bypass.listener(origin + pathname);
+    },
+    continue() {
+        el.follow("#click.btn-success[href]");
+    },
+});
+
+domains.add("primepropertynow.com", {
+    cache() {
+        dom.watch("[id*='final-link-wrapper'][href]", node => {
+            const search = new URLSearchParams(node.search);
+            const article = search.get("GetArticle");
+            if (!article) return;
+
+            const [id] = article.split("~", 1);
+            if (id) bypass.cache(`https://linkjust.com/${id}`);
+        });
+    },
+    continue() {
+        // el.click("button", { match: { text: "Continue without an ad" } });
+        // el.click("#next-timer-btn .btn-success", { match: { visible: true } });
+        // el.click("[id*='mid-nextbutton']", { match: { visible: true } });
+        // el.click("[id*='final-nextbutton']", { match: { visible: true } });
+        el.follow("[id*='final-link-wrapper'][href]");
+    },
+    patcher() {
+        el.hide("#custom-reward-modal, header, aside, p, h1, h2, h3, h4, img, ul, li, ol, .post-nav, .author-box, .bidmatic-container, .entry-footer, footer, .entry-meta, .post-category");
+    },
+});
+
+domains.add("blog.linksflys.com", generics.visible, {
+    continue() {
+        el.click(".get-link[href]:not([href*='javascript'])");
+    },
+    patcher() {
+        el.hide("img, iframe, .link-page-video");
+    },
+});
+
+domains.add("jobs.jobsady.com", generics.haste({ text: "countdownButton" }), {
+    continue() {
+        el.click(captcha.recaptcha("#initialButton"));
+        el.click("#yuidea-snp a.yu-btn.yu-blue[href]", { wait: 1000 });
+    },
+});
+
+domains.add("astrorede.com", {
+    continue() {
+        el.click("#bt", { wait: 500, limit: 10 });
+        el.click("#bt", { match: { text: "CONTINUAR" } });
+    },
+});
+
+domains.add("app.lovemodz.space", generics.haste(), {
+    continue() {
+        el.click("#sl-g1");
+        el.click("#sl-g3", { match: { visible: true } });
+        el.click("#sl-g5", { match: { visible: true } });
+    },
+});
+
+domains.add("alpharede.com", {
+    continue() {
+        el.click("button", { match: { text: "IR PARA O LINK" }, wait: 1000, limit: 10 });
+    },
+});
+
+domains.add(["forumdinheiro.com", "guis2.com", "horoscopeonday.com"], generics.haste(), {
+    continue() {
+        el.scroll("#init", { limit: 10 });
+        el.click("#count", { scroll: true, limit: 10 });
+        el.click("article button:not([disabled])", { limit: 10 });
+    },
+    patcher() {
+        const page = (delay = 1000) => {
+            const undoHidden = hook.constant(document, "hidden", true);
+            const undoVisibility = hook.constant(document, "visibilityState", "hidden");
+
+            win.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+            document.dispatchEvent(new Event("visibilitychange"));
+
+            setTimeout(() => {
+                undoHidden.stop();
+                undoVisibility.stop();
+
+                win.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+                document.dispatchEvent(new Event("visibilitychange"));
+
+            }, delay);
+        };
+
+        setInterval(page, 500);
+        setTimeout(() => location.reload(), 6000);
+
+        el.hide("body > div:not([class])", { match: { text: "bloqueador" } });
+        el.hide("h1, h2, p, div:has(> img), ul, aside, footer, header, input, a, svg, span");
+    },
+});
+
+domains.add(["www.filecrypt.cc", "filecrypt.cc"], {
+    async patcher() {
+        el.hide("html > :not(body), body > :is(iframe, div, img):not(#page)");
+
+        dom.find("form[onsubmit*='CNLPOP']").then(async form => {
+            const match = /'([^']{32})'.+?'([^']{35,})'/.exec(form.getAttribute("onsubmit"));
+            if (!match) return;
+
+            const [, hex, b64] = match;
+            const key = new Uint8Array(hex.match(/.{1,2}/g).map(b => Number.parseInt(b, 16)));
+            const cipher = Uint8Array.from(atob(b64), c => c.codePointAt(0));
+
+            const cryptoKey = await crypto.subtle.importKey(
+                "raw", key, { name: "AES-CBC" }, false, ["decrypt"],
+            );
+            const decryptedBuffer = await crypto.subtle.decrypt(
+                { name: "AES-CBC", iv: key }, cryptoKey, cipher,
+            );
+
+            const plain = new TextDecoder().decode(decryptedBuffer);
+            const clean = plain.split(/[\r\n]+/).map(url => url.replaceAll("\u{0}", "").trim());
+
+            const table = await dom.find("table:has(tr a.download[href])");
+            const trs = table.querySelectorAll("tr:has(a.download[href])");
+            for (const tr of trs) {
+                const hostname = tr.querySelector(".external_link[href]")?.hostname;
+                const anchor = tr.querySelector("a.download[href]");
+                if (!hostname || !anchor) continue;
+
+                const idx = clean.findIndex((u) => u.startsWith(`https://${hostname}`) || u.startsWith(`http://${hostname}`));
+                const target = clean[idx];
+                if (!target) continue;
+
+                clean.splice(idx, 1);
+                anchor.href = target;
+            }
+        });
+    },
+});
+
+domains.add("usersdrive.com", {
+    continue() {
+        el.click(captcha.turnstile("#downloadbtn:not(.disabled)"));
+        el.follow(".btn-download[href]");
+    },
+});
+
+domains.add("nitroflare.com", {
+    patcher() {
+        el.hide("#superbox-overlay, #superbox-wrapper");
+    },
+    continue() {
+        el.click("#slow-download");
+        el.click("#beforeStartTimerBtn", { wait: 1000 });
+    },
+});
+
+domains.add(["megaup.net", "download.megaup.net"], {
+    patcher() {
+        hook.haste();
+    },
+    continue() {
+        el.click(".download-timer .btn--primary");
+        el.click("#btndownload", { wait: 500 });
+    },
+});
+
+domains.add("ddownload.com", generics.visible, {
+    patcher() {
+        el.hide(".dk-pricing, .modern-footer, #dl-promo-card");
+    },
+    continue() {
+        el.click("#downloadbtn:not(.disbled, [disabled])");
+    },
+});
+
+domains.add("fileserve.com", generics.visible, {
+    patcher() {
+        el.hide("#desktop-upsell-container, .comparison-wrapper, .premium-banner");
+        el.hide(".dl-half-left");
+    },
+    continue() {
+        el.click("[name='method_free']");
+        el.click("#btn-start-timer", { wait: 500 });
+        el.click(captcha.hcaptcha("#downloadbtn"));
+        el.follow("a#direct_download_btn[href]");
+    },
+});
+
+domains.add("katfile.co", {
+    continue() {
+        el.click(".kfd-slow", { wait: 1000, limit: 2 });
+        el.click(captcha.turnstile(".downloadbtn"));
+        el.follow("a#dlink[href]");
+    },
+    patcher() {
+        el.hide("#kfPrem, .kf-shorts-promo, .kf-dl2-side");
+    },
+});
+
+domains.add("filestore.me", {
+    continue() {
+        el.click("#method_free[value='Free Download']");
+
+        dom.find("td input.captcha_code").then(async node => {
+            const tdParent = node.closest("td");
+            if (!tdParent) return;
+
+            const captchaCodeNode = tdParent.previousElementSibling;
+            if (!captchaCodeNode) return;
+
+            const spans = [...captchaCodeNode.querySelectorAll("span")];
+            spans.sort((a, b) => parseInt(getComputedStyle(a).paddingLeft) - parseInt(getComputedStyle(b).paddingLeft));
+
+            const captchaCode = spans.map(span => span.textContent).join("");
+            node.value = captchaCode;
+
+            el.click("#downloadbtn:not([disabled])");
+        });
+    },
+});
