@@ -1,5 +1,5 @@
 <h3 align="center">
-  <img src="https://raw.githubusercontent.com/Timourgv/dotfiles/master/assets/banner.svg" alt="dotfiles" width="640"/>
+  <img src="https://raw.githubusercontent.com/Timourgv/dotfiles/master/assets/banner.svg?v=2" alt="dotfiles" width="640"/>
 </h3>
 
 <p align="center">
