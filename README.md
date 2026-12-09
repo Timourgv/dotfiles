@@ -1,87 +1,82 @@
-# dotfiles
+# Timour's dotfiles
 
-My Windows 11 + PowerShell 7 setup: shell profile, terminal, prompt themes, git config, fastfetch, and package exports. Public pieces only: no credentials, no hostnames, no work data.
+One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, and the winget/choco/scoop package exports.
 
-## Fresh install (the easy way)
+```
+dotfiles/
+├── install.ps1   ← run this on a fresh machine
+├── export.ps1   ← run this to sync your live settings back into the repo
+├── README.md
+├── configs/      ← PowerShell profile, Terminal settings, git, fastfetch...
+├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
+└── exports/      ← winget / Chocolatey / Scoop package lists
+```
+
+## Fresh install (elevated-free, self-elevates for Chocolatey)
 
 ```powershell
-# If git is missing on a fresh box:  winget install Git.Git
 git clone https://github.com/Timourgv/dotfiles.git
 cd dotfiles
 .\install.ps1
 ```
 
-`install.ps1` does everything: installs the core tools (PowerShell 7, Windows Terminal, git, oh-my-posh, zoxide, 7-Zip, fastfetch), imports the winget/Chocolatey/Scoop packages, installs the PowerShell modules, restores all configs, applies the Catppuccin color schemes to Windows Terminal, and installs the CaskaydiaCove Nerd Font. Run it from a **non-elevated** PowerShell; only the Chocolatey steps self-elevate.
-
-Useful switches: `-SkipPackages` (configs only), `-SkipTools`, `-ResetWt` (overwrite existing Terminal settings), `-PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'`.
-
-## Update this repo after local changes
-
-From a clone of this repo on the machine you changed:
+Handy switches:
 
 ```powershell
+.\install.ps1 -SkipPackages   # configs only, skip package installs
+.\install.ps1 -ResetWt        # overwrite existing Windows Terminal settings
+.\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
+```
+
+On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
+
+## Day-to-day: sync your settings into the repo
+
+After changing your profile, Terminal settings, installed apps, ...:
+
+```powershell
+cd (git clone path)\dotfiles
 .\export.ps1
 git diff
-git commit -m 'Sync dotfiles'
-git push
+git add -A; git commit -m 'Sync dotfiles'; git push
 ```
 
-`export.ps1` copies the live profile, git config, fastfetch config, Windows Terminal settings, oh-my-posh themes and the WT scheme installer into the repo, and refreshes the winget/Chocolatey/Scoop exports. Use `-NoExports` to skip the package exports.
+## What each file restores
 
-## Contents
+| File | Restore target |
+| --- | --- |
+| `configs/$profile.ps1` | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` (profile + `cmds` cheat sheet) |
+| `configs/powershell.config.json` | `~\Documents\PowerShell\powershell.config.json` (ExecutionPolicy RemoteSigned) |
+| `configs/WindowsTerminal.settings.json` | Windows Terminal `settings.json` (kept unless `-ResetWt`; backup made as `.bak`) |
+| `configs/install-wt-schemes.ps1` | Windows Terminal Catppuccin color schemes |
+| `configs/catppuccin.omp.json` | `D:\Backup\catppuccin.omp.json` (prompt theme fallback) |
+| `configs/.gitconfig` | `~\.gitconfig` |
+| `configs/fastfetch.config.jsonc` | `~\.config\fastfetch\config.jsonc` |
+| `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
+| `exports/winget.json` | `winget import` (apps list) |
+| `exports/ChocolateyList.config` | `choco install` (elevated) |
+| `exports/scoop-packages.json` | `scoop import` |
 
-| File | What it is | Restore target |
-|---|---|---|
-| `$profile.ps1` | PowerShell 7 profile: oh-my-posh prompt with hot-swappable `theme` command, PSReadLine + Catppuccin `$PSStyle`, fastfetch on launch, package aliases (`checkup`, `updateall`, `upchoco`, `upwinget`, `upmods`, `wu`), Google Drive helpers (`gup`, `gls`, `gdc`), gaming/Vanguard/hardware helpers, `cmds` cheat sheet | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` |
-| `themes/catppuccin_*.omp.json` | Custom minimal Catppuccin prompt themes (latte, frappe, macchiato, mocha) for the `theme` switcher | `~\Documents\PowerShell\themes\` |
-| `catppuccin.omp.json` | oh-my-posh fallback theme (profile default when no theme is remembered) | `D:\Backup\catppuccin.omp.json` (path hardcoded in the profile) |
-| `install-wt-schemes.ps1` | Adds the Catppuccin (Latte/Frappe/Macchiato/Mocha) + OLED + Dracula-OLED schemes to Windows Terminal; `-Apply "<scheme>"` switches all profiles | run from the repo, also copied to `~\Documents\PowerShell\` |
-| `powershell.config.json` | PowerShell execution policy (`RemoteSigned`) | `~\Documents\PowerShell\powershell.config.json` |
-| `WindowsTerminal.settings.json` | Windows Terminal: keybindings, CaskaydiaCove Nerd Font Mono, profile defaults | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` |
-| `.gitconfig` | git user (GitHub noreply email), Notepad++ as editor | `~\.gitconfig` |
-| `fastfetch.config.jsonc` | fastfetch system-info layout | `~\.config\fastfetch\config.jsonc` |
-| `winget.json` | WinGet export | `winget import -i winget.json` |
-| `ChocolateyList.config` | Chocolatey export | `choco install ChocolateyList.config -y` |
-| `scoop-packages.json` | Scoop export | `scoop import scoop-packages.json` |
+Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font (installed via oh-my-posh), and the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`).
 
-## Manual restore (without install.ps1)
+## Manual restore (no script)
 
 ```powershell
-# from a fresh clone of this repo
-$src = (Get-Location).Path
-
-# PowerShell 7
-New-Item "$HOME\Documents\PowerShell" -ItemType Directory -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $src '$profile.ps1') "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1" -Force
-Copy-Item "$src\powershell.config.json" "$HOME\Documents\PowerShell\powershell.config.json" -Force
-
-# oh-my-posh themes (custom pack + fallback)
-New-Item "$HOME\Documents\PowerShell\themes" -ItemType Directory -Force | Out-Null
-Copy-Item "$src\themes\*.omp.json" "$HOME\Documents\PowerShell\themes\" -Force
-New-Item "D:\Backup" -ItemType Directory -Force | Out-Null
-Copy-Item "$src\catppuccin.omp.json" "D:\Backup\catppuccin.omp.json" -Force
-
-# git
-Copy-Item "$src\.gitconfig" "$HOME\.gitconfig" -Force
-
-# Windows Terminal (close all Terminal windows first)
+$src = 'C:\path\to\dotfiles'
+Copy-Item -LiteralPath (Join-Path $src 'configs\$profile.ps1') "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1" -Force
+Copy-Item "$src\configs\powershell.config.json" "$HOME\Documents\PowerShell\" -Force
+Copy-Item "$src\configs\.gitconfig" "$HOME\.gitconfig" -Force
+Copy-Item "$src\configs\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force
 $wt = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState"
-Copy-Item "$src\WindowsTerminal.settings.json" "$wt\settings.json" -Force
-& "$src\install-wt-schemes.ps1" -Apply "Catppuccin Frappe"
-
-# fastfetch
-New-Item "$HOME\.config\fastfetch" -ItemType Directory -Force | Out-Null
-Copy-Item "$src\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force
-
-# packages
-winget import -i "$src\winget.json" --accept-package-agreements --accept-source-agreements
-choco install "$src\ChocolateyList.config" -y
-scoop import "$src\scoop-packages.json"
+Copy-Item "$src\configs\WindowsTerminal.settings.json" "$wt\settings.json" -Force
+& "$src\configs\install-wt-schemes.ps1" -Apply 'Catppuccin Frappe'
+winget import -i "$src\exports\winget.json"
+choco install "$src\exports\ChocolateyList.config" -y
+scoop import "$src\exports\scoop-packages.json"
 ```
 
-## Notes
+## Quirks worth knowing
 
-- The `.gitconfig` uses the GitHub noreply email (`55139207+Timourgv@users.noreply.github.com`) so commits do not expose a personal address.
-- The remembered prompt theme lives in `~\Documents\PowerShell\.posh-theme`; switch with `theme <name>` in PowerShell.
-- Profile dependencies (installed by `install.ps1`): PowerShell 7, git, oh-my-posh, fastfetch, zoxide, a Nerd Font (CaskaydiaCove Nerd Font Mono), the Terminal-Icons and Microsoft.WinGet.Client modules, and the scoop/winget/choco package managers.
-- The extra themes in `~\Documents\PowerShell\themes` (atomic, jandedobbeleer, dracula, etc.) are stock oh-my-posh themes, re-downloadable with `oh-my-posh`; only the `catppuccin_*` ones are custom and stored here.
+- **Scoop refuses admin.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
+- **D:\Backup fallback.** The profile looks for `D:\Backup\catppuccin.omp.json`; on machines without D: the themes pack covers it.
+- **Windows Terminal schemes** are injected into the existing `settings.json` by `configs/install-wt-schemes.ps1`, so they survive Terminal updates; the full settings file is only applied with `-ResetWt` (a `.bak` is made first).

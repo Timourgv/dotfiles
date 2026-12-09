@@ -5,6 +5,10 @@
 # Windows Terminal (settings + Catppuccin schemes), git config, fastfetch
 # config, Nerd Font, and the winget/choco/scoop package exports.
 #
+# Repo layout: install.ps1, export.ps1 and README.md at the root; the config
+# payloads live in configs\, prompt themes in themes\, package exports in
+# exports\.
+#
 # Usage (from a NON-elevated PowerShell; the Chocolatey steps self-elevate):
 #   git clone https://github.com/Timourgv/dotfiles.git
 #   cd dotfiles
@@ -78,7 +82,7 @@ if (-not $SkipTools) {
 if (-not $SkipPackages) {
     if (Get-Command winget -ErrorAction SilentlyContinue) {
         Write-Host "`n==> winget import (this installs your apps, may take a while)" -ForegroundColor Cyan
-        winget import -i "$src\winget.json" --accept-package-agreements --accept-source-agreements --ignore-unavailable-installed
+        winget import -i "$src\exports\winget.json" --accept-package-agreements --accept-source-agreements --ignore-unavailable-installed
     }
 
     if (-not (Get-Command choco -ErrorAction SilentlyContinue) -and -not $env:ChocolateyInstall) {
@@ -88,7 +92,7 @@ if (-not $SkipPackages) {
     }
     if (Get-Command choco -ErrorAction SilentlyContinue) {
         Write-Host "`n==> choco install from ChocolateyList.config (elevated)" -ForegroundColor Cyan
-        Invoke-Elevated "choco install `"$src\ChocolateyList.config`" -y" | Out-Null
+        Invoke-Elevated "choco install `"$src\exports\ChocolateyList.config`" -y" | Out-Null
     } else {
         Write-Warning "Chocolatey unavailable - skipping its packages."
     }
@@ -103,7 +107,7 @@ if (-not $SkipPackages) {
         }
         if (Get-Command scoop -ErrorAction SilentlyContinue) {
             Write-Host "`n==> scoop import" -ForegroundColor Cyan
-            scoop import "$src\scoop-packages.json"
+            scoop import "$src\exports\scoop-packages.json"
         }
     }
 }
@@ -125,9 +129,9 @@ $psDir = "$HOME\Documents\PowerShell"
 New-Item $psDir -ItemType Directory -Force | Out-Null
 
 Write-Host "`n==> PowerShell profile + config" -ForegroundColor Cyan
-Copy-Item -LiteralPath (Join-Path $src '$profile.ps1') "$psDir\Microsoft.PowerShell_profile.ps1" -Force
-Copy-Item "$src\powershell.config.json" "$psDir\powershell.config.json" -Force
-Copy-Item "$src\install-wt-schemes.ps1" "$psDir\install-wt-schemes.ps1" -Force
+Copy-Item -LiteralPath (Join-Path $src 'configs\$profile.ps1') "$psDir\Microsoft.PowerShell_profile.ps1" -Force
+Copy-Item "$src\configs\powershell.config.json" "$psDir\powershell.config.json" -Force
+Copy-Item "$src\configs\install-wt-schemes.ps1" "$psDir\install-wt-schemes.ps1" -Force
 
 Write-Host "==> oh-my-posh themes" -ForegroundColor Cyan
 New-Item "$psDir\themes" -ItemType Directory -Force | Out-Null
@@ -145,17 +149,17 @@ if (Test-Path $themeFile) {
 # Fallback theme path hardcoded in the profile
 if (Test-Path 'D:\') {
     New-Item 'D:\Backup' -ItemType Directory -Force | Out-Null
-    Copy-Item "$src\catppuccin.omp.json" 'D:\Backup\catppuccin.omp.json' -Force
+    Copy-Item "$src\configs\catppuccin.omp.json" 'D:\Backup\catppuccin.omp.json' -Force
 } else {
     Write-Warning "No D: drive - skipped D:\Backup\catppuccin.omp.json (the themes\ pack covers it)."
 }
 
 Write-Host "==> git config" -ForegroundColor Cyan
-Copy-Item "$src\.gitconfig" "$HOME\.gitconfig" -Force
+Copy-Item "$src\configs\.gitconfig" "$HOME\.gitconfig" -Force
 
 Write-Host "==> fastfetch config" -ForegroundColor Cyan
 New-Item "$HOME\.config\fastfetch" -ItemType Directory -Force | Out-Null
-Copy-Item "$src\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force
+Copy-Item "$src\configs\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force
 
 # --------------------------------------------------------------------------
 # 5. Windows Terminal: base settings + Catppuccin schemes
@@ -168,14 +172,14 @@ $wtSettings = Join-Path $wt 'settings.json'
 if ($ResetWt -or -not (Test-Path $wtSettings)) {
     Write-Host "==> Windows Terminal settings" -ForegroundColor Cyan
     if (Test-Path $wtSettings) { Copy-Item $wtSettings "$wtSettings.bak" -Force }
-    Copy-Item "$src\WindowsTerminal.settings.json" $wtSettings -Force
+    Copy-Item "$src\configs\WindowsTerminal.settings.json" $wtSettings -Force
 } else {
     Write-Host "==> Windows Terminal: keeping existing settings.json (use -ResetWt to overwrite)" -ForegroundColor Yellow
 }
 
 if (Test-Path $wtSettings) {
     Write-Host "==> Windows Terminal color schemes (applying '$WtScheme')" -ForegroundColor Cyan
-    & "$src\install-wt-schemes.ps1" -Apply $WtScheme
+    & "$src\configs\install-wt-schemes.ps1" -Apply $WtScheme
 }
 
 # --------------------------------------------------------------------------
