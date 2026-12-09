@@ -80,17 +80,6 @@ Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed 
 - `about:addons`/`about:policies` will say "Managed by your organization" - that's this local file, not an actual organization.
 - When you install a **new** extension, `.\export.ps1` warns if it is missing from the policy; add a block with its GUID and `https://addons.mozilla.org/firefox/downloads/latest/<slug>/latest.xpi` to have it restored on fresh machines. The GUIDs/slugs were verified against the AMO API.
 
-Not auto-installable (kept only in the informational list):
-
-- **TwitchNoSub** - GitHub releases only, and the asset filenames carry the version, so there is no stable "latest" URL.
-- **Messenger Dark Theme** - its AMO listing no longer resolves.
-- **Bypass Paywalls Clean** - banned from AMO; the policy points at a pinned version (4.5.0.3) on its git host, so update the URL manually when it goes stale.
-- **MyJDownloader** - installed from the vendor's own stable URL (works, but updates come only from JDownloader).
-- **Violentmonkey userscripts** - Firefox policies cannot inject userscripts; import them from the VM dashboard once (see the table above).
-- Themes, dictionaries and language packs are not covered (many were old/disabled leftovers).
-
-
-
 ## Manual restore (no script)
 
 ```powershell
