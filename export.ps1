@@ -101,8 +101,14 @@ foreach ($k in $regKeys.Keys) {
 $profRoot = "$env:APPDATA\Mozilla\Firefox\Profiles"
 $prof = $null
 if (Test-Path $profRoot) {
+    # prefer the modern .default-release profile; a bare ".default"
+    # folder is often a stale legacy stub (files missing there)
     $prof = Get-ChildItem $profRoot -Directory |
-        Where-Object { $_.Name -match '\.default' } | Select-Object -First 1
+        Where-Object { $_.Name -match '\.default-release' } | Select-Object -First 1
+    if (-not $prof) {
+        $prof = Get-ChildItem $profRoot -Directory |
+            Where-Object { $_.Name -match '\.default' } | Select-Object -First 1
+    }
 }
 if ($prof) {
     Write-Host "`n==> Firefox profile: $($prof.Name)" -ForegroundColor Cyan
