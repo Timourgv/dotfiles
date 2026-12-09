@@ -141,6 +141,21 @@ if ($prof) {
         }
         $list | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $dst 'configs\firefox\extension-list.json')
         Write-Host "  updated: configs/firefox/extension-list.json" -ForegroundColor Green
+        # remind about extensions the auto-install policy doesn't cover yet
+        $polFile = Join-Path $dst 'configs\firefox\policies.json'
+        if (Test-Path $polFile) {
+            $policyIds = (Get-Content $polFile -Raw | ConvertFrom-Json).policies.ExtensionSettings.PSObject.Properties.Name
+            $uncovered = @($list | Where-Object {
+                $_.type -eq 'extension' -and
+                $_.id -notmatch '@mozilla\.(org|com)$' -and
+                $policyIds -notcontains $_.id
+            })
+            if ($uncovered.Count) {
+                Write-Warning "Extensions not in configs/firefox/policies.json (won't auto-install):"
+                foreach ($u in $uncovered) { Write-Host "    $($u.id)  ($($u.name))" -ForegroundColor Yellow }
+                Write-Host "    Add them to policies.json to have install.ps1 deploy them." -ForegroundColor Yellow
+            }
+        }
     }
 } else {
     Write-Host "  skipped: no Firefox profile found" -ForegroundColor Yellow

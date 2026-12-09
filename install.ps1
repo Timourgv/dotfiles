@@ -4,7 +4,9 @@
 # Restores: PowerShell 7 profile + execution policy, oh-my-posh themes,
 # Windows Terminal (settings + Catppuccin schemes), git config, fastfetch
 # config, Nerd Font, the winget/choco/scoop package exports, MPC-HC/madVR
-# settings (HKCU registry) and Firefox profile files (scrubbed).
+# settings (HKCU registry) and Firefox profile files (scrubbed), plus a
+# Firefox enterprise policy that auto-installs the extensions (latest from
+# AMO).
 #
 # Repo layout: install.ps1, export.ps1 and README.md at the root; the config
 # payloads live in configs\, prompt themes in themes\, package exports in
@@ -263,6 +265,43 @@ if (-not $SkipFirefox) {
         if (Test-Path (Join-Path $ffSrc 'violentmonkey')) {
             Write-Host "==> Violentmonkey userscripts: open the VM dashboard (about:addons -> Violentmonkey)" -ForegroundColor Cyan
             Write-Host "    and drag the files from 'configs\firefox\violentmonkey' into its window." -ForegroundColor Cyan
+        }
+
+        # Enterprise policy: auto-install the extensions (latest) from AMO.
+        # Firefox reads <install dir>\distribution\policies.json at startup.
+        $polSrc = Join-Path $ffSrc 'policies.json'
+        if (Test-Path $polSrc) {
+            $ffDir = $null
+            $cv = (Get-ItemProperty 'HKLM:\SOFTWARE\Mozilla\Mozilla Firefox' -Name CurrentVersion -ErrorAction SilentlyContinue).CurrentVersion
+            if ($cv) { $ffDir = (Get-ItemProperty "HKLM:\SOFTWARE\Mozilla\Mozilla Firefox\$cv\Main" -Name 'Install Directory' -ErrorAction SilentlyContinue).'Install Directory' }
+            if (-not $ffDir) {
+                $ffDir = @("$env:ProgramFiles\Mozilla Firefox", "${env:ProgramFiles(x86)}\Mozilla Firefox") |
+                    Where-Object { Test-Path (Join-Path $_ 'firefox.exe') } | Select-Object -First 1
+            }
+            if (-not $ffDir) {
+                $ffCmd = Get-Command firefox -ErrorAction SilentlyContinue
+                if ($ffCmd) { $ffDir = Split-Path $ffCmd.Source }
+            }
+            if ($ffDir -and (Test-Path (Join-Path $ffDir 'firefox.exe'))) {
+                $dist = Join-Path $ffDir 'distribution'
+                Write-Host "`n==> Firefox extension policy (auto-installs your extensions, latest from AMO)" -ForegroundColor Cyan
+                if (Test-IsAdmin) {
+                    New-Item $dist -ItemType Directory -Force | Out-Null
+                    Copy-Item $polSrc (Join-Path $dist 'policies.json') -Force
+                } else {
+                    Invoke-Elevated "New-Item -ItemType Directory -Force -Path '$dist' | Out-Null; Copy-Item -LiteralPath '$polSrc' -Destination '$(Join-Path $dist 'policies.json')' -Force" | Out-Null
+                }
+                if (Test-Path (Join-Path $dist 'policies.json')) {
+                    Write-Host "  installed: $dist\policies.json" -ForegroundColor DarkGray
+                    Write-Host "  Firefox downloads/updates the extensions automatically on next launch." -ForegroundColor DarkGray
+                    Write-Host "  ('Managed by your organization' in about:policies is expected.)" -ForegroundColor DarkGray
+                } else {
+                    Write-Warning "Could not copy policies.json into $dist - approve the UAC prompt, or re-run from an elevated shell."
+                }
+            } else {
+                Write-Host "`n==> Firefox not installed yet - skipped the extension policy." -ForegroundColor DarkGray
+                Write-Host "    Re-run install.ps1 after installing Firefox to deploy it." -ForegroundColor DarkGray
+            }
         }
     } else {
         Write-Host "`n==> No configs\firefox directory - skipping Firefox settings." -ForegroundColor DarkGray

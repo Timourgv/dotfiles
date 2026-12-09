@@ -1,6 +1,6 @@
 # Timour's dotfiles
 
-One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, the winget/choco/scoop package exports, MPC-HC/madVR settings, and Firefox profile files (scrubbed of personal data).
+One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, the winget/choco/scoop package exports, MPC-HC/madVR settings, and Firefox profile files (scrubbed of personal data) with its extensions auto-installing from AMO via an enterprise policy.
 
 ```
 dotfiles/
@@ -9,7 +9,7 @@ dotfiles/
 ├── README.md
 ├── configs/      ← PowerShell profile, Terminal settings, git, fastfetch...
 │   ├── mpc-hc/   ← MPC-HC + madVR + MPC Video Renderer settings (HKCU .reg)
-│   └── firefox/  ← Firefox profile files + Violentmonkey userscripts
+│   └── firefox/  ← Firefox profile files, extension auto-install policy + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
 └── exports/      ← winget / Chocolatey / Scoop package lists
 ```
@@ -62,13 +62,34 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/mpc-hc/mpc_video_renderer.reg` | MPC Video Renderer settings via `reg import` |
 | `configs/firefox/prefs.js` | Firefox profile `prefs.js` (backup `.bak` made; Firefox must be closed) |
 | `configs/firefox/containers.json`, `handlers.json`, `extension-preferences.json` | same files in the default profile |
-| `configs/firefox/extension-list.json` | informational: which extensions were installed (restore them manually) |
+| `configs/firefox/extension-list.json` | informational: snapshot of installed extensions/themes |
+| `configs/firefox/policies.json` | Firefox enterprise policy: auto-installs the extensions (latest from AMO) into `<Firefox install dir>\\distribution\\policies.json` |
 | `configs/firefox/violentmonkey/*.user.js` | Violentmonkey userscripts, manual import via the VM dashboard |
 | `exports/winget.json` | `winget import` (apps list) |
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
 Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font (installed via oh-my-posh), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
+
+## Firefox extensions: automatic install
+
+`configs/firefox/policies.json` is a Firefox [enterprise policy](https://support.mozilla.org/kb/setting-corporate-policies-firefox). install.ps1 copies it to `<Firefox install dir>\distribution\policies.json` (one elevated copy), and from the next launch Firefox installs every listed extension at its **latest AMO version** and keeps it updated like a normal add-on:
+
+- `installation_mode: normal_installed` - you can still disable or remove them; nothing is locked.
+- Extensions already installed from AMO just get picked up by the policy; nothing is reinstalled.
+- `about:addons`/`about:policies` will say "Managed by your organization" - that's this local file, not an actual organization.
+- When you install a **new** extension, `.\export.ps1` warns if it is missing from the policy; add a block with its GUID and `https://addons.mozilla.org/firefox/downloads/latest/<slug>/latest.xpi` to have it restored on fresh machines. The GUIDs/slugs were verified against the AMO API.
+
+Not auto-installable (kept only in the informational list):
+
+- **TwitchNoSub** - GitHub releases only, and the asset filenames carry the version, so there is no stable "latest" URL.
+- **Messenger Dark Theme** - its AMO listing no longer resolves.
+- **Bypass Paywalls Clean** - banned from AMO; the policy points at a pinned version (4.5.0.3) on its git host, so update the URL manually when it goes stale.
+- **MyJDownloader** - installed from the vendor's own stable URL (works, but updates come only from JDownloader).
+- **Violentmonkey userscripts** - Firefox policies cannot inject userscripts; import them from the VM dashboard once (see the table above).
+- Themes, dictionaries and language packs are not covered (many were old/disabled leftovers).
+
+
 
 ## Manual restore (no script)
 
@@ -89,6 +110,9 @@ foreach ($r in Get-ChildItem "$src\configs\mpc-hc" -Filter *.reg) {
 }
 # Firefox (close Firefox first; $prof = default-release profile folder)
 Copy-Item "$src\configs\firefox\prefs.js","$src\configs\firefox\containers.json","$src\configs\firefox\handlers.json","$src\configs\firefox\extension-preferences.json" "$env:APPDATA\Mozilla\Firefox\Profiles\<profile>\" -Force
+# extension auto-install policy (elevated; adjust the path if Firefox lives elsewhere)
+New-Item 'C:\Program Files\Mozilla Firefox\distribution' -ItemType Directory -Force
+Copy-Item "$src\configs\firefox\policies.json" 'C:\Program Files\Mozilla Firefox\distribution\policies.json' -Force
 winget import -i "$src\exports\winget.json"
 choco install "$src\exports\ChocolateyList.config" -y
 scoop import "$src\exports\scoop-packages.json"
@@ -99,7 +123,7 @@ scoop import "$src\exports\scoop-packages.json"
 Nothing personal is meant to live in this repo. `export.ps1` re-applies these rules on every export, but **review the diff before pushing**:
 
 - **MPC-HC** (`configs/mpc-hc/mpc-hc.reg`): the playback history (`MediaHistory`), file favorites (`Favorites\Files`), any `C:\Users\...` paths, media folder paths (`DVDPath`, `SnapshotPath`), and the OpenSubtitles login (`SubtitlesProviders`) are stripped.
-- **Firefox** (`configs/firefox/prefs.js`): all `services.sync.*` and `identity.fxaccounts.*` lines (account identity, device name) and any `C:\Users\...` paths are stripped. `containers.json`, `handlers.json` and `extension-preferences.json` are clean by construction; logins/cookies/history were never exported.
+- **Firefox** (`configs/firefox/prefs.js`): all `services.sync.*` and `identity.fxaccounts.*` lines (account identity, device name) and any `C:\Users\...` paths are stripped. `containers.json`, `handlers.json` and `extension-preferences.json` are clean by construction; logins/cookies/history were never exported. `policies.json` holds only public extension IDs and AMO download URLs.
 - **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
 - **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.
 
