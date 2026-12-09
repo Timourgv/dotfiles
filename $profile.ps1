@@ -5,9 +5,15 @@
 # ------------------------------------------------------------------------------
 # 1. FAST OH-MY-POSH INIT (Cached script loading)
 # ------------------------------------------------------------------------------
-$ompCache  = "$env:TEMP\omp_cache.ps1"
-$ompConfig = 'D:\Backup\catppuccin.omp.json'
-$ompCmd    = Get-Command oh-my-posh -ErrorAction SilentlyContinue
+$ompCache = "$env:TEMP\omp_cache.ps1"
+# Active oh-my-posh theme: the remembered choice from 'theme <name>', else the default
+$themePrefFile = "$HOME\Documents\PowerShell\.posh-theme"
+$ompConfig     = 'D:\Backup\catppuccin.omp.json'
+if (Test-Path $themePrefFile) {
+    $savedTheme = (Get-Content $themePrefFile -Raw).Trim()
+    if ($savedTheme -and (Test-Path $savedTheme)) { $ompConfig = $savedTheme }
+}
+$ompCmd = Get-Command oh-my-posh -ErrorAction SilentlyContinue
 
 if ($ompCmd) {
     $cacheInvalid = -not (Test-Path $ompCache) -or
@@ -47,6 +53,10 @@ $PSStyle.FileInfo.Executable   = "`e[38;2;166;227;161m" # Green
 # 3. LAZY-LOADED TERMINAL ICONS (Loads on first 'ls' / 'dir' execution)
 # ------------------------------------------------------------------------------
 function ls {
+    <#
+    .SYNOPSIS
+    Lists directory contents, lazy-loading Terminal-Icons for the glyphs on first use.
+    #>
     if (-not (Get-Module -Name Terminal-Icons)) {
         Import-Module -Name Terminal-Icons -ErrorAction SilentlyContinue
     }
@@ -60,6 +70,10 @@ Set-Alias -Name dir -Value ls -Option AllScope -Force
 
 # --- Elevation Helper ---
 function Test-IsAdmin {
+    <#
+    .SYNOPSIS
+    Returns $true when the current session runs elevated (Administrator).
+    #>
     ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
         [Security.Principal.WindowsBuiltInRole]::Administrator
     )
@@ -69,12 +83,30 @@ function Test-IsAdmin {
 
 # 1. Upgrade Chocolatey only
 function Update-Choco {
+    <#
+    .SYNOPSIS
+    Upgrades all Chocolatey packages.
+    .DESCRIPTION
+    Runs 'sudo choco upgrade all -y'; needs Windows sudo or an elevated shell.
+    #>
+    if (-not (Get-Command sudo -ErrorAction SilentlyContinue)) {
+        Write-Host "==> 'sudo' is not available. Enable Windows sudo (Settings > System > For developers) or run from an elevated shell." -ForegroundColor Red
+        return
+    }
     Write-Host "==> Upgrading Chocolatey packages..." -ForegroundColor Cyan
     sudo choco upgrade all -y
 }
 
 # 2. Upgrade Winget (all or specific app)
 function Update-Winget {
+    <#
+    .SYNOPSIS
+    Upgrades a specific Winget package, or all installed ones.
+    .DESCRIPTION
+    Runs silently, accepting package and source agreements.
+    .EXAMPLE
+    Update-Winget -PackageId Mozilla.Firefox
+    #>
     param([string]$PackageId)
     $flags = @('--silent', '--accept-package-agreements', '--accept-source-agreements')
     if ($PackageId) {
@@ -88,52 +120,83 @@ function Update-Winget {
 
 # Helper: Run 'winget upgrade' without footer notices for pinned/unknown packages
 function Get-WingetPending {
+    <#
+    .SYNOPSIS
+    Lists Winget updates without the footer noise for pinned/unknown packages.
+    #>
+    $prevEncoding = [Console]::OutputEncoding
     [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
-    winget upgrade | Where-Object {
-        $_ -notmatch 'cannot be determined|have pins that prevent upgrade|--include-unknown|--include-pinned' -and
-        $_ -notmatch '^\s*[-\\|/]\s*$'
+    try {
+        winget upgrade | Where-Object {
+            $_ -notmatch 'cannot be determined|have pins that prevent upgrade|--include-unknown|--include-pinned' -and
+            $_ -notmatch '^\s*[-\\|/]\s*$'
+        }
+    } finally {
+        [Console]::OutputEncoding = $prevEncoding
     }
 }
 
 # 3. Check for pending updates across all managers (non-destructive)
 function Get-PackageUpdates {
+    <#
+    .SYNOPSIS
+    Non-destructive check for pending Chocolatey and Winget updates.
+    #>
     Write-Host "==> Checking Chocolatey..." -ForegroundColor Cyan
     choco outdated
 
     Write-Host "`n==> Checking Winget..." -ForegroundColor Cyan
     Get-WingetPending
-
-    if (Get-Command scoop -ErrorAction SilentlyContinue) {
-        Write-Host "`n==> Checking Scoop..." -ForegroundColor Cyan
-        scoop status
-    }
 }
 
 # 4. Standard workflow: Auto-upgrade Choco, then list Winget updates to inspect
 function Update-System {
+    <#
+    .SYNOPSIS
+    Upgrades Chocolatey packages, then lists pending Winget updates to inspect.
+    #>
+    if (-not (Get-Command sudo -ErrorAction SilentlyContinue)) {
+        Write-Host "==> 'sudo' is not available. Enable Windows sudo (Settings > System > For developers) or run from an elevated shell." -ForegroundColor Red
+        $global:LastChocoExit = 1
+        return
+    }
     Write-Host "==> Upgrading Chocolatey packages..." -ForegroundColor Cyan
     sudo choco upgrade all -y
-
-    if (Get-Command scoop -ErrorAction SilentlyContinue) {
-        Write-Host "`n==> Updating Scoop buckets..." -ForegroundColor Cyan
-        # No bucket-only refresh exists in scoop; pull the bucket git repos directly
-        $scoopHome = if ($env:SCOOP) { $env:SCOOP } else { "$env:USERPROFILE\scoop" }
-        Get-ChildItem "$scoopHome\buckets" -Directory -ErrorAction SilentlyContinue |
-            ForEach-Object { git -C $_.FullName pull -q }
-    }
+    $global:LastChocoExit = $LASTEXITCODE
 
     Write-Host "`n==> Pending Winget updates:" -ForegroundColor Cyan
     Get-WingetPending
+}
+
+# 5. Update installed PowerShell modules (gallery modules only)
+function Update-PSModules {
+    <#
+    .SYNOPSIS
+    Updates installed PowerShell gallery modules.
+    .DESCRIPTION
+    Uses Update-PSResource when available (PSResourceGet), else Update-Module.
+    #>
+    Write-Host "==> Updating PowerShell modules..." -ForegroundColor Cyan
+    if (Get-Command Update-PSResource -ErrorAction SilentlyContinue) {
+        Update-PSResource -ErrorAction SilentlyContinue
+    } else {
+        Get-InstalledModule | Update-Module -ErrorAction SilentlyContinue
+    }
 }
 
 Set-Alias checkup   Get-PackageUpdates
 Set-Alias updateall Update-System
 Set-Alias upchoco   Update-Choco
 Set-Alias upwinget  Update-Winget
+Set-Alias upmods    Update-PSModules
 
 # --- Small Helpers (touch, extract & safe delete) ---
 # touch: update timestamp or create empty file(s), like Unix touch
 function touch {
+    <#
+    .SYNOPSIS
+    Creates empty file(s), or updates their last-write timestamp, like Unix touch.
+    #>
     param([Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Path)
     foreach ($p in $Path) {
         if (Test-Path $p) { (Get-Item $p).LastWriteTime = Get-Date }
@@ -141,19 +204,64 @@ function touch {
     }
 }
 
+
+function wu {
+    <#
+    .SYNOPSIS
+    Upgrades a single installed app by a short keyword, via Winget.
+    .DESCRIPTION
+    Case-insensitive substring match on Name or Id. With several matches you get
+    a numbered list to pick from.
+    .EXAMPLE
+    wu occt
+    #>
+    param([Parameter(Mandatory)][string]$Query)
+    $found = @(Get-WinGetPackage | Where-Object { $_.Name -like "*$Query*" -or $_.Id -like "*$Query*" })
+    if ($found.Count -eq 0) { Write-Warning "No installed app matching '$Query'."; return }
+    if ($found.Count -gt 1) {
+        for ($i = 0; $i -lt $found.Count; $i++) {
+            "{0,2}. {1}  ->  {2}" -f ($i + 1), $found[$i].Name, $found[$i].Id
+        }
+        $pick = Read-Host "Enter a number to upgrade (Enter to cancel)"
+        if ($pick -match '^\d+$' -and [int]$pick -ge 1 -and [int]$pick -le $found.Count) {
+            winget upgrade -e --id $found[[int]$pick - 1].Id
+        }
+        return
+    }
+    winget upgrade -e --id $found[0].Id
+}
+
 # extract: unzip or untar any archive into the current folder
 function extract {
+    <#
+    .SYNOPSIS
+    Extracts zip/tar (and rar/7z via 7-Zip) archives into the current folder.
+    .EXAMPLE
+    extract downloaded.zip
+    #>
     param([Parameter(Mandatory)][string]$Path)
     if (-not (Test-Path $Path)) { Write-Host "Archive not found: $Path" -ForegroundColor Red; return }
     switch -Regex ($Path) {
         "\.zip$" { Expand-Archive -Path $Path -DestinationPath (Get-Location).Path }
         "\.tar$|\.tar\.(gz|bz2|xz)$|\.t(gz|bz2|xz)$" { tar -xf $Path }
+        "\.(rar|7z)$" {
+            $7z = Get-Command 7z -ErrorAction SilentlyContinue
+            if (-not $7z -and (Test-Path "${env:ProgramFiles}\7-Zip\7z.exe")) { $7z = "${env:ProgramFiles}\7-Zip\7z.exe" }
+            if ($7z) { & $7z x $Path -y }
+            else { Write-Host "7-Zip not found. Install it with 'winget install 7zip.7zip' to extract .rar/.7z." -ForegroundColor Red }
+        }
         default { Write-Host "Unsupported archive type: $Path" -ForegroundColor Red }
     }
 }
 
 # rmsoft: send file(s)/folder(s) to the Recycle Bin instead of deleting permanently
 function rmsoft {
+    <#
+    .SYNOPSIS
+    Moves file(s)/folder(s) to the Recycle Bin instead of deleting permanently.
+    .EXAMPLE
+    rmsoft old-report.docx, temp-folder
+    #>
     param([Parameter(Mandatory)][string[]]$Path)
     Add-Type -AssemblyName Microsoft.VisualBasic
     foreach ($p in $Path) {
@@ -168,8 +276,112 @@ function rmsoft {
     }
 }
 
+# --- Google Drive helpers (via the Drive for Desktop mount, usually G:) ---
+
+# Helper: locate the 'My Drive' root on the Google Drive mount
+function Get-GDriveRoot {
+    <#
+    .SYNOPSIS
+    Locates the 'My Drive' root on the Google Drive mount (G:) or its local mirror.
+    #>
+    if (-not (Get-PSDrive -Name G -ErrorAction SilentlyContinue)) {
+        Write-Host "G: drive not found. Is Google Drive for Desktop installed and running?" -ForegroundColor Red
+        return
+    }
+    # Layout 1: a real 'My Drive' folder under G:\ (may be hidden, hence -Force)
+    $myDrive = Get-ChildItem 'G:\' -Directory -Force -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^(My|Mon|Mijn) Drive$' } |
+        Select-Object -First 1
+    if ($myDrive) { return $myDrive.FullName }
+    # Layout 2: the documented direct path even if enumeration hides it
+    if (Test-Path 'G:\My Drive' -PathType Container) { return 'G:\My Drive' }
+    # Layout 3: mirror mode - the drive letter only holds a shortcut and the real
+    # files live in the local mirror folder under the user profile
+    if (Test-Path "$env:USERPROFILE\My Drive" -PathType Container) { return "$env:USERPROFILE\My Drive" }
+    # Layout 4: shortcut-only root (e.g. 'My Drive.lnk') -> resolve its target
+    $lnk = Get-ChildItem 'G:\' -Filter '*.lnk' -ErrorAction SilentlyContinue |
+        Where-Object { $_.BaseName -match '^(My|Mon|Mijn) Drive$' } |
+        Select-Object -First 1
+    if ($lnk) {
+        $shell = New-Object -ComObject WScript.Shell
+        $target = $shell.CreateShortcut($lnk.FullName).TargetPath
+        if ($target -and (Test-Path -LiteralPath $target)) { return $target }
+    }
+    # Last resort: the mount root itself
+    'G:\'
+}
+
+# gup: upload file(s)/folder(s) to Google Drive
+# e.g. 'gup report.pdf' (My Drive root) or 'gup *.zip -To Photos' (created if missing)
+function Send-GDrive {
+    <#
+    .SYNOPSIS
+    Uploads file(s)/folder(s) to Google Drive.
+    .DESCRIPTION
+    Copies into the My Drive root, or into the -To subfolder (created if missing);
+    Drive for Desktop then syncs it to the cloud.
+    .EXAMPLE
+    gup report.pdf -To Photos
+    #>
+    param(
+        [Parameter(Mandatory, Position = 0, ValueFromRemainingArguments)][string[]]$Path,
+        [string]$To
+    )
+    $root = Get-GDriveRoot
+    if (-not $root) { return }
+    $dest = if ($To) { Join-Path $root $To } else { $root }
+    if (-not (Test-Path -LiteralPath $dest)) { New-Item -ItemType Directory -Path $dest -Force | Out-Null }
+    foreach ($p in $Path) {
+        if (-not (Test-Path $p)) { Write-Host "Not found: $p" -ForegroundColor Red; continue }
+        Copy-Item -Path $p -Destination $dest -Recurse -Force
+        Write-Host "Uploading: $p -> $dest (syncs via Drive for Desktop)" -ForegroundColor Green
+    }
+}
+
+# gls: list Google Drive contents, e.g. 'gls' or 'gls Photos'
+function Get-GDriveChild {
+    <#
+    .SYNOPSIS
+    Lists Google Drive contents, optionally inside a subfolder.
+    .EXAMPLE
+    gls Photos
+    #>
+    param([string]$Folder)
+    $root = Get-GDriveRoot
+    if (-not $root) { return }
+    $target = if ($Folder) { Join-Path $root $Folder } else { $root }
+    if (-not (Test-Path -LiteralPath $target)) { Write-Host "Folder not found on Drive: $Folder" -ForegroundColor Red; return }
+    Get-ChildItem -LiteralPath $target
+}
+
+# gdc: jump into a Google Drive folder, e.g. 'gdc Photos'
+function Set-GDriveLocation {
+    <#
+    .SYNOPSIS
+    Changes the current location into a Google Drive folder.
+    .EXAMPLE
+    gdc Photos
+    #>
+    param([string]$Folder)
+    $root = Get-GDriveRoot
+    if (-not $root) { return }
+    $target = if ($Folder) { Join-Path $root $Folder } else { $root }
+    if (-not (Test-Path -LiteralPath $target)) { Write-Host "Folder not found on Drive: $Folder" -ForegroundColor Red; return }
+    Set-Location -LiteralPath $target
+}
+
+Set-Alias gup Send-GDrive
+Set-Alias gls Get-GDriveChild
+Set-Alias gdc Set-GDriveLocation
+
 # --- Gaming & Modding (Vortex Launcher with Tab-Completion) ---
 function Open-VortexGame {
+    <#
+    .SYNOPSIS
+    Launches Vortex for a game, optionally with a profile. Tab-completes game IDs.
+    .EXAMPLE
+    vortexgame skyrimse
+    #>
     param(
         [Parameter(Mandatory, Position = 0)]
         [ArgumentCompleter({
@@ -222,6 +434,10 @@ Set-Alias vortexgame Open-VortexGame
 
 # --- Vanguard Management (Requires elevation) ---
 function Stop-Vanguard {
+    <#
+    .SYNOPSIS
+    Disables and stops Riot Vanguard services completely (needs elevation).
+    #>
     if (-not (Test-IsAdmin)) {
         Write-Host "Run this from an elevated terminal (or via sudo) to modify Vanguard services." -ForegroundColor Red
         return
@@ -238,6 +454,10 @@ function Stop-Vanguard {
 }
 
 function Start-VanguardReboot {
+    <#
+    .SYNOPSIS
+    Re-enables Vanguard services and reboots the PC (needs elevation).
+    #>
     if (-not (Test-IsAdmin)) {
         Write-Host "Run this from an elevated terminal (or via sudo) to modify Vanguard services." -ForegroundColor Red
         return
@@ -253,15 +473,35 @@ Set-Alias startvg Start-VanguardReboot
 
 # --- Hardware & Network Helpers ---
 function Get-HyperThreadStatus {
+    <#
+    .SYNOPSIS
+    Shows CPU name, physical cores and logical processors.
+    #>
     Get-CimInstance -ClassName Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
 }
 Set-Alias hypert Get-HyperThreadStatus
 
 function Get-NetAdapters {
+    <#
+    .SYNOPSIS
+    Lists your network adapters.
+    #>
     Get-NetAdapter | Format-Table Name, InterfaceDescription -AutoSize
 }
-function Ethernet-On  { Enable-NetAdapter -Name "Ethernet" }
-function Ethernet-Off { Disable-NetAdapter -Name "Ethernet" }
+function Ethernet-On {
+    <#
+    .SYNOPSIS
+    Enables the 'Ethernet' adapter (needs elevation).
+    #>
+    Enable-NetAdapter -Name "Ethernet"
+}
+function Ethernet-Off {
+    <#
+    .SYNOPSIS
+    Disables the 'Ethernet' adapter (needs elevation).
+    #>
+    Disable-NetAdapter -Name "Ethernet"
+}
 
 Set-Alias getnet      Get-NetAdapters
 Set-Alias etherneton  Ethernet-On
@@ -269,6 +509,10 @@ Set-Alias ethernetoff Ethernet-Off
 
 # --- Quick Public & Local IP ---
 function Get-MyIP {
+    <#
+    .SYNOPSIS
+    Shows your local and public IPv4 addresses.
+    #>
     $publicIP = try {
         (Invoke-RestMethod -Uri "https://api.ipify.org?format=json" -TimeoutSec 3).ip
     } catch {
@@ -284,6 +528,10 @@ Set-Alias myip Get-MyIP
 
 # --- Port Inspection (Single-pass process lookup) ---
 function Get-ListeningPorts {
+    <#
+    .SYNOPSIS
+    Lists all listening TCP ports with the owning process names.
+    #>
     $procs = @{}
     Get-Process | ForEach-Object { $procs[$_.Id] = $_.ProcessName }
 
@@ -298,12 +546,20 @@ Set-Alias ports Get-ListeningPorts
 
 # --- Flush DNS ---
 function Flush-Dns {
+    <#
+    .SYNOPSIS
+    Clears the Windows DNS resolver cache.
+    #>
     Clear-DnsClientCache
     Write-Host "DNS Resolver Cache Flushed." -ForegroundColor Green
 }
 
 # --- Hardware Quick Checks ---
 function Get-GpuStatus {
+    <#
+    .SYNOPSIS
+    NVIDIA GPU snapshot: temperature, core/memory load, VRAM and power draw.
+    #>
     if (-not (Get-Command nvidia-smi -ErrorAction SilentlyContinue)) {
         Write-Host "nvidia-smi not found in PATH." -ForegroundColor Red
         return
@@ -321,12 +577,20 @@ function Get-GpuStatus {
 Set-Alias gpu Get-GpuStatus
 
 function Get-DiskHealth {
+    <#
+    .SYNOPSIS
+    Physical disk overview: operational status, health and temperature.
+    #>
     Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, OperationalStatus, HealthStatus, Temperature
 }
 Set-Alias diskhealth Get-DiskHealth
 
 # --- Editor Overrides ---
 function Start-Notepad {
+    <#
+    .SYNOPSIS
+    Opens file(s) in Notepad++ when installed, otherwise plain notepad.
+    #>
     $nppPath   = "${env:ProgramFiles}\Notepad++\notepad++.exe"
     $nppPath32 = "${env:ProgramFiles(x86)}\Notepad++\notepad++.exe"
 
@@ -342,15 +606,113 @@ function Start-Notepad {
 Remove-Item alias:notepad -ErrorAction SilentlyContinue
 Set-Alias -Name notepad -Value Start-Notepad -Option AllScope -Force
 
+# --- Prompt Theme Switcher (oh-my-posh, hot-swappable) ---
+function Set-PoshTheme {
+    <#
+    .SYNOPSIS
+    Switches the oh-my-posh prompt theme on the fly and remembers the choice.
+    .DESCRIPTION
+    'theme' lists available themes; 'theme <name>' applies one immediately,
+    no reload needed, and new shells keep using it.
+    Themes are searched in D:\Backup first, then the built-in oh-my-posh theme pack.
+    .EXAMPLE
+    theme catppuccin
+    #>
+    param(
+        [ArgumentCompleter({
+            param($commandName, $parameterName, $wordToComplete)
+            # Complete theme names from the same folders Set-PoshTheme searches
+            $themeDirs = @('D:\Backup', "$HOME\Documents\PowerShell\themes")
+            if ($env:POSH_THEMES_PATH -and (Test-Path $env:POSH_THEMES_PATH)) { $themeDirs += $env:POSH_THEMES_PATH }
+            $typed = $wordToComplete -replace '\.omp\.json$','' -replace '\.omp$','' -replace '\.json$',''
+            $themeDirs | ForEach-Object {
+                Get-ChildItem $_ -Filter '*.omp.json' -ErrorAction SilentlyContinue
+            } | Sort-Object Name -Unique | Where-Object {
+                $_.BaseName -like "$typed*"
+            } | ForEach-Object {
+                [System.Management.Automation.CompletionResult]::new(
+                    $_.BaseName, $_.BaseName, 'ParameterValue', $_.FullName)
+            }
+        })]
+        [string]$Name
+    )
+
+    # Accept sloppy input: 'catppuccin_frappe.omp', '.omp.json' file names, etc.
+    $Name = $Name -replace '\.omp\.json$','' -replace '\.omp$','' -replace '\.json$',''
+
+    if (-not (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
+        Write-Host "oh-my-posh not found." -ForegroundColor Red
+        return
+    }
+
+    # Candidate theme folders: the current config's folder, then the local themes
+    # pack (~\Documents\PowerShell\themes), then the built-in oh-my-posh pack
+    $themeDirs = @('D:\Backup', "$HOME\Documents\PowerShell\themes")
+    if ($env:POSH_THEMES_PATH -and (Test-Path $env:POSH_THEMES_PATH)) { $themeDirs += $env:POSH_THEMES_PATH }
+
+    if (-not $Name) {
+        $themes = $themeDirs | ForEach-Object { Get-ChildItem $_ -Filter '*.omp.json' -ErrorAction SilentlyContinue } |
+            Sort-Object Name -Unique
+        Write-Host "Available themes:" -ForegroundColor Cyan
+        $themes | ForEach-Object { "  " + $_.BaseName }
+        return
+    }
+
+    # Locate the theme file: by name in the theme folders, or as a literal path
+    $themeFile = $themeDirs |
+        ForEach-Object { Get-ChildItem $_ -Filter "$Name.omp.json" -ErrorAction SilentlyContinue } |
+        Select-Object -First 1
+    if (-not $themeFile -and (Test-Path $Name)) { $themeFile = (Get-Item $Name) }
+    if (-not $themeFile) {
+        Write-Host "Theme '$Name' not found. Run 'theme' to list them." -ForegroundColor Red
+        return
+    }
+
+    # Apply now (bypass the startup cache), remember it, and force a cache rebuild
+    oh-my-posh init pwsh --config $themeFile.FullName | Out-String | Invoke-Expression
+    Set-Content -Path "$HOME\Documents\PowerShell\.posh-theme" -Value $themeFile.FullName -NoNewline
+    Remove-Item "$env:TEMP\omp_cache.ps1" -ErrorAction SilentlyContinue
+    Write-Host "Theme switched to $($themeFile.BaseName)." -ForegroundColor Green
+}
+Set-Alias theme Set-PoshTheme
+
 # --- Shell Navigation & Quick Utilities ---
 function which {
+    <#
+    .SYNOPSIS
+    Shows where a command lives: name, command type and source path.
+    #>
     Get-Command @args -ErrorAction SilentlyContinue | Select-Object Name, CommandType, Source
 }
 
-function ep     { notepad $PROFILE }
-function reload { . $PROFILE }
+function ep {
+    <#
+    .SYNOPSIS
+    Opens your PowerShell profile in Notepad++ (or notepad).
+    #>
+    notepad $PROFILE
+}
+function reload {
+    <#
+    .SYNOPSIS
+    Re-runs the profile to refresh the current session.
+    .DESCRIPTION
+    Definitions only stick fully when dot-sourced: run '. reload' at the prompt.
+    #>
+    # NOTE: '. $PROFILE' inside a function defines everything in THIS function's
+    # scope, which is discarded when it returns, so new functions/aliases never stick.
+    # Run this function dot-sourced at the prompt ('. reload') for a full, sticky refresh.
+    Write-Host "For definitions to stick, run:  . reload" -ForegroundColor DarkGray
+    . $PROFILE
+}
 
 function mkcd {
+    <#
+    .SYNOPSIS
+    Creates a folder and moves into it in one go.
+    .EXAMPLE
+    mkcd Projects\NewThing
+    #>
     param([Parameter(Mandatory)][string]$Path)
     # Create first, then cd to its full path (avoids the $PWD provider-prefix quirk)
     $newDir = New-Item -ItemType Directory -Path $Path -Force
@@ -360,6 +722,12 @@ function mkcd {
 
 # List all custom commands, aliases, and descriptions from $PROFILE
 function Get-ProfileCommands {
+    <#
+    .SYNOPSIS
+    Lists every command, alias and shortcut defined in your profile (cheat sheet).
+    .DESCRIPTION
+    Use 'cmds <word>' to filter by category, command or target name.
+    #>
     param([string]$Filter)
 
     $tokens = $null
@@ -438,7 +806,6 @@ function Get-ProfileCommands {
         @{ Category = 'Common PowerShell'; Primary = 'Get-FileHash';   Target = 'SHA256 hash' }
         @{ Category = 'Common PowerShell'; Primary = 'sudo';           Target = 'run elevated' }
         @{ Category = 'Common Packages';   Primary = 'winget / choco'; Target = 'search / install' }
-        @{ Category = 'Common Packages';   Primary = 'scoop';          Target = 'search / install' }
     )
     foreach ($c in $commonCmds) {
         $entries.Add([PSCustomObject]$c)
@@ -457,16 +824,39 @@ function Get-ProfileCommands {
     $muted = "`e[38;2;108;112;134m"
     $reset = "`e[0m"
 
+    # Wrap items at the terminal width; piece widths are measured on PLAIN text
+    # (the ANSI color codes must not count toward the line length)
+    $termWidth = try { [Math]::Max(50, $Host.UI.RawUI.WindowWidth - 2) } catch { 100 }
+
     $entries | Group-Object Category | ForEach-Object {
-        $cat = $_.Name.PadRight(21)
-        $items = $_.Group | ForEach-Object {
-            if ($_.Target) {
-                "$green$($_.Primary)$reset $muted($($_.Target))$reset"
+        Write-Host ""
+        Write-Host "$mauve$($_.Name)$reset"
+
+        $pieces = foreach ($e in $_.Group) {
+            if ($e.Target) {
+                [PSCustomObject]@{
+                    Text = "$green$($e.Primary)$reset $muted($($e.Target))$reset"
+                    Width = "$($e.Primary) ($($e.Target))".Length
+                }
             } else {
-                "$green$($_.Primary)$reset"
+                [PSCustomObject]@{
+                    Text = "$green$($e.Primary)$reset"
+                    Width = "$($e.Primary)".Length
+                }
             }
         }
-        Write-Host "$mauve$cat$reset $($items -join ', ')"
+
+        $line = ''; $lineWidth = 0
+        foreach ($p in $pieces) {
+            if ($lineWidth -gt 0 -and ($lineWidth + 2 + $p.Width) -gt $termWidth) {
+                Write-Host "  $line,"
+                $line = $p.Text; $lineWidth = $p.Width
+            } else {
+                if ($lineWidth -gt 0) { $line += ', '; $lineWidth += 2 }
+                $line += $p.Text; $lineWidth += $p.Width
+            }
+        }
+        if ($lineWidth -gt 0) { Write-Host "  $line" }
     }
 }
 Set-Alias cmds Get-ProfileCommands
@@ -499,9 +889,17 @@ if ($env:ChocolateyInstall -and (Test-Path "$env:ChocolateyInstall\helpers\choco
     }
 }
 
-# Smart directory jumping (activates automatically if zoxide is installed)
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (zoxide init powershell | Out-String) })
+# Smart directory jumping (cached init, refreshed weekly or when zoxide updates)
+$zxCmd = Get-Command zoxide -ErrorAction SilentlyContinue
+if ($zxCmd) {
+    $zxCache = "$env:TEMP\zoxide_cache.ps1"
+    $zxCacheInvalid = -not (Test-Path $zxCache) -or
+        ([System.IO.File]::GetLastWriteTime($zxCache) -lt [System.IO.File]::GetLastWriteTime($zxCmd.Source)) -or
+        ([System.IO.File]::GetLastWriteTime($zxCache) -lt (Get-Date).AddDays(-7))
+    if ($zxCacheInvalid) {
+        zoxide init powershell | Out-File $zxCache -Encoding utf8
+    }
+    . $zxCache
 }
 
 # ------------------------------------------------------------------------------
@@ -522,12 +920,13 @@ $updateStamp   = "$env:TEMP\ps_last_update.txt"
 $isInteractive = [Environment]::UserInteractive -and ($Host.Name -eq 'ConsoleHost')
 
 if ($isInteractive -and (-not (Test-Path $updateStamp) -or ((Get-Item $updateStamp).LastWriteTime.Date -lt (Get-Date).Date))) {
-    New-Item -Path $updateStamp -ItemType File -Force | Out-Null
-    # Run the daily upgrade in its own elevated window so the prompt never blocks.
-    # (UAC, if shown, belongs to that window. Zero-popup alternative: a scheduled task.)
-    Write-Host "Daily package upgrade launched in a separate window." -ForegroundColor DarkGray
-    Start-Process pwsh -Verb RunAs -WindowStyle Minimized -ArgumentList @(
-        "-Command",
-        "updateall; Read-Host Press-Enter-to-close"
-    )
+    # Run the daily upgrade inline in this shell (UAC, if shown, belongs to this window).
+    Write-Host "==> Daily package upgrade starting..." -ForegroundColor Cyan
+    updateall
+    # Stamp only on a successful run so a failed one retries on the next terminal.
+    if ($global:LastChocoExit -eq 0) {
+        New-Item -Path $updateStamp -ItemType File -Force | Out-Null
+    } else {
+        Write-Warning "Daily upgrade did not complete; it will retry on your next terminal."
+    }
 }
