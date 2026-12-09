@@ -1,0 +1,436 @@
+[
+  {
+    "id": "{569456be-2850-4f7e-b669-71e55140ee0a}",
+    "name": "Redirect AMP to HTML",
+    "version": "2.1.0",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3546077/amp2html-2.1.0.xpi"
+  },
+  {
+    "id": "{7c7f5097-d453-4951-8638-d1055726a76b}",
+    "name": "Dracula",
+    "version": "1.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3471383/dracula_dark-1.0.xpi"
+  },
+  {
+    "id": "kcnofmiceklfkodhdhhjcfjhdepfobaf@unifiedpost.com",
+    "name": "eidReader Plugin Extension",
+    "version": "1.0.2.0amo1",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3746182/eidreader_plugin_extension-1.0.2.0amo1.xpi"
+  },
+  {
+    "id": "belgiumeid@eid.belgium.be",
+    "name": "eID Belgium",
+    "version": "1.0.32",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3736679/belgium_eid-1.0.32.xpi"
+  },
+  {
+    "id": "{2f51855f-5b7f-42f8-83f6-fa3ecacdf08e}",
+    "name": "BetterDracula",
+    "version": "1.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3858405/better_dark_dracula-1.0.xpi"
+  },
+  {
+    "id": "juraj.masiar@gmail.com_ScrollAnywhere",
+    "name": "ScrollAnywhere",
+    "version": "9.2",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3938344/scroll_anywhere-9.2.xpi"
+  },
+  {
+    "id": "{01ab82d5-d3bb-4718-972e-83d2384116c6}",
+    "name": "Ant-Dracula but darker",
+    "version": "4.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3014768/ant_dracula_but_darker-4.0.xpi"
+  },
+  {
+    "id": "{91afa0f0-6a1f-404b-beb4-32f11bd600a6}",
+    "name": "Windows 11",
+    "version": "3.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3808724/windows_11-3.0.xpi"
+  },
+  {
+    "id": "{7809d936-7f77-4373-93cd-8cfac159d738}",
+    "name": "eParaksts signing extension",
+    "version": "1.1.7",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3751536/eparaksts_signing_extension-1.1.7.xpi"
+  },
+  {
+    "id": "{2c6c94f3-c656-41e9-aa4b-1edba5be9c21}",
+    "name": "Photon Colors",
+    "version": "1.3",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3817900/photon_colors-1.3.xpi"
+  },
+  {
+    "id": "{83dd034d-54d3-45bf-a095-57e85c503113}",
+    "name": "windows 11 Dark Bloom ",
+    "version": "1.4",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3876574/windows_11_dark_bloom-1.4.xpi"
+  },
+  {
+    "id": "arc-dark-theme@afnankhan",
+    "name": "Arc Dark Theme",
+    "version": "2021.6.2",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3786185/arc_dark_theme_we-2021.6.2.xpi"
+  },
+  {
+    "id": "materia-dark-theme@tiberius",
+    "name": "Materia Dark Theme",
+    "version": "2023.10.7",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4178164/materia_dark_theme-2023.10.7.xpi"
+  },
+  {
+    "id": "{9fbd4423-3cfd-437b-be0e-53d5939c14ed}",
+    "name": "Material",
+    "version": "1.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3886981/materialtheme-1.0.xpi"
+  },
+  {
+    "id": "{228e4918-a648-4b9e-ba93-33ccf8a60cbb}",
+    "name": "Materia Dark",
+    "version": "1.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3452353/materia_dark-1.0.xpi"
+  },
+  {
+    "id": "private-relay@firefox.com",
+    "name": "Firefox Relay",
+    "version": "2.8.1",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4205650/private_relay-2.8.1.xpi"
+  },
+  {
+    "id": "{2c6efd7e-6963-4cd4-b592-68481085db6d}",
+    "name": "Messenger Dark Theme",
+    "version": "2.1.12",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4221121/messenger_dark_theme-2.1.12.xpi"
+  },
+  {
+    "id": "addon@fastforward.team",
+    "name": "FastForward",
+    "version": "0.2383",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4258067/fastforwardteam-0.2383.xpi"
+  },
+  {
+    "id": "twitchnosub@besuper.com",
+    "name": "TwitchNoSub",
+    "version": "0.7.1",
+    "type": "extension",
+    "source": "https://objects.githubusercontent.com/github-production-release-asset-2e65be/374772260/b26fe08e-c34c-4d89-a4a2-4adfa663a104?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=releaseassetproduction%2F20240925%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240925T004349Z&X-Amz-Expires=300&X-Amz-Signature=169d9701584cb71bd1d9c633f4b1ba6d889424d453c2c869bda0ad7bc2eb91f4&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3DTwitchNoSub-firefox.0.7.1.xpi&response-content-type=application%2Fx-xpinstall"
+  },
+  {
+    "id": "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}",
+    "name": "Dracula Dark Theme",
+    "version": "1.11",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4408557/dracula_dark_colorscheme-1.11.xpi"
+  },
+  {
+    "id": "jid1-OY8Xu5BsKZQa6A@jetpack",
+    "name": "MyJDownloader Browser Extension",
+    "version": "3.3.20",
+    "type": "extension",
+    "source": "https://extensions.jdownloader.org/firefox.xpi"
+  },
+  {
+    "id": "gdpr@cavi.au.dk",
+    "name": "Consent-O-Matic",
+    "version": "1.1.5",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4515369/consent_o_matic-1.1.5.xpi"
+  },
+  {
+    "id": "twitchantiban@timofey",
+    "name": "Twitch Anti-Ban",
+    "version": "4.3",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4610698/twitch_chat_anti_ban-4.3.xpi"
+  },
+  {
+    "id": "{ad213ecb-ae95-4ac8-ac7a-5925ba36ea1d}",
+    "name": "Matte Black (Violet)",
+    "version": "2022.2.23",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3914147/matte_black_violet-2022.2.23.xpi"
+  },
+  {
+    "id": "{ac87cfd8-47b1-4401-b32e-f033af5ed96b}",
+    "name": "Get cookies.txt LOCALLY",
+    "version": "0.7.2",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4592060/get_cookies_txt_locally-0.7.2.xpi"
+  },
+  {
+    "id": "fr-dicollecte@dictionaries.addons.mozilla.org",
+    "name": "Dictionnaire français",
+    "version": "7.7",
+    "type": "dictionary",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4643589/dictionnaire_francais1-7.7.xpi"
+  },
+  {
+    "id": "pywalfox@frewacom.org",
+    "name": "Pywalfox",
+    "version": "2.1.1",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4834767/pywalfox-2.1.1.xpi"
+  },
+  {
+    "id": "uscriptplus@mol.com",
+    "name": "Magic Userscript+",
+    "version": "6.0.0",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4451934/userscript_plus-6.0.0.xpi"
+  },
+  {
+    "id": "sponsorBlocker@ajay.app",
+    "name": "SponsorBlock for YouTube - Skip Sponsorships",
+    "version": "6.1.7",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4897574/sponsorblock-6.1.7.xpi"
+  },
+  {
+    "id": "{4f391a9e-8717-4ba6-a5b1-488a34931fcb}",
+    "name": "Bonjourr · Minimalist New Tab Page",
+    "version": "22.3.0",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4893547/bonjourr_startpage-22.3.0.xpi"
+  },
+  {
+    "id": "jid1-Y3WfE7td45aWDw@jetpack",
+    "name": "Behind The Overlay",
+    "version": "0.2.1",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3923294/behind_the_overlay-0.2.1.xpi"
+  },
+  {
+    "id": "nova-ash@mozilla.org",
+    "name": "Ash",
+    "version": "1.1",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5048390/nova_ash-1.1.xpi"
+  },
+  {
+    "id": "FirefoxColor@mozilla.com",
+    "name": "Firefox Color",
+    "version": "2.1.7",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/3643624/firefox_color-2.1.7.xpi"
+  },
+  {
+    "id": "en-GB@dictionaries.addons.mozilla.org",
+    "name": "British English Dictionary",
+    "version": "1.19.1.3resigned1",
+    "type": "dictionary",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4270220/british_english_dictionary-1.19.1.3resigned1.xpi"
+  },
+  {
+    "id": "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}",
+    "name": "Augmented Steam",
+    "version": "5.0.0",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5079049/augmented_steam-5.0.0.xpi"
+  },
+  {
+    "id": "qwant-search-firefox@qwant.com",
+    "name": "Qwant - Search engine",
+    "version": "7.1.2",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4345028/qwant_the_search_engine-7.1.2.xpi"
+  },
+  {
+    "id": "restoreGoogleMaps@stephanmc.com",
+    "name": "Restore Google Maps on Search",
+    "version": "1.0.7",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/4406219/restore_google_maps_on_search-1.0.7.xpi"
+  },
+  {
+    "id": "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}",
+    "name": "Violentmonkey",
+    "version": "2.50.0",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5170937/violentmonkey-2.50.0.xpi"
+  },
+  {
+    "id": "firefox-oled@oled.firefox",
+    "name": "OLED",
+    "version": "3.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5178437/firefox_oled-3.0.xpi"
+  },
+  {
+    "id": "firefox-integration@abdownloadmanager.com",
+    "name": "AB Download Manager Browser Integration",
+    "version": "1.5.2",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5191541/ab_download_manager-1.5.2.xpi"
+  },
+  {
+    "id": "jid1-xUfzOsOFlzSOXg@jetpack",
+    "name": "Reddit Enhancement Suite",
+    "version": "5.26.3",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5194564/reddit_enhancement_suite-5.26.3.xpi"
+  },
+  {
+    "id": "allblackpro@ebertfr.com",
+    "name": "All Black Pro [True AMOLED Theme]",
+    "version": "2.0.0",
+    "type": "theme",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5217085/all_black_pro-2.0.0.xpi"
+  },
+  {
+    "id": "magnolia@12.34",
+    "name": "Bypass Paywalls Clean",
+    "version": "4.5.0.3",
+    "type": "extension",
+    "source": "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.0.3.xpi"
+  },
+  {
+    "id": "extension@gg.deals",
+    "name": "GG.deals – Game Deals & Price Comparison",
+    "version": "1.3.2",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5276944/gg_deals_compare_game_prices-1.3.2.xpi"
+  },
+  {
+    "id": "uBlock0@raymondhill.net",
+    "name": "uBlock Origin",
+    "version": "1.77.4",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi"
+  },
+  {
+    "id": "langpack-en-GB@firefox.mozilla.org",
+    "name": "Language: English (GB)",
+    "version": "161.0.20261130.185826",
+    "type": "locale",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5334476/english_gb_language_pack-161.0.20261130.185826.xpi"
+  },
+  {
+    "id": "langpack-fr@firefox.mozilla.org",
+    "name": "Language: Français (French)",
+    "version": "161.0.20261130.185826",
+    "type": "locale",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5334551/francais_language_pack-161.0.20261130.185826.xpi"
+  },
+  {
+    "id": "{5cce4ab5-3d47-41b9-af5e-8203eea05245}",
+    "name": "Control Panel for Twitter",
+    "version": "4.99.7",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5338508/control_panel_for_twitter-4.99.7.xpi"
+  },
+  {
+    "id": "formautofill@mozilla.org",
+    "name": "Form Autofill",
+    "version": "1.0.1",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "pictureinpicture@mozilla.org",
+    "name": "Picture-In-Picture",
+    "version": "1.0.0",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "addons-search-detection@mozilla.com",
+    "name": "Add-ons Search Detection",
+    "version": "3.0.0",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "webcompat@mozilla.org",
+    "name": "Web Compatibility Interventions",
+    "version": "161.1.0",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "newtab@mozilla.org",
+    "name": "New Tab",
+    "version": "161.1.0",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "ipp-activator@mozilla.com",
+    "name": "IPP Activator",
+    "version": "0.4",
+    "type": "extension",
+    "source": "app-builtin-addons"
+  },
+  {
+    "id": "default-theme@mozilla.org",
+    "name": "System theme — auto",
+    "version": "1.4.2",
+    "type": "theme",
+    "source": "app-builtin"
+  },
+  {
+    "id": "addons-search-detection@mozilla.com",
+    "name": "Add-ons Search Detection",
+    "version": "3.0.0",
+    "type": "extension",
+    "source": "app-builtin"
+  },
+  {
+    "id": "firefox-compact-light@mozilla.org",
+    "name": "Light",
+    "version": "1.3.4",
+    "type": "theme",
+    "source": "app-builtin"
+  },
+  {
+    "id": "firefox-compact-dark@mozilla.org",
+    "name": "Dark",
+    "version": "1.3.4",
+    "type": "theme",
+    "source": "app-builtin"
+  },
+  {
+    "id": "firefox-alpenglow@mozilla.org",
+    "name": "Firefox Alpenglow",
+    "version": "1.5.3",
+    "type": "theme",
+    "source": "app-builtin"
+  },
+  {
+    "id": "newtab@mozilla.org",
+    "name": "New Tab",
+    "version": "163.0.20261126.170749",
+    "type": "extension",
+    "source": "https://archive.mozilla.org/pub/system-addons/newtab/newtab-163.0.0-build1/newtab.xpi"
+  },
+  {
+    "id": "addon@darkreader.org",
+    "name": "Dark Reader",
+    "version": "4.9.136",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5348824/darkreader-4.9.136.xpi"
+  },
+  {
+    "id": "plasma-browser-integration@kde.org",
+    "name": "Plasma Integration",
+    "version": "2.2.1",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5353001/plasma_integration-2.2.1.xpi"
+  }
+]

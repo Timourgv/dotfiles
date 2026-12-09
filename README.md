@@ -1,6 +1,6 @@
 # Timour's dotfiles
 
-One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, and the winget/choco/scoop package exports.
+One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, the winget/choco/scoop package exports, MPC-HC/madVR settings, and Firefox profile files (scrubbed of personal data).
 
 ```
 dotfiles/
@@ -8,6 +8,8 @@ dotfiles/
 ├── export.ps1   ← run this to sync your live settings back into the repo
 ├── README.md
 ├── configs/      ← PowerShell profile, Terminal settings, git, fastfetch...
+│   ├── mpc-hc/   ← MPC-HC + madVR + MPC Video Renderer settings (HKCU .reg)
+│   └── firefox/  ← Firefox profile files + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
 └── exports/      ← winget / Chocolatey / Scoop package lists
 ```
@@ -26,6 +28,8 @@ Handy switches:
 .\install.ps1 -SkipPackages   # configs only, skip package installs
 .\install.ps1 -ResetWt        # overwrite existing Windows Terminal settings
 .\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
+.\install.ps1 -SkipFirefox      # skip the Firefox profile restore
+.\install.ps1 -SkipMpc          # skip the MPC-HC/madVR registry import
 ```
 
 On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
@@ -53,11 +57,18 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/.gitconfig` | `~\.gitconfig` |
 | `configs/fastfetch.config.jsonc` | `~\.config\fastfetch\config.jsonc` |
 | `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
+| `configs/mpc-hc/mpc-hc.reg` | MPC-HC settings via `reg import` (HKCU, no elevation) |
+| `configs/mpc-hc/madVR.reg` | madVR settings via `reg import` |
+| `configs/mpc-hc/mpc_video_renderer.reg` | MPC Video Renderer settings via `reg import` |
+| `configs/firefox/prefs.js` | Firefox profile `prefs.js` (backup `.bak` made; Firefox must be closed) |
+| `configs/firefox/containers.json`, `handlers.json`, `extension-preferences.json` | same files in the default profile |
+| `configs/firefox/extension-list.json` | informational: which extensions were installed (restore them manually) |
+| `configs/firefox/violentmonkey/*.user.js` | Violentmonkey userscripts, manual import via the VM dashboard |
 | `exports/winget.json` | `winget import` (apps list) |
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font (installed via oh-my-posh), and the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`).
+Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font (installed via oh-my-posh), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
 
 ## Manual restore (no script)
 
@@ -70,13 +81,33 @@ Copy-Item "$src\configs\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.
 $wt = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState"
 Copy-Item "$src\configs\WindowsTerminal.settings.json" "$wt\settings.json" -Force
 & "$src\configs\install-wt-schemes.ps1" -Apply 'Catppuccin Frappe'
+# MPC-HC / madVR (HKCU only, no elevation)
+foreach ($r in Get-ChildItem "$src\configs\mpc-hc" -Filter *.reg) {
+    $tmp = "$env:TEMP\$($r.Name)"
+    [IO.File]::WriteAllText($tmp, [IO.File]::ReadAllText($r.FullName, [Text.Encoding]::UTF8), [Text.Encoding]::Unicode)
+    reg import $tmp
+}
+# Firefox (close Firefox first; $prof = default-release profile folder)
+Copy-Item "$src\configs\firefox\prefs.js","$src\configs\firefox\containers.json","$src\configs\firefox\handlers.json","$src\configs\firefox\extension-preferences.json" "$env:APPDATA\Mozilla\Firefox\Profiles\<profile>\" -Force
 winget import -i "$src\exports\winget.json"
 choco install "$src\exports\ChocolateyList.config" -y
 scoop import "$src\exports\scoop-packages.json"
 ```
+
+## Privacy: what gets scrubbed
+
+Nothing personal is meant to live in this repo. `export.ps1` re-applies these rules on every export, but **review the diff before pushing**:
+
+- **MPC-HC** (`configs/mpc-hc/mpc-hc.reg`): the playback history (`MediaHistory`), file favorites (`Favorites\Files`), any `C:\Users\...` paths, and the OpenSubtitles login (`SubtitlesProviders`) are stripped.
+- **Firefox** (`configs/firefox/prefs.js`): all `services.sync.*` and `identity.fxaccounts.*` lines (account identity, device name) and any `C:\Users\...` paths are stripped. `containers.json`, `handlers.json` and `extension-preferences.json` are clean by construction; logins/cookies/history were never exported.
+- **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
+- **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.
 
 ## Quirks worth knowing
 
 - **Scoop refuses admin.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
 - **D:\Backup fallback.** The profile looks for `D:\Backup\catppuccin.omp.json`; on machines without D: the themes pack covers it.
 - **Windows Terminal schemes** are injected into the existing `settings.json` by `configs/install-wt-schemes.ps1`, so they survive Terminal updates; the full settings file is only applied with `-ResetWt` (a `.bak` is made first).
+- **Close Firefox before restoring** its profile files; install.ps1 warns and skips if Firefox is running. A `.bak` of each overwritten file is made in the profile folder.
+- **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
+- **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.

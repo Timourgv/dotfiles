@@ -1,0 +1,1100 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC]
+"ExePath"="C:\\Program Files (x86)\\K-Lite Codec Pack\\MPC-HC64\\mpc-hc64.exe"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Capture]
+"VidDispName"="@device:pnp:\\\\?\\swd#vcamdevapi#5daabfdb432ee2dc650289af8c949e5c4ce0ad836445b594280220e4ab633c0b#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\{fcebba03-9d13-4c13-9940-cc84fcd132d1}"
+"AudDispName"=""
+"Country"=dword:00000020
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Commands2]
+"CommandMod0"="969 b 51 \"\" 5 0 0 0 0 0"
+"CommandMod1"="800 b 4f \"\" 5 0 0 0 0 0"
+"CommandMod2"="801 b 44 \"\" 5 0 0 0 0 0"
+"CommandMod3"="802 b 56 \"\" 5 0 0 0 0 0"
+"CommandMod4"="33208 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod5"="976 b 45 \"\" 5 0 0 0 0 0"
+"CommandMod6"="24044 3 2e \"\" 5 0 0 0 0 0"
+"CommandMod7"="805 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod8"="806 13 49 \"\" 5 0 0 0 0 0"
+"CommandMod9"="807 3 74 \"\" 5 0 0 0 0 0"
+"CommandMod10"="808 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod11"="809 b 4c \"\" 5 0 0 0 0 0"
+"CommandMod12"="810 b 53 \"\" 5 0 0 0 0 0"
+"CommandMod13"="812 3 44 \"\" 5 0 0 0 0 0"
+"CommandMod14"="804 b 43 \"\" 5 0 0 0 0 0"
+"CommandMod15"="814 7 79 \"\" 5 0 0 0 0 0"
+"CommandMod16"="20066 f 79 \"\" 5 0 0 0 0 0"
+"CommandMod17"="33285 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod18"="816 13 58 \"\" 5 0 0 0 0 0"
+"CommandMod19"="889 3 20 \"\" 5 2 14 2 0 0"
+"CommandMod20"="887 3 0 \"\" 5 0 46 0 0 0"
+"CommandMod21"="888 3 0 \"\" 5 0 47 0 0 0"
+"CommandMod22"="890 3 be \"\" 5 0 13 0 0 0"
+"CommandMod23"="891 b 27 \"\" 5 0 0 0 0 0"
+"CommandMod24"="892 b 25 \"\" 5 0 0 0 0 0"
+"CommandMod25"="893 b 47 \"\" 5 0 0 0 0 0"
+"CommandMod26"="895 b 26 \"\" 5 0 0 0 0 0"
+"CommandMod27"="894 b 28 \"\" 5 0 0 0 0 0"
+"CommandMod28"="896 b 52 \"\" 5 0 0 0 0 0"
+"CommandMod29"="905 3 6b \"\" 5 0 0 0 0 0"
+"CommandMod30"="906 3 6d \"\" 5 0 0 0 0 0"
+"CommandMod31"="900 1 0 \"\" 5 0 0 0 0 0"
+"CommandMod32"="899 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod33"="902 3 27 \"\" 5 0 0 0 0 0"
+"CommandMod34"="901 3 25 \"\" 5 0 0 0 0 0"
+"CommandMod35"="904 13 27 \"\" 5 16 0 16 9 9"
+"CommandMod36"="903 13 25 \"\" 5 17 0 17 9 9"
+"CommandMod37"="898 5 27 \"\" 5 0 0 0 0 0"
+"CommandMod38"="897 7 25 \"\" 5 0 0 0 0 0"
+"CommandMod39"="996 3 24 \"\" 5 0 0 0 0 0"
+"CommandMod40"="33449 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod41"="33450 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod42"="33451 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod43"="33453 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod44"="33454 3 db \"\" 5 0 0 0 0 0"
+"CommandMod45"="33455 3 dd \"\" 5 0 0 0 0 0"
+"CommandMod46"="922 3 22 \"\" 5 13 11 13 0 0"
+"CommandMod47"="921 3 21 \"\" 5 10 12 10 0 0"
+"CommandMod48"="920 b 22 \"\" 5 0 0 0 0 0"
+"CommandMod49"="919 b 21 \"\" 5 0 0 0 0 0"
+"CommandMod50"="974 7 54 \"\" 5 0 0 0 0 0"
+"CommandMod51"="975 7 51 \"\" 5 0 0 0 0 0"
+"CommandMod52"="937 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod53"="817 b 30 \"\" 5 0 0 0 0 0"
+"CommandMod54"="818 b 31 \"\" 5 0 0 0 0 0"
+"CommandMod55"="819 b 32 \"\" 5 0 0 0 0 0"
+"CommandMod56"="820 b 33 \"\" 5 0 0 0 0 0"
+"CommandMod57"="821 b 34 \"\" 5 0 0 0 0 0"
+"CommandMod58"="822 b 35 \"\" 5 0 0 0 0 0"
+"CommandMod59"="823 b 36 \"\" 5 0 0 0 0 0"
+"CommandMod60"="824 b 37 \"\" 5 0 0 0 0 0"
+"CommandMod61"="825 b 38 \"\" 5 0 0 0 0 0"
+"CommandMod62"="33415 b 39 \"\" 5 0 0 0 0 0"
+"CommandMod63"="826 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod64"="998 b 50 \"\" 5 0 0 0 0 0"
+"CommandMod65"="999 1b 50 \"\" 5 0 0 0 0 0"
+"CommandMod66"="24051 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod67"="24060 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod68"="827 3 31 \"\" 5 0 0 0 0 0"
+"CommandMod69"="828 3 32 \"\" 5 0 0 0 0 0"
+"CommandMod70"="829 3 33 \"\" 5 0 0 0 0 0"
+"CommandMod71"="33463 3 34 \"\" 5 0 0 0 0 0"
+"CommandMod72"="830 3 7a \"\" 5 3 0 3 0 0"
+"CommandMod73"="831 13 d \"\" 5 0 0 0 0 0"
+"CommandMod74"="813 13 c0 \"\" 5 0 0 0 0 0"
+"CommandMod75"="832 13 31 \"\" 5 0 0 0 0 0"
+"CommandMod76"="833 13 32 \"\" 5 0 0 0 0 0"
+"CommandMod77"="834 13 33 \"\" 5 0 0 0 0 0"
+"CommandMod78"="968 13 34 \"\" 5 0 0 0 0 0"
+"CommandMod79"="4900 13 35 \"\" 5 0 0 0 0 0"
+"CommandMod80"="33457 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod81"="33456 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod82"="859 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod83"="835 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod84"="836 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod85"="837 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod86"="838 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod87"="839 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod88"="841 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod89"="842 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod90"="840 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod91"="843 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod92"="884 b 41 \"\" 5 0 0 0 0 0"
+"CommandMod93"="861 3 65 \"\" 5 0 0 0 0 0"
+"CommandMod94"="862 3 69 \"\" 5 0 0 0 0 0"
+"CommandMod95"="864 3 66 \"\" 5 0 0 0 0 0"
+"CommandMod96"="866 3 68 \"\" 5 0 0 0 0 0"
+"CommandMod97"="863 3 61 \"\" 5 0 0 0 0 0"
+"CommandMod98"="865 3 64 \"\" 5 0 0 0 0 0"
+"CommandMod99"="867 3 62 \"\" 5 0 0 0 0 0"
+"CommandMod100"="876 b 65 \"\" 5 0 0 0 0 0"
+"CommandMod101"="868 b 64 \"\" 5 0 0 0 0 0"
+"CommandMod102"="869 b 66 \"\" 5 0 0 0 0 0"
+"CommandMod103"="870 b 68 \"\" 5 0 0 0 0 0"
+"CommandMod104"="871 b 62 \"\" 5 0 0 0 0 0"
+"CommandMod105"="872 b 67 \"\" 5 0 0 0 0 0"
+"CommandMod106"="873 b 69 \"\" 5 0 0 0 0 0"
+"CommandMod107"="874 b 61 \"\" 5 0 0 0 0 0"
+"CommandMod108"="875 b 63 \"\" 5 0 0 0 0 0"
+"CommandMod109"="877 13 68 \"\" 5 0 0 0 0 0"
+"CommandMod110"="878 13 62 \"\" 5 0 0 0 0 0"
+"CommandMod111"="879 13 64 \"\" 5 0 0 0 0 0"
+"CommandMod112"="880 13 66 \"\" 5 0 0 0 0 0"
+"CommandMod113"="881 13 61 \"\" 5 0 0 0 0 0"
+"CommandMod114"="1000 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod115"="882 13 63 \"\" 5 0 0 0 0 0"
+"CommandMod116"="907 3 26 \"\" 5 16 0 16 0 0"
+"CommandMod117"="908 3 28 \"\" 5 17 0 17 0 0"
+"CommandMod118"="909 b 4d \"\" 5 0 0 0 0 0"
+"CommandMod119"="970 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod120"="971 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod121"="972 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod122"="973 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod123"="993 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod124"="994 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod125"="995 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod126"="984 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod127"="985 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod128"="986 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod129"="987 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod130"="988 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod131"="989 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod132"="990 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod133"="991 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod134"="992 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod135"="33464 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod136"="923 13 54 \"\" 5 0 0 0 0 0"
+"CommandMod137"="924 13 52 \"\" 5 0 0 0 0 0"
+"CommandMod138"="925 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod139"="926 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod140"="927 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod141"="928 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod142"="929 f 25 \"\" 5 0 0 0 0 0"
+"CommandMod143"="930 f 27 \"\" 5 0 0 0 0 0"
+"CommandMod144"="931 f 26 \"\" 5 0 0 0 0 0"
+"CommandMod145"="932 f 28 \"\" 5 0 0 0 0 0"
+"CommandMod146"="933 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod147"="934 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod148"="935 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod149"="944 3 42 \"\" 5 0 0 0 0 0"
+"CommandMod150"="949 3 5d \"\" 5 8 0 8 0 0"
+"CommandMod151"="950 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod152"="951 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod153"="815 3 4f \"\" 5 0 0 0 0 0"
+"CommandMod154"="952 3 41 \"\" 5 0 0 0 0 0"
+"CommandMod155"="953 7 41 \"\" 5 0 0 0 0 0"
+"CommandMod156"="954 3 53 \"\" 5 0 0 0 0 0"
+"CommandMod157"="955 7 53 \"\" 5 0 0 0 0 0"
+"CommandMod158"="956 3 57 \"\" 5 0 0 0 0 0"
+"CommandMod159"="958 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod160"="2302 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod161"="961 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod162"="962 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod163"="963 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod164"="964 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod165"="965 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod166"="966 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod167"="967 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod168"="32769 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod169"="32778 b 49 \"\" 5 0 0 0 0 0"
+"CommandMod170"="32777 3 4e \"\" 5 0 0 0 0 0"
+"CommandMod171"="57382 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod172"="57384 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod173"="32779 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod174"="32780 3 59 \"\" 5 0 0 0 0 0"
+"CommandMod175"="32781 3 55 \"\" 5 0 0 0 0 0"
+"CommandMod176"="32782 13 22 \"\" 5 0 0 0 0 0"
+"CommandMod177"="32783 13 21 \"\" 5 0 0 0 0 0"
+"CommandMod178"="32784 b 4a \"\" 5 0 0 0 0 0"
+"CommandMod179"="32785 1b 52 \"\" 5 0 0 0 0 0"
+"CommandMod180"="33243 3 56 \"\" 5 0 0 0 0 0"
+"CommandMod181"="33265 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod182"="33260 1b 56 \"\" 5 0 0 0 0 0"
+"CommandMod183"="33246 1b 26 \"\" 5 0 0 0 0 0"
+"CommandMod184"="33247 1b 28 \"\" 5 0 0 0 0 0"
+"CommandMod185"="24000 3 70 \"\" 5 0 0 0 0 0"
+"CommandMod186"="24001 3 71 \"\" 5 0 0 0 0 0"
+"CommandMod187"="24052 f 6d \"\" 5 0 0 0 0 0"
+"CommandMod188"="24053 f 6b \"\" 5 0 0 0 0 0"
+"CommandMod189"="24054 b 6d \"\" 5 0 0 0 0 0"
+"CommandMod190"="24055 b 6b \"\" 5 0 0 0 0 0"
+"CommandMod191"="948 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod192"="947 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod193"="918 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod194"="912 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod195"="913 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod196"="914 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod197"="915 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod198"="916 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod199"="917 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod200"="846 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod201"="847 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod202"="848 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod203"="849 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod204"="860 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod205"="5030 3 0 \"\" 5 0 0 0 0 0"
+"CommandMod206"="960 3 0 \"\" 5 0 0 0 0 0"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\CrashLog64]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\ColorControls]
+"DLUSize"="355,106"
+"WindowPlacement"="158,51,795,289,1,0,-1,-1"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
+"WindowPlacement"="60,103,559,461,1,0,-1,-1"
+"DLUSize"="276,170"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
+"ColWidth"="150,441,100,40,40,70,250,40,40,"
+"SortColumn"=dword:00000005
+"SortOrder"=dword:ffffffff
+"WindowPlacement"="60,103,951,547,1,0,0,0"
+"DLUSize"="500,216"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
+"BDATuner"=""
+"BDAReceiver"=""
+"BDAScanFreqStart"=dword:00073b90
+"BDAScanFreqEnd"=dword:000d1790
+"BDABandWidth"=dword:00000008
+"BDASymbolRate"=dword:00000000
+"BDAUseOffset"=dword:00000000
+"BDAOffset"=dword:000000a6
+"BDAIgnoreEncryptedChannels"=dword:00000000
+"LastChannel"=dword:ffffffff
+"RebuildFilterGraph"=dword:00000002
+"StopFilterGraph"=dword:00000002
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration2]
+"BDATuner"=""
+"BDAReceiver"=""
+"BDAScanFreqStart"=dword:00073b90
+"BDAScanFreqEnd"=dword:000d1790
+"BDABandWidth"=dword:00000008
+"BDASymbolRate"=dword:00000000
+"BDAUseOffset"=dword:00000000
+"BDAOffset"=dword:000000a6
+"BDAIgnoreEncryptedChannels"=dword:00000000
+"LastChannel"=dword:ffffffff
+"RebuildFilterGraph"=dword:00000002
+"StopFilterGraph"=dword:00000002
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites]
+"RememberPosition"=dword:00000001
+"RelativeDrive"=dword:00000000
+"RememberABMarks"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\Devices]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\DVDs]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\Files]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\FileFormats2]
+"avi"="avi"
+"mpeg"="mpg mpeg mpe m1v m2v mpv2 mp2v pva evo m2p"
+"mpegts"="ts tp trp m2t m2ts mts rec ssif"
+"dvdvideo"="vob ifo"
+"mkv"="mkv mk3d"
+"webm"="webm"
+"mp4"="mp4 m4v mp4v mpv4 hdmov"
+"mov"="mov"
+"3gp"="3gp 3gpp 3g2 3gp2"
+"flv"="flv f4v"
+"ogm"="ogm ogv"
+"rm"="rm rmvb"
+"wmv"="wmv wmp wm asf"
+"bink"="smk bik"
+"flic"="fli flc flic"
+"dsm"="dsm dsv dsa dss"
+"ivf"="ivf"
+"other"="divx amv mxf dv dav"
+"bdpls"="mpls bdmv"
+"3ga"="3ga"
+"ac3"="ac3"
+"dts"="dts dtshd dtsma"
+"aiff"="aif aifc aiff"
+"alac"="alac"
+"amr"="amr"
+"ape"="ape apl"
+"au"="au snd"
+"audiocd"="cda"
+"flac"="flac"
+"m4a"="m4a m4b m4r aac"
+"midi"="mid midi rmi"
+"mka"="mka"
+"mp3"="mp3"
+"mpa"="mpa mp2 m1a m2a"
+"mpc"="mpc"
+"ofr"="ofr ofs"
+"ogg"="ogg oga"
+"opus"="opus"
+"ra"="ra"
+"tak"="tak"
+"tta"="tta"
+"wav"="wav"
+"wma"="wma"
+"wavpack"="wv"
+"weba"="weba"
+"other_audio"="aob mlp thd mpl spx caf dsf eac3"
+"pls"="asx m3u m3u8 pls wvx wax wmx mpcpl"
+"cue"="cue"
+"swf"="swf"
+"rar"="rar"
+"avs"="avs"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Filters]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Filters\x64]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters]
+"SRC_AC3"=dword:00000001
+"SRC_ASF"=dword:00000001
+"SRC_AVI"=dword:00000001
+"SRC_AVS"=dword:00000001
+"SRC_CDDA"=dword:00000001
+"SRC_CDXA"=dword:00000001
+"SRC_DSM"=dword:00000001
+"SRC_DTS"=dword:00000001
+"SRC_FLAC"=dword:00000001
+"SRC_FLIC"=dword:00000001
+"SRC_FLV"=dword:00000001
+"SRC_GIF"=dword:00000001
+"SRC_HTTP"=dword:00000001
+"SRC_MATROSKA"=dword:00000001
+"SRC_MISC"=dword:00000001
+"SRC_MMS"=dword:00000001
+"SRC_MP4"=dword:00000001
+"SRC_MPA"=dword:00000001
+"SRC_MPEG"=dword:00000001
+"SRC_MPEGTS"=dword:00000001
+"SRC_OGG"=dword:00000001
+"SRC_REALMEDIA"=dword:00000001
+"SRC_RFS"=dword:00000001
+"SRC_RTMP"=dword:00000001
+"SRC_RTP"=dword:00000001
+"SRC_RTSP"=dword:00000001
+"SRC_SUBS"=dword:00000001
+"SRC_UDP"=dword:00000001
+"SRC_VTS"=dword:00000001
+"SRC_WTV"=dword:00000001
+"TRA_AAC"=dword:00000001
+"TRA_AC3"=dword:00000001
+"TRA_ALAC"=dword:00000001
+"TRA_ALS"=dword:00000001
+"TRA_AMR"=dword:00000001
+"TRA_AMVV"=dword:00000001
+"TRA_AV1"=dword:00000001
+"TRA_DIVX"=dword:00000001
+"TRA_DTS"=dword:00000001
+"TRA_FLAC"=dword:00000001
+"TRA_FLIC"=dword:00000001
+"TRA_FLV4"=dword:00000001
+"TRA_H263"=dword:00000001
+"TRA_INDEO"=dword:00000001
+"TRA_LPCM"=dword:00000001
+"TRA_MJPEG"=dword:00000001
+"TRA_MPA"=dword:00000001
+"TRA_MPEG1"=dword:00000001
+"TRA_MSMPEG4"=dword:00000001
+"TRA_MSVIDEO"=dword:00000001
+"TRA_NELLY"=dword:00000001
+"TRA_OPUS"=dword:00000001
+"TRA_PCM"=dword:00000001
+"TRA_PS2AUD"=dword:00000001
+"TRA_RA"=dword:00000001
+"TRA_RV"=dword:00000001
+"TRA_SCREEN"=dword:00000001
+"TRA_SVQ3"=dword:00000001
+"TRA_THEORA"=dword:00000001
+"TRA_V210_V410"=dword:00000001
+"TRA_VORBIS"=dword:00000001
+"TRA_VP356"=dword:00000001
+"TRA_VP8"=dword:00000001
+"TRA_WMA"=dword:00000001
+"TRA_WMALL"=dword:00000001
+"TRA_WMAPRO"=dword:00000001
+"TRA_WMV"=dword:00000001
+"TRA_XVID"=dword:00000001
+"TRA_H264"=dword:00000001
+"TRA_HEVC"=dword:00000001
+"TRA_MPEG2"=dword:00000001
+"TRA_VC1"=dword:00000001
+"TRA_VP9"=dword:00000001
+"TRA_G726"=dword:00000001
+"TRA_G729"=dword:00000001
+"TRA_OTHERAUDIO"=dword:00000001
+"TRA_PRORES"=dword:00000001
+"TRA_DNXHD"=dword:00000001
+"TRA_OTHERVIDEO"=dword:00000001
+"TRA_VVC"=dword:00000001
+"SRC_APE"=dword:00000001
+"TRA_AC4"=dword:00000001
+"TRA_CFHD"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\Audio Renderer]
+"DeviceId"=""
+"DeviceExclusive"=dword:00000000
+"DeviceBufferDuration"=dword:000000c8
+"CrossfeedEnabled"=dword:00000000
+"CrossfeedCutoffFrequency"=dword:000002bc
+"CrossfeedLevel"=dword:0000003c
+"IgnoreSystemChannelMixer"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\LAVAudio]
+"TrayIcon"=dword:00000001
+"SampleConvertDither"=dword:00000001
+"DRCEnabled"=dword:00000000
+"Output51Legacy"=dword:00000001
+"ExpandMono"=dword:00000001
+"MixingLayout"=dword:0000060f
+"MixingFlags"=dword:00000005
+"Mixing"=dword:00000001
+"MixingCenterLevel"=dword:00002710
+"MixingLFELevel"=dword:00000000
+"Bitstreaming_ac3"=dword:00000000
+"Bitstreaming_dts"=dword:00000000
+"Bitstreaming_eac3"=dword:00000000
+"Bitstreaming_dtshd"=dword:00000000
+"Bitstreaming_truehd"=dword:00000000
+"DRCLevel"=dword:00000064
+"DTSHDFraming"=dword:00000000
+"BitstreamingFallback"=dword:00000001
+"AutoAVSync"=dword:00000000
+"Expand61"=dword:00000000
+"OutputStandardLayout"=dword:00000001
+"MixingMode"=dword:00000000
+"MixingSurroundLevel"=dword:00001b9f
+"AudioDelayEnabled"=dword:00000000
+"AudioDelay"=dword:00000000
+"SampleFormat_s16"=dword:00000001
+"SampleFormat_s24"=dword:00000001
+"SampleFormat_s32"=dword:00000001
+"SampleFormat_u8"=dword:00000001
+"SampleFormat_fp32"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\LAVSplitter]
+"TrayIcon"=dword:00000001
+"QueueMaxPackets"=dword:0000015e
+"QueueMaxSize"=dword:00000080
+"NetworkAnalysisDuration"=dword:00000834
+"prefAudioLangs"=""
+"prefSubLangs"=""
+"subtitleAdvanced"="eng:off;*:eng;*:off"
+"subtitleMode"=dword:00000002
+"PGSForcedStream"=dword:00000001
+"PGSOnlyForced"=dword:00000000
+"vc1TimestampMode"=dword:00000002
+"substreams"=dword:00000001
+"MatroskaExternalSegments"=dword:00000001
+"StreamSwitchReselectSubs"=dword:00000000
+"StreamSwitchRemoveAudio"=dword:00000000
+"PreferHighQualityAudio"=dword:00000001
+"ImpairedAudio"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\LAVVideo]
+"TrayIcon"=dword:00000001
+"MSWMV9DMO"=dword:00000001
+"StreamAR"=dword:00000002
+"NumThreads"=dword:00000000
+"DeintFieldOrder"=dword:00000000
+"DeintMode"=dword:00000000
+"RGBRange"=dword:00000002
+"SWDeintMode"=dword:00000000
+"SWDeintOutput"=dword:00000000
+"DitherMode"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\LAVVideo\HWAccel]
+"HWAccel"=dword:00000005
+"h264"=dword:00000001
+"vc1"=dword:00000000
+"mpeg2"=dword:00000000
+"hevc"=dword:00000001
+"hevc10"=dword:00000001
+"vp9"=dword:00000001
+"av1"=dword:00000001
+"mpeg4"=dword:00000000
+"dvd"=dword:00000000
+"HWResFlags"=dword:00000007
+"h264mvc"=dword:00000000
+"HWDeintMode"=dword:00000000
+"HWDeintOutput"=dword:00000000
+"HWAccelDeviceDXVA2"=dword:00000000
+"HWAccelDeviceDXVA2Desc"=dword:00002705
+"HWAccelDeviceD3D11"=dword:ffffffff
+"HWAccelDeviceD3D11Desc"=dword:00002705
+"HWAccelCUVIDXVA"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Internal Filters\LAVVideo\OutputFormat]
+"yv12"=dword:00000001
+"nv12"=dword:00000001
+"yuy2"=dword:00000001
+"uyvy"=dword:00000001
+"ayuv"=dword:00000000
+"p010"=dword:00000001
+"p210"=dword:00000001
+"y410"=dword:00000001
+"p016"=dword:00000001
+"p216"=dword:00000001
+"y416"=dword:00000001
+"rgb32"=dword:00000001
+"rgb24"=dword:00000001
+"v210"=dword:00000001
+"v410"=dword:00000001
+"yv16"=dword:00000000
+"yv24"=dword:00000001
+"rgb48"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Mouse]
+"ButtonLeft"="889"
+"ButtonLeftDblClick"="830"
+"ButtonRight"="949"
+"ButtonMiddle"="0;0;0;0"
+"ButtonX1"="921;0;0;0"
+"ButtonX2"="922;0;0;0"
+"WheelUp"="907;904;0;904"
+"WheelDown"="908;903;0;903"
+"WheelLeft"="0;0;0;0"
+"WheelRight"="0;0;0;0"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory\O1j4zqGmHMeW]
+"Position"=dword:00000000
+"LastUpdated"="2026-12-06T22:00:36.740673Z"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Recent Dub List]
+"Dub1"="http://149.202.91.31/temp/radarr/2012%20(2009)%20%5b1080p%5d/2012.2009.BluRay.720p.x264.YIFY.srt"
+"Dub2"="http://149.202.91.31/movies/Reign.Of.Fire.2002.1080p.BluRay.x265-RARBG/Subs/5_English.srt"
+"Dub3"="http://149.202.91.31/temp/Men%20In%20Black%203%20(2012)%20%5b1080p%5d/Men.in.Black.3.2012.1080p.BluRay.x264.YIFY.srt"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings]
+"DSVidRen"=dword:0000000e
+"AutoloadSubtitles"=dword:00000001
+"SubtitleRenderer"=dword:00000000
+"AudioRendererType"="Internal Audio Renderer"
+"AllowDroppingSubpic"=dword:00000000
+"AutoDownloadSubtitles"=dword:00000000
+"AudioNormalize"=dword:00000000
+"ShowOSD"=dword:00000001
+"UseSeekPreview"=dword:00000000
+"FastSeek"=dword:00000001
+"KeepHistory"=dword:00000001
+"RememberFilePos"=dword:00000001
+"RememberPosForAudioFiles"=dword:00000000
+"RememberPosForLongerThan"=dword:0000000a
+"BlockRDP"=dword:00000001
+"MPCTheme"=dword:00000001
+"UseLegacyToolbar"=dword:00000000
+"DefaultToolbarSize"=dword:0000001c
+"IconLibVersion"=dword:00000539
+"SettingsVersion"=dword:00000009
+"HideCaptionMenu"=dword:00000000
+"HideNavigation"=dword:00000000
+"ControlState"=dword:00000013
+"DefaultVideoFrame"=dword:00000004
+"KeepAspectRatio"=dword:00000001
+"CompMonDeskARDiff"=dword:00000000
+"Volume"=dword:00000046
+"Balance"=dword:00000000
+"VolumeStep"=dword:00000005
+"SpeedStep"=dword:00000000
+"Mute"=dword:00000000
+"LoopNum"=dword:00000001
+"Loop"=dword:00000000
+"LoopMode"=dword:00000001
+"Zoom"=dword:00000001
+"AllowMultipleInstances"=dword:00000001
+"TitleBarTextStyle"=dword:00000001
+"TitleBarTextTitle"=dword:00000001
+"OnTop"=dword:00000000
+"TrayIcon"=dword:00000000
+"AutoZoom"=dword:00000001
+"AfterPlayback"=dword:00000000
+"HideFullscreenControls"=dword:00000001
+"HideFullscreenControlsPolicy"=dword:00000001
+"HideFullscreenControlsDelay"=dword:00000000
+"HideFullscreenDockedPanels"=dword:00000001
+"HideWindowedControls"=dword:00000000
+"HideWindowedMousePointer"=dword:00000001
+"ExitFullscreenAtTheEnd"=dword:00000001
+"RememberWindowPos"=dword:00000000
+"RememberWindowSize"=dword:00000000
+"LastWindowType"=dword:00000000
+"LastFullScreen"=dword:00000000
+"SnapToDesktopEdges"=dword:00000000
+"AspectRatioX"=dword:00000000
+"AspectRatioY"=dword:00000000
+"RecentFilesNumber"=dword:00000064
+"ShufflePlaylistItems"=dword:00000000
+"RememberPlaylistItems"=dword:00000001
+"HidePlaylistFullScreen"=dword:00000000
+"APSurfaceUsage"=dword:00000002
+"DX9Resizer"=dword:00000001
+"VMR9MixerMode"=dword:00000001
+"VMRAlternateVSync"=dword:00000000
+"VMRVSyncOffset"=dword:00000000
+"VMRVSyncAccurate2"=dword:00000000
+"VMRFullscreenGUISupport"=dword:00000000
+"VMRVSync"=dword:00000000
+"VMRDisableDesktopComposition"=dword:00000000
+"VMRFullFloatingPointProcessing2"=dword:00000000
+"VMRHalfFloatingPointProcessing"=dword:00000000
+"VMRColorManagementEnable"=dword:00000000
+"VMRColorManagementInput"=dword:00000000
+"VMRColorManagementAmbientLight"=dword:00000000
+"VMRColorManagementIntent"=dword:00000000
+"EVROutputRange"=dword:00000000
+"EVRHighColorRes"=dword:00000000
+"EVRForceInputHighColorRes"=dword:00000000
+"EVREnableFrameTimeCorrection"=dword:00000000
+"VMRFlushGPUBeforeVSync"=dword:00000001
+"VMRFlushGPUAfterPresent"=dword:00000001
+"VMRFlushGPUWait"=dword:00000000
+"DesktopSizeBackBuffer"=dword:00000000
+"SynchronizeClock"=dword:00000000
+"SynchronizeDisplay"=dword:00000000
+"SynchronizeNearest"=dword:00000001
+"LineDelta"=dword:00000000
+"ColumnDelta"=dword:00000000
+"CycleDelta"=hex:61,32,55,30,2a,a9,53,3f
+"TargetSyncOffset"=hex:00,00,00,00,00,00,28,40
+"ControlLimit"=hex:00,00,00,00,00,00,00,40
+"CacheShaders"=dword:00000000
+"ResetDevice"=dword:00000000
+"SPCSize2"=dword:00000000
+"SPCMaxResX"=dword:00000f00
+"SPCMaxResY"=dword:00000870
+"DisableSubtitleAnimation"=dword:00000000
+"RenderAtWhenSubtitleAnimationIsDisabled"=dword:00000032
+"SubtitleAnimationRate"=dword:00000064
+"EVRBuffers"=dword:00000005
+"D3D9RenderDevice"=""
+"AutoloadAudio"=dword:00000000
+"SubtitlesLanguageOrder"="eng"
+"AudiosLanguageOrder"="eng"
+"BlockVSFilter"=dword:00000001
+"EnableWorkerThreadForOpening"=dword:00000001
+"ReportFailedPins"=dword:00000001
+"UseDVDPath"=dword:00000000
+"MenuLang"=dword:00000000
+"AudioLang"=dword:00000000
+"SubtitlesLang"=dword:00000000
+"OpenTypeLangHint"=""
+"UseFreetype"=dword:00000000
+"RenderSSAUsingLibass"=dword:00000001
+"RenderSRTUsingLibass"=dword:00000000
+"ClosedCaptions"=dword:00000000
+"SPDefaultStyle"="20;20;20;20;2;0;3.000000;3.000000;1.000000;1.000000;0xe0e0e0;0x00ffff;0x000000;0x000000;0x20;0x20;0x20;0x20;1;Segoe UI Semibold;14.000000;150.000000;150.000000;0.000000;600;0;0;0;0;0.000000;0.000000;0.000000;0.000000;1"
+"SPOverridePlacement"=dword:00000000
+"SPHorPos"=dword:00000032
+"SPVerPos"=dword:0000005a
+"SubtitleARCompensation"=dword:00000001
+"SubDelayInterval"=dword:000001f4
+"EnableSubtitles"=dword:00000001
+"PreferForcedDefaultSubtitles"=dword:00000001
+"PrioritizeExternalSubtitles"=dword:00000001
+"DisableInternalSubtitles"=dword:00000000
+"AllowOverridingExternalSplitterSubtitleChoice"=dword:00000000
+"AutoSaveDownloadedSubtitles"=dword:00000001
+"AutoDownloadScoreMovies"=dword:00000016
+"AutoDownloadScoreSeries"=dword:00000018
+"AutoDownloadSubtitlesExclude"=""
+"AutoUploadSubtitles"=dword:00000000
+"PreferHearingImpairedSubtitles"=dword:00000000
+"ModernSeekbar"=dword:00000001
+"ModernSeekbarHeight"=dword:0000000c
+"FullscreenDelay"=dword:00000000
+"VerticalAlignVideo"=dword:00000000
+"SubtitlePaths"=".;.\\subtitles;.\\subs"
+"UseDefaultsubtitlesStyle"=dword:00000000
+"EnableAudioSwitcher"=dword:00000001
+"EnableAudioTimeShift"=dword:00000000
+"AudioTimeShift"=dword:00000000
+"DownSampleTo441"=dword:00000000
+"CustomChannelMapping"=dword:00000000
+"SpeakerToChannelMapping"=hex:01,00,00,00,01,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,01,00,00,00,02,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  01,00,00,00,02,00,00,00,00,00,00,00,00,00,00,00,04,00,00,00,08,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,\
+  00,02,00,00,00,04,00,00,00,00,00,00,00,08,00,00,00,10,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,\
+  00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,\
+  00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,\
+  08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,\
+  00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,\
+  00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,00,02,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,\
+  00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,\
+  40,00,00,00,80,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,\
+  00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,\
+  00,80,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,\
+  00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,\
+  00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,\
+  04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,\
+  01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,\
+  00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,\
+  00,02,00,00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,\
+  80,00,00,00,00,00,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,\
+  00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,00,02,00,\
+  00,00,04,00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,\
+  00,00,01,00,00,00,00,00,01,00,00,00,02,00,00,00,04,00,00,00,08,00,00,00,10,\
+  00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,00,00,00,02,00,00,00,04,\
+  00,00,00,08,00,00,00,10,00,00,00,20,00,00,00,40,00,00,00,80,00,00,00,00,01,\
+  00,00,00,02,00
+"AudioMaxNormFactor"=dword:00000190
+"AudioNormalizeRecover"=dword:00000000
+"AudioBoost"=dword:00000000
+"SpeakerChannels"=dword:00000002
+"FullScreenMonitor"=""
+"FullScreenMonitorDevice"=""
+"PreventMinimize"=dword:00000000
+"UseWin7TaskBar"=dword:00000001
+"UseSearchInFolder"=dword:00000001
+"UseTimeTooltip"=dword:00000001
+"TimeTooltipPosition"=dword:00000000
+"OSDSize"=dword:00000012
+"OSDFont"="Segoe UI"
+"AssociatedWithIcon"=dword:00000001
+"LastOpenDir"="C:\\"
+"D3DFullScreen"=dword:00000000
+"VideoBrightness"=dword:00000000
+"VideoContrast"=dword:00000000
+"VideoHue"=dword:00000000
+"VideoSaturation"=dword:00000000
+"EnableEDLEditor"=dword:00000000
+"InterfaceLanguage"=dword:00000809
+"FastSeekMethod"=dword:00000001
+"ShowChapters"=dword:00000001
+"LcdSupport"=dword:00000000
+"SeekPreviewSize"=dword:0000000f
+"DefaultCapture"=dword:00000000
+"RememberDVDPos"=dword:00000000
+"UseWinLirc"=dword:00000000
+"WinLircAddr"="127.0.0.1:8765"
+"UseUICE"=dword:00000000
+"UICEAddr"="127.0.0.1:1234"
+"UseGlobalMedia"=dword:00000000
+"JumpDistS"=dword:000003e8
+"JumpDistM"=dword:00000bb8
+"JumpDistL"=dword:00004e20
+"LimitWindowProportions"=dword:00000000
+"LastUsedPage"=dword:00002727
+"LogoFile"=""
+"LogoID2"=dword:00005df2
+"LogoExt"=dword:00000000
+"LogoColorProfile"=dword:00000001
+"HideCDROMsSubMenu"=dword:00000000
+"Priority"=dword:00000020
+"LaunchFullScreen"=dword:00000000
+"EnableWebServer"=dword:00000000
+"WebServerPort"=dword:0000350b
+"WebServerUseCompression"=dword:00000001
+"WebServerLocalhostOnly"=dword:00000000
+"WebUIEnablePreview"=dword:00000000
+"WebServerPrintDebugIfo"=dword:00000000
+"WebRoot"="*./webroot"
+"WebDefIndex"="index.html;index.php"
+"WebServerCGI"=""
+"SnapshotExt"=".jpg"
+"SnapshotSubtitles"=dword:00000001
+"SnapshotKeepVideoExtension"=dword:00000001
+"ThumbRows"=dword:00000004
+"ThumbCols"=dword:00000004
+"ThumbWidth"=dword:00000400
+"SubSaveExternalStyleFile"=dword:00000000
+"PreSizeShadersEnabled"=dword:00000001
+"PostSizeShadersEnabled"=dword:00000001
+"RemainingTime"=dword:00000000
+"HighPrecisionTimer"=dword:00000000
+"UpdaterAutoCheck"=dword:00000000
+"UpdaterDelay"=dword:00000007
+"NotifySkype"=dword:00000000
+"JpegQuality"=dword:0000005a
+"EnableCoverArt"=dword:00000001
+"CoverArtSizeLimit"=dword:00000258
+"EnableLogging"=dword:00000000
+"SaveImagePosition"=dword:00000001
+"SaveImageCurrentTime"=dword:00000000
+"AllowInaccurateFastseek"=dword:00000001
+"LoopFolderOnPlayNextFile"=dword:00000000
+"LockNoPause"=dword:00000000
+"UseSMTC"=dword:00000000
+"ReloadAfterLongPause"=dword:00000000
+"OpenRecordingPanelWhenOpeningDevice"=dword:00000001
+"UseYDL"=dword:00000001
+"YDLMaxHeight"=dword:000005a0
+"YDLVideoFormat"=dword:00000000
+"YDLAudioFormat"=dword:00000000
+"YDLAudioOnly"=dword:00000000
+"YDLExePath"=""
+"YDLCommandLine"=""
+"EnableCrashReporter"=dword:00000001
+"TimeRefreshInterval"=dword:00000064
+"ShowLangInStatusbar"=dword:00000001
+"ShowFPSInStatusbar"=dword:00000000
+"ShowABMarksInStatusbar"=dword:00000000
+"ShowVideoInfoInStatusbar"=dword:00000000
+"AddLanguageCodeWhenSaveSubtitles"=dword:00000000
+"UseTitleInRecentFileList"=dword:00000001
+"YDLSubsPreference"=""
+"UseAutomaticCaptions"=dword:00000000
+"LastQuickOpenPath"=""
+"LastSaveImagePath"=""
+"RedirectOpenToAppendThreshold"=dword:000003e8
+"FullscreenSeparateControls"=dword:00000000
+"AlwaysUseShortMenu"=dword:00000000
+"StillVideoDuration"=dword:0000000a
+"MouseLeftUpDelay"=dword:00000000
+"UseMediainfoLoadFileDuration"=dword:00000000
+"ModernThemeMode"=dword:00000002
+"TimerShowPercentage"=dword:00000000
+"PreventDisplaySleep"=dword:00000001
+"LastFileSaveCopyPath"=""
+"LastFileOpenDirPath"=""
+"CaptureDeinterlace"=dword:00000000
+"AutoFitFactorMin"=dword:0000004b
+"AutoFitFactorMax"=dword:0000004b
+"RememberExternalPlaylistPos"=dword:00000001
+"RememberTrackSelection"=dword:00000001
+"ShowAudioFormatInStatusbar"=dword:00000000
+"ShowCurrentTimeInOSD"=dword:00000000
+"OSDTransparency"=dword:00000040
+"OSDBorder"=dword:00000001
+"ExternalPlayListPath"=""
+"PauseWhileDraggingSeekbar"=dword:00000001
+"ConfirmFileDelete"=dword:00000001
+"OverrideDefaultStyle"=dword:00000000
+"OverrideAllStyles"=dword:00000000
+"ShowVolumePercentage"=dword:00000001
+"AudioBoostWarned"=dword:00000000
+"HideCaptureSettings"=dword:00000000
+"DebugLogMask"=dword:00000000
+"TimeOnSeekBar"=dword:00000000
+"TimeOnSeekBarLeft"=dword:00000000
+"CustomPresetControlState"=dword:00000003
+"CustomPresetCaption"=dword:00000001
+"StartupPreset"=dword:00000000
+"LastGPUCheck"=dword:00079092
+"GPUID1"="10de:2705"
+"GPUID2"="1414:008c"
+"HistoryMaxAgeDays"=dword:0000016d
+"HistoryExcludeFilter"=""
+"HistoryExcludeFilterPrivate"=""
+"NextFileInFolderSortByDate"=dword:00000000
+"HistoryInAppData"=dword:00000000
+"SecondarySubVerPos"=dword:00000000
+"ReplayGainMode"=dword:00000000
+"ReplayGainPreamp"=dword:00000000
+"ReplayGainPreventClipping"=dword:00000001
+"ConvertHLGToSDR"=dword:00000001
+"ModernThemeStyle"=dword:00000000
+"Win11NativeMenus"=dword:00000000
+"SubGlyphCacheMB"=dword:00000040
+"SPRoundedOpaqueBox"=dword:00000000
+"PauseWhenMinimized"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode]
+"Enable"=dword:00000000
+"ApplyDefaultModeAtFSExit"=dword:00000001
+"RestoreResAfterExit"=dword:00000001
+"Delay"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode0]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:00000000
+"FrameRateStop"=dword:00000000
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode1]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:016694e0
+"FrameRateStop"=dword:016debc8
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode2]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:016defb0
+"FrameRateStop"=dword:0175d338
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode3]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:0175d720
+"FrameRateStop"=dword:01851578
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode4]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:01c22260
+"FrameRateStop"=dword:01c97948
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode5]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:01c97d30
+"FrameRateStop"=dword:01d160b8
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode6]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:02f34f60
+"FrameRateStop"=dword:03028db8
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode7]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:038be5e0
+"FrameRateStop"=dword:0392b028
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode\Mode8]
+"Checked"=dword:00000001
+"FrameRateStart"=dword:0392b410
+"FrameRateStop"=dword:039b2438
+"AudioDelay"=dword:00000000
+"BPP"=dword:00000020
+"Freq"=dword:000000f0
+"SizeX"=dword:00000d70
+"SizeY"=dword:000005a0
+"Flags"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\PnSPresets]
+"Preset0"="Zoom to Widescreen,0.500,0.500,1.333,1.333"
+"Preset1"="Scale to 16:9 TV,0.500,0.500,1.000,1.333"
+"Preset2"="Zoom to Ultra-Widescreen,0.500,0.500,1.763,1.763"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Shaders]
+"Extra"=""
+"PreResize"=""
+"PostResize"=""
+"LastPreset"="Disabled"
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Shaders\Presets]
+"0"="Disabled"
+"PreResize0"=""
+"PostResize0"=""
+"1"="Sharpen"
+"PreResize1"=".\\Sharpen complex 2.hlsl"
+"PostResize1"=""
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars]
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Capture Settings]
+"DockState"=dword:0000e81c
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Capture Settings\State-SCBar-825]
+"sizeHorzCX"=dword:000000e7
+"sizeHorzCY"=dword:00000225
+"sizeVertCX"=dword:000000e7
+"sizeVertCY"=dword:00000225
+"sizeFloatCX"=dword:000000e7
+"sizeFloatCY"=dword:00000225
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Edit List Editor]
+"DockState"=dword:0000e81d
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Edit List Editor\State-SCBar-846]
+"sizeHorzCX"=dword:000000c8
+"sizeHorzCY"=dword:00000064
+"sizeVertCX"=dword:000000c8
+"sizeVertCY"=dword:00000064
+"sizeFloatCX"=dword:000000c8
+"sizeFloatCY"=dword:00000064
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Navigation Bar]
+"DockState"=dword:0000e81c
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Navigation Bar\State-SCBar-33415]
+"sizeHorzCX"=dword:000000a3
+"sizeHorzCY"=dword:00000071
+"sizeVertCX"=dword:000000a3
+"sizeVertCY"=dword:00000071
+"sizeFloatCX"=dword:000000a3
+"sizeFloatCY"=dword:00000071
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\PlayerToolBar]
+"DefaultToolbarSize"=dword:00000018
+"ToolbarAction1"=dword:00000000
+"ToolbarAction2"=dword:00000000
+"ToolbarAction3"=dword:00000000
+"ToolbarAction4"=dword:00000000
+"ToolbarRightAction1"=dword:00000000
+"ToolbarRightAction2"=dword:00000000
+"ToolbarRightAction3"=dword:00000000
+"ToolbarRightAction4"=dword:00000000
+"ToolbarType"=dword:00000000
+"ToolbarName"=""
+"ToolbarAlignment"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Playlist]
+"DockState"=dword:0000e81d
+"Visible"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Playlist\State-SCBar-824]
+"sizeHorzCX"=dword:0000012c
+"sizeHorzCY"=dword:000000c8
+"sizeVertCX"=dword:0000012c
+"sizeVertCY"=dword:00000410
+"sizeFloatCX"=dword:0000012c
+"sizeFloatCY"=dword:000000c8
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Subresync]
+"DockState"=dword:0000e81b
+
+[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\ToolBars\Subresync\State-SCBar-823]
+"sizeHorzCX"=dword:00000784
+"sizeHorzCY"=dword:000000c8
+"sizeVertCX"=dword:000000c8
+"sizeVertCY"=dword:000000c8
+"sizeFloatCX"=dword:000000c8
+"sizeFloatCY"=dword:000000c8

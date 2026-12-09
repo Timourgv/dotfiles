@@ -3,7 +3,8 @@
 # ==============================================================================
 # Restores: PowerShell 7 profile + execution policy, oh-my-posh themes,
 # Windows Terminal (settings + Catppuccin schemes), git config, fastfetch
-# config, Nerd Font, and the winget/choco/scoop package exports.
+# config, Nerd Font, the winget/choco/scoop package exports, MPC-HC/madVR
+# settings (HKCU registry) and Firefox profile files (scrubbed).
 #
 # Repo layout: install.ps1, export.ps1 and README.md at the root; the config
 # payloads live in configs\, prompt themes in themes\, package exports in
@@ -25,6 +26,8 @@ param(
     [string]$WtScheme    = 'Catppuccin Frappe',  # Windows Terminal color scheme
     [switch]$SkipPackages,
     [switch]$SkipTools,
+    [switch]$SkipMpc,
+    [switch]$SkipFirefox,
     [switch]$ResetWt
 )
 
@@ -193,6 +196,71 @@ if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
         try { oh-my-posh font install CascadiaCode; $ok = $true } catch { }
     }
     if (-not $ok) { Write-Warning "Font install failed - run 'oh-my-posh font install CascadiaCode' manually." }
+}
+
+
+# --------------------------------------------------------------------------
+# 7. MPC-HC + madVR settings (HKCU registry, no elevation needed)
+# --------------------------------------------------------------------------
+if (-not $SkipMpc) {
+    $mpcDir = Join-Path $src 'configs\mpc-hc'
+    if (Test-Path $mpcDir) {
+        foreach ($reg in Get-ChildItem $mpcDir -Filter *.reg) {
+            Write-Host "`n==> reg import $($reg.Name)" -ForegroundColor Cyan
+            # reg.exe wants UTF-16 .reg files; the repo keeps them UTF-8,
+            # so convert through a temp copy first.
+            $tmp = Join-Path $env:TEMP $reg.Name
+            [IO.File]::WriteAllText($tmp, [IO.File]::ReadAllText($reg.FullName, [Text.Encoding]::UTF8), [Text.Encoding]::Unicode)
+            reg import $tmp 2>$null
+            if ($LASTEXITCODE -eq 0) {
+                Write-Host "  imported: $($reg.Name)" -ForegroundColor DarkGray
+            } else {
+                Write-Warning "reg import failed for $($reg.Name)"
+            }
+            Remove-Item $tmp -Force -ErrorAction SilentlyContinue
+        }
+    } else {
+        Write-Host "`n==> No configs\mpc-hc directory - skipping player settings." -ForegroundColor DarkGray
+    }
+}
+
+# --------------------------------------------------------------------------
+# 8. Firefox profile settings + Violentmonkey userscripts
+# --------------------------------------------------------------------------
+if (-not $SkipFirefox) {
+    $ffSrc = Join-Path $src 'configs\firefox'
+    if (Test-Path $ffSrc) {
+        $profRoot = "$env:APPDATA\Mozilla\Firefox\Profiles"
+        $prof = $null
+        if (Test-Path $profRoot) {
+            $prof = Get-ChildItem $profRoot -Directory |
+                Where-Object { $_.Name -match '\.default' } | Select-Object -First 1
+        }
+        if (-not $prof) {
+            Write-Host "`n==> Firefox: no profile found - launch Firefox once, then re-run (or -SkipFirefox)." -ForegroundColor Yellow
+        } elseif (Get-Process firefox -ErrorAction SilentlyContinue) {
+            Write-Warning "Firefox is running - close it first, then re-run (prefs.js is only safe to replace while it is closed)."
+        } else {
+            Write-Host "`n==> Firefox profile: $($prof.Name)" -ForegroundColor Cyan
+            foreach ($f in @('prefs.js','containers.json','handlers.json','extension-preferences.json')) {
+                $srcF = Join-Path $ffSrc $f
+                if (Test-Path $srcF) {
+                    $dstF = Join-Path $prof.FullName $f
+                    if (Test-Path $dstF) { Copy-Item $dstF "$dstF.bak" -Force }
+                    Copy-Item $srcF $dstF -Force
+                    Write-Host "  restored: $f" -ForegroundColor DarkGray
+                }
+            }
+            Write-Host "  (logins, history and search engines are intentionally NOT in this repo)" -ForegroundColor DarkGray
+        }
+        # Violentmonkey has no import CLI: stage the scripts and tell the user.
+        if (Test-Path (Join-Path $ffSrc 'violentmonkey')) {
+            Write-Host "==> Violentmonkey userscripts: open the VM dashboard (about:addons -> Violentmonkey)" -ForegroundColor Cyan
+            Write-Host "    and drag the files from 'configs\firefox\violentmonkey' into its window." -ForegroundColor Cyan
+        }
+    } else {
+        Write-Host "`n==> No configs\firefox directory - skipping Firefox settings." -ForegroundColor DarkGray
+    }
 }
 
 # --------------------------------------------------------------------------

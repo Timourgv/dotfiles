@@ -9,6 +9,11 @@
 # Repo layout: install.ps1, export.ps1 and README.md stay at the root;
 # configs land in configs\, prompt themes in themes\, package exports in
 # exports\.
+#
+# MPC-HC/madVR settings come from the HKCU registry and are SCRUBBED on the
+# way in (playback history, file favorites, user paths, OpenSubtitles login).
+# Firefox profile files are scrubbed too (Sync account/identity lines, user
+# paths). Always review the diff before pushing.
 
 param([switch]$NoExports)
 
@@ -53,6 +58,86 @@ $wtSettings = @(
     "$env:LOCALAPPDATA\Microsoft\Windows Terminal\settings.json"
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 Copy-IntoRepo $wtSettings 'configs/WindowsTerminal.settings.json'
+
+
+# MPC-HC / madVR / MPC Video Renderer (HKCU registry, scrubbed on the way in)
+$regKeys = [ordered]@{
+    'HKCU\Software\MPC-HC\MPC-HC'                     = 'configs/mpc-hc/mpc-hc.reg'
+    'HKCU\Software\madshi\madVR'                       = 'configs/mpc-hc/madVR.reg'
+    'HKCU\Software\MPC-BE Filters\MPC Video Renderer' = 'configs/mpc-hc/mpc_video_renderer.reg'
+}
+foreach ($k in $regKeys.Keys) {
+    $rel = $regKeys[$k]
+    if (reg query $k 2>$null) {
+        $target = Join-Path $dst $rel
+        $targetDir = Split-Path $target -Parent
+        if (-not (Test-Path $targetDir)) { New-Item $targetDir -ItemType Directory -Force | Out-Null }
+        $tmp = Join-Path $env:TEMP (Split-Path $rel -Leaf)
+        reg export $k $tmp /y | Out-Null
+        # reg.exe writes UTF-16; keep the repo copy UTF-8 (no BOM), CRLF.
+        $text = [IO.File]::ReadAllText($tmp, [Text.Encoding]::Unicode)
+        Remove-Item $tmp -Force -ErrorAction SilentlyContinue
+        # --- scrub personal data before it can enter the repo ---
+        $lines = $text -split "`r`n"
+        $keep = $true
+        $clean = foreach ($line in $lines) {
+            if ($line -match '^\[(.+)\]\s*$') {
+                $keep = ($line -notmatch '\\MediaHistory(\\|\])') -and ($line -notmatch '\\Favorites\\Files\]$')
+            }
+            if (-not $keep) { continue }
+            if ($line -match '^"Name') { continue }                          # favorite entries
+            if ($line.Contains('C:\\Users\\')) { continue }             # user paths (any username)
+            if ($line -match 'OpenSubtitles|SubtitlesProviders') { continue } # login/credential
+            $line
+        }
+        [IO.File]::WriteAllText($target, ($clean -join "`r`n"), (New-Object Text.UTF8Encoding $false))
+        Write-Host "  updated (scrubbed): $rel" -ForegroundColor Green
+    } else {
+        Write-Host "  skipped (registry key not found): $rel" -ForegroundColor Yellow
+    }
+}
+
+# Firefox profile files (scrubbed on the way in)
+$profRoot = "$env:APPDATA\Mozilla\Firefox\Profiles"
+$prof = $null
+if (Test-Path $profRoot) {
+    $prof = Get-ChildItem $profRoot -Directory |
+        Where-Object { $_.Name -match '\.default' } | Select-Object -First 1
+}
+if ($prof) {
+    Write-Host "`n==> Firefox profile: $($prof.Name)" -ForegroundColor Cyan
+    foreach ($f in @('prefs.js','containers.json','handlers.json','extension-preferences.json')) {
+        Copy-IntoRepo (Join-Path $prof.FullName $f) "configs/firefox/$f"
+    }
+    # strip Sync account/identity lines and any user paths from prefs.js
+    $pf = Join-Path $dst 'configs\firefox\prefs.js'
+    if (Test-Path $pf) {
+        $clean = Get-Content $pf | Where-Object {
+            $_ -notmatch '^user_pref\("(services\.sync\.|identity\.fxaccounts\.)' -and
+            $_ -notmatch '^user_pref\("browser\.download\.lastDir"' -and
+            -not $_.Contains('C:\\Users\\')
+        }
+        Set-Content $pf $clean -Encoding UTF8
+    }
+    # clean extension list from the (machine-specific) extensions.json
+    $extJson = Join-Path $prof.FullName 'extensions.json'
+    if (Test-Path $extJson) {
+        $addons = (Get-Content $extJson -Raw | ConvertFrom-Json).addons
+        $list = foreach ($a in $addons) {
+            [pscustomobject]@{
+                id      = $a.id
+                name    = $a.defaultLocale.name
+                version = $a.version
+                type    = $a.type
+                source  = $a.sourceURI
+            }
+        }
+        $list | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $dst 'configs\firefox\extension-list.json')
+        Write-Host "  updated: configs/firefox/extension-list.json" -ForegroundColor Green
+    }
+} else {
+    Write-Host "  skipped: no Firefox profile found" -ForegroundColor Yellow
+}
 
 # Package exports
 if (-not $NoExports) {
