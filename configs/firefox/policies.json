@@ -13,18 +13,6 @@
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/belgium-eid/latest.xpi"
       },
-      "juraj.masiar@gmail.com_ScrollAnywhere": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/scroll_anywhere/latest.xpi"
-      },
-      "{7809d936-7f77-4373-93cd-8cfac159d738}": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/eparaksts-signing-extension/latest.xpi"
-      },
-      "private-relay@firefox.com": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/private-relay/latest.xpi"
-      },
       "addon@fastforward.team": {
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/fastforwardteam/latest.xpi"
@@ -32,22 +20,6 @@
       "gdpr@cavi.au.dk": {
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/consent-o-matic/latest.xpi"
-      },
-      "twitchantiban@timofey": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/twitch-chat-anti-ban/latest.xpi"
-      },
-      "{ac87cfd8-47b1-4401-b32e-f033af5ed96b}": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/get-cookies-txt-locally/latest.xpi"
-      },
-      "pywalfox@frewacom.org": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/pywalfox/latest.xpi"
-      },
-      "uscriptplus@mol.com": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/userscript-plus/latest.xpi"
       },
       "sponsorBlocker@ajay.app": {
         "installation_mode": "normal_installed",
@@ -57,21 +29,9 @@
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/bonjourr-startpage/latest.xpi"
       },
-      "jid1-Y3WfE7td45aWDw@jetpack": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/behind_the_overlay/latest.xpi"
-      },
-      "FirefoxColor@mozilla.com": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/firefox-color/latest.xpi"
-      },
       "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}": {
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/augmented-steam/latest.xpi"
-      },
-      "qwant-search-firefox@qwant.com": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/qwant-the-search-engine/latest.xpi"
       },
       "restoreGoogleMaps@stephanmc.com": {
         "installation_mode": "normal_installed",
@@ -97,21 +57,9 @@
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
       },
-      "{5cce4ab5-3d47-41b9-af5e-8203eea05245}": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/control-panel-for-twitter/latest.xpi"
-      },
-      "plasma-browser-integration@kde.org": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/plasma-integration/latest.xpi"
-      },
       "addon@darkreader.org": {
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi"
-      },
-      "jid1-OY8Xu5BsKZQa6A@jetpack": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://extensions.jdownloader.org/firefox.xpi"
       },
       "magnolia@12.34": {
         "installation_mode": "normal_installed",

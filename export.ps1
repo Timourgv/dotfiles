@@ -136,6 +136,7 @@ if ($prof) {
                 name    = $a.defaultLocale.name
                 version = $a.version
                 type    = $a.type
+                enabled = -not $a.userDisabled
                 source  = $a.sourceURI
             }
         }
@@ -146,6 +147,7 @@ if ($prof) {
         if (Test-Path $polFile) {
             $policyIds = (Get-Content $polFile -Raw | ConvertFrom-Json).policies.ExtensionSettings.PSObject.Properties.Name
             $uncovered = @($list | Where-Object {
+                $_.enabled -and
                 $_.type -eq 'extension' -and
                 $_.id -notmatch '@mozilla\.(org|com)$' -and
                 $policyIds -notcontains $_.id
