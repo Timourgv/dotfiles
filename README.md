@@ -69,7 +69,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font (installed via oh-my-posh), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
+Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
 
 ## Firefox extensions: automatic install
 
