@@ -49,6 +49,47 @@ $PSStyle.FileInfo.Directory    = "`e[38;2;203;166;247m" # Mauve
 $PSStyle.FileInfo.SymbolicLink = "`e[38;2;116;199;236m" # Sapphire
 $PSStyle.FileInfo.Executable   = "`e[38;2;166;227;161m" # Green
 
+# --- Auto-correct mistyped commands (fuzzy match on CommandNotFound) ---------
+# PowerShell's built-in hint only tells you the fix ('The most similar commands
+# are: notepad'); this swaps in the closest match and RUNS it, with a notice.
+# Only plain words are corrected, and only close matches are accepted.
+# Toggle with 'cmdfix'.
+if ($PSVersionTable.PSVersion -ge [version]'7.4') {
+    $global:__CmdFix = {
+        param($eventArgs)
+        $name = $eventArgs.CommandName
+        if ($name -notmatch '^[a-z][\w.-]*$') { return }   # plain words only
+        $best = $null
+        try {
+            $best = Get-Command -Name $name -UseFuzzyMatching -FuzzyMinimumDistance 3 -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+        } catch { return }
+        if (-not $best) { return }
+        $display = if ($best.CommandType -eq 'Application') { [IO.Path]::GetFileNameWithoutExtension($best.Name) } else { $best.Name }
+        if ($display -eq $name) { return }
+        Write-Host "  ~ '$name' -> '$display'  (auto-corrected; 'cmdfix' toggles this)" -ForegroundColor DarkYellow
+        $eventArgs.Command = $best
+    }
+    $ExecutionContext.InvokeCommand.CommandNotFoundAction = $global:__CmdFix
+}
+
+function Toggle-CmdAutocorrect {
+    <#
+    .SYNOPSIS
+    Toggles the mistyped-command auto-correct on/off for this session.
+    #>
+    if ($ExecutionContext.InvokeCommand.CommandNotFoundAction) {
+        $ExecutionContext.InvokeCommand.CommandNotFoundAction = $null
+        Write-Host "Auto-correct OFF - mistyped commands only get the default hint." -ForegroundColor Yellow
+    } elseif (Get-Variable __CmdFix -Scope Global -ErrorAction SilentlyContinue) {
+        $ExecutionContext.InvokeCommand.CommandNotFoundAction = $global:__CmdFix
+        Write-Host "Auto-correct ON." -ForegroundColor Green
+    } else {
+        Write-Host "Auto-correct is not available (needs PowerShell 7.4+)." -ForegroundColor Red
+    }
+}
+Set-Alias cmdfix Toggle-CmdAutocorrect
+
 # ------------------------------------------------------------------------------
 # 3. LAZY-LOADED TERMINAL ICONS (Loads on first 'ls' / 'dir' execution)
 # ------------------------------------------------------------------------------
