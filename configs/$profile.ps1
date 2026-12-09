@@ -56,7 +56,10 @@ $PSStyle.FileInfo.Executable   = "`e[38;2;166;227;161m" # Green
 # Toggle with 'cmdfix'.
 if ($PSVersionTable.PSVersion -ge [version]'7.4') {
     $global:__CmdFix = {
-        param($eventArgs)
+        # The engine invokes this as (sender, eventArgs): $args[1] holds the
+        # CommandLookupEventArgs (param($eventArgs) would bind the sender!)
+        $eventArgs = $args[1]
+        if ($null -eq $eventArgs) { return }
         $name = $eventArgs.CommandName
         if ($name -notmatch '^[a-z][\w.-]*$') { return }   # plain words only
         $best = $null
