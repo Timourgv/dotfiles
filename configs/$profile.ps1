@@ -118,18 +118,101 @@ function Update-Winget {
     }
 }
 
-# Helper: Run 'winget upgrade' without footer notices for pinned/unknown packages
+# Helper: Run 'winget upgrade' as a clean, aligned table (parses winget's output)
 function Get-WingetPending {
     <#
     .SYNOPSIS
-    Lists Winget updates without the footer noise for pinned/unknown packages.
+    Lists pending Winget updates as a clean, aligned table with a summary line.
+    .DESCRIPTION
+    winget's own table ignores the terminal width once its output is captured,
+    so the columns collide and wrap. This helper locates the table in winget's
+    output, parses it into objects and re-renders it with Format-Table, which
+    always matches the current window width.
+    .EXAMPLE
+    Get-WingetPending
     #>
     $prevEncoding = [Console]::OutputEncoding
     [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
     try {
-        winget upgrade | Where-Object {
-            $_ -notmatch 'cannot be determined|have pins that prevent upgrade|--include-unknown|--include-pinned' -and
-            $_ -notmatch '^\s*[-\\|/]\s*$'
+        $raw = @(winget upgrade)
+        $noise = 'cannot be determined|have pins|--include-unknown|--include-pinned'
+
+        # Find the table: a separator line like '----  ----  ------  -----'
+        $sepIdx = -1
+        for ($i = 0; $i -lt $raw.Count; $i++) {
+            if ($raw[$i] -match '^\s*-{2,}(\s+-{2,})+') { $sepIdx = $i; break }
+        }
+        if ($sepIdx -lt 1) {
+            # No table, just prose ('No available upgrade found.' or errors)
+            $raw | Where-Object { $_.Trim() -and $_ -notmatch $noise -and $_ -notmatch '^\s*[-\\|/]\s*$' }
+            return
+        }
+
+        # Derive each column's [start, end) offsets from the separator line
+        $header = $raw[$sepIdx - 1]
+        $sep   = $raw[$sepIdx]
+        $spans = @(); $pos = 0
+        while ($pos -lt $sep.Length) {
+            if ($sep[$pos] -eq '-') {
+                $end = $pos
+                while ($end -lt $sep.Length -and $sep[$end] -eq '-') { $end++ }
+                $spans += ,@($pos, $end); $pos = $end
+            } else { $pos++ }
+        }
+        $names = foreach ($s in $spans) {
+            $header.Substring($s[0], [Math]::Min($s[1] - $s[0], $header.Length - $s[0])).Trim()
+        }
+
+        # Slice each row at those offsets, until the first blank line
+        $rows = [System.Collections.Generic.List[object]]::new()
+        $i = $sepIdx + 1
+        for (; $i -lt $raw.Count -and $raw[$i].Trim(); $i++) {
+            $line = $raw[$i]
+            $obj = [ordered]@{}
+            for ($c = 0; $c -lt $spans.Count; $c++) {
+                $s = $spans[$c][0]
+                $e = [Math]::Min($spans[$c][1], $line.Length)
+                $obj[$names[$c]] = if ($line.Length -gt $s) { $line.Substring($s, $e - $s).Trim() } else { '' }
+            }
+            $entry = [pscustomobject]$obj
+            # A name long enough to wrap lands on its own line: other columns empty
+            if ($rows.Count -and -not $entry.($names[1]) -and -not $entry.($names[2])) {
+                $last = $rows[$rows.Count - 1]
+                $last.($names[0]) = "$($last.($names[0])) $($entry.($names[0]))"
+            } else {
+                $rows.Add($entry)
+            }
+        }
+
+        # Canonical column names: Name, Id, Version, Available, Source
+        $iN = [array]::IndexOf($names, 'Name');    $iI = [array]::IndexOf($names, 'Id')
+        $iV = [array]::IndexOf($names, 'Version'); $iA = [array]::IndexOf($names, 'Available')
+        $iS = [array]::IndexOf($names, 'Source')
+        if (-1 -in $iN, $iI, $iV, $iA, $iS) {
+            # Unexpected layout: print the raw output as-is
+            $raw | Where-Object { $_.Trim() -and $_ -notmatch $noise }
+            return
+        }
+        $updates = foreach ($r in $rows) {
+            [pscustomobject][ordered]@{
+                Name    = $r.($names[$iN])
+                Id      = $r.($names[$iI])
+                Current = $r.($names[$iV])
+                Latest  = $r.($names[$iA])
+                Source  = $r.($names[$iS])
+            }
+        }
+
+        if ($updates) {
+            $updates | Sort-Object Name | Format-Table -AutoSize -Wrap
+            Write-Host ("  {0} winget update{1} pending. Run 'upwinget' to install them." -f @($updates).Count, $(if (@($updates).Count -ne 1) { 's' })) -ForegroundColor Yellow
+        } else {
+            Write-Host "  All winget packages are up to date." -ForegroundColor Green
+        }
+        # Any remaining prose after the table (source warnings etc.)
+        if ($i -lt $raw.Count) {
+            $footer = @($raw[$i..($raw.Count - 1)] | Where-Object { $_.Trim() -and $_ -notmatch $noise })
+            foreach ($f in $footer) { Write-Host "  $f" -ForegroundColor DarkGray }
         }
     } finally {
         [Console]::OutputEncoding = $prevEncoding
