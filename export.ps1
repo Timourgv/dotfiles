@@ -82,7 +82,10 @@ foreach ($k in $regKeys.Keys) {
         $keep = $true
         $clean = foreach ($line in $lines) {
             if ($line -match '^\[(.+)\]\s*$') {
-                $keep = ($line -notmatch '\\MediaHistory(\\|\])') -and ($line -notmatch '\\Favorites\\Files\]$')
+                $keep = ($line -notmatch '\\MediaHistory(\\|\])') -and
+                        ($line -notmatch '\\Favorites\\Files\]$') -and
+                        ($line -notmatch '\\PlaylistHistory(\\|\])') -and
+                        ($line -notmatch '\\Recent Dub List\]$')
             }
             if (-not $keep) { continue }
             if ($line -match '^"Name') { continue }                          # favorite entries

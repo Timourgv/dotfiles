@@ -111,7 +111,7 @@ scoop import "$src\exports\scoop-packages.json"
 
 Nothing personal is meant to live in this repo. `export.ps1` re-applies these rules on every export, but **review the diff before pushing**:
 
-- **MPC-HC** (`configs/mpc-hc/mpc-hc.reg`): the playback history (`MediaHistory`), file favorites (`Favorites\Files`), any `C:\Users\...` paths, media folder paths (`DVDPath`, `SnapshotPath`), and the OpenSubtitles login (`SubtitlesProviders`) are stripped.
+- **MPC-HC** (`configs/mpc-hc/mpc-hc.reg`): the playback history (`MediaHistory`, `PlaylistHistory`), the recent dubs list (`Recent Dub List`), file favorites (`Favorites\Files`), any `C:\Users\...` paths, media folder paths (`DVDPath`, `SnapshotPath`), and the OpenSubtitles login (`SubtitlesProviders`) are stripped.
 - **Firefox** (`configs/firefox/prefs.js`): all `services.sync.*` and `identity.fxaccounts.*` lines (account identity, device name) and any `C:\Users\...` paths are stripped. `containers.json`, `handlers.json` and `extension-preferences.json` are clean by construction; logins/cookies/history were never exported. `policies.json` holds only public extension IDs and AMO download URLs.
 - **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
 - **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.

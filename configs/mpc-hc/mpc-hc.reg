@@ -540,17 +540,6 @@ Windows Registry Editor Version 5.00
 "WheelLeft"="0;0;0;0"
 "WheelRight"="0;0;0;0"
 
-[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory]
-
-[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory\O1j4zqGmHMeW]
-"Position"=dword:ffffffff
-"LastUpdated"="2026-12-09T02:35:20.045889Z"
-
-[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Recent Dub List]
-"Dub1"="http://149.202.91.31/temp/radarr/2012%20(2009)%20%5b1080p%5d/2012.2009.BluRay.720p.x264.YIFY.srt"
-"Dub2"="http://149.202.91.31/movies/Reign.Of.Fire.2002.1080p.BluRay.x265-RARBG/Subs/5_English.srt"
-"Dub3"="http://149.202.91.31/temp/Men%20In%20Black%203%20(2012)%20%5b1080p%5d/Men.in.Black.3.2012.1080p.BluRay.x264.YIFY.srt"
-
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings]
 "DSVidRen"=dword:0000000e
 "AutoloadSubtitles"=dword:00000001
