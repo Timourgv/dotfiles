@@ -340,77 +340,77 @@
     "name": "Form Autofill",
     "version": "1.0.1",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "pictureinpicture@mozilla.org",
     "name": "Picture-In-Picture",
     "version": "1.0.0",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "addons-search-detection@mozilla.com",
     "name": "Add-ons Search Detection",
     "version": "3.0.0",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "webcompat@mozilla.org",
     "name": "Web Compatibility Interventions",
     "version": "161.1.0",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "newtab@mozilla.org",
     "name": "New Tab",
     "version": "161.1.0",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "ipp-activator@mozilla.com",
     "name": "IPP Activator",
     "version": "0.4",
     "type": "extension",
-    "source": "app-builtin-addons"
+    "source": null
   },
   {
     "id": "default-theme@mozilla.org",
     "name": "System theme — auto",
     "version": "1.4.2",
     "type": "theme",
-    "source": "app-builtin"
+    "source": null
   },
   {
     "id": "addons-search-detection@mozilla.com",
     "name": "Add-ons Search Detection",
     "version": "3.0.0",
     "type": "extension",
-    "source": "app-builtin"
+    "source": null
   },
   {
     "id": "firefox-compact-light@mozilla.org",
     "name": "Light",
     "version": "1.3.4",
     "type": "theme",
-    "source": "app-builtin"
+    "source": null
   },
   {
     "id": "firefox-compact-dark@mozilla.org",
     "name": "Dark",
     "version": "1.3.4",
     "type": "theme",
-    "source": "app-builtin"
+    "source": null
   },
   {
     "id": "firefox-alpenglow@mozilla.org",
     "name": "Firefox Alpenglow",
     "version": "1.5.3",
     "type": "theme",
-    "source": "app-builtin"
+    "source": null
   },
   {
     "id": "newtab@mozilla.org",
@@ -420,17 +420,17 @@
     "source": "https://archive.mozilla.org/pub/system-addons/newtab/newtab-163.0.0-build1/newtab.xpi"
   },
   {
-    "id": "addon@darkreader.org",
-    "name": "Dark Reader",
-    "version": "4.9.136",
-    "type": "extension",
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5348824/darkreader-4.9.136.xpi"
-  },
-  {
     "id": "plasma-browser-integration@kde.org",
     "name": "Plasma Integration",
     "version": "2.2.1",
     "type": "extension",
     "source": "https://addons.mozilla.org/firefox/downloads/file/5353001/plasma_integration-2.2.1.xpi"
+  },
+  {
+    "id": "addon@darkreader.org",
+    "name": "Dark Reader",
+    "version": "4.9.137",
+    "type": "extension",
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi"
   }
 ]

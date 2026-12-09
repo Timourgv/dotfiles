@@ -226,14 +226,14 @@ Windows Registry Editor Version 5.00
 "WindowPlacement"="158,51,795,289,1,0,-1,-1"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
-"WindowPlacement"="60,103,559,461,1,0,-1,-1"
+"WindowPlacement"="34,77,533,435,1,0,-1,-1"
 "DLUSize"="276,170"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
 "ColWidth"="150,441,100,40,40,70,250,40,40,"
 "SortColumn"=dword:00000005
 "SortOrder"=dword:ffffffff
-"WindowPlacement"="60,103,951,547,1,0,0,0"
+"WindowPlacement"="34,77,925,521,1,0,0,0"
 "DLUSize"="500,216"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
@@ -272,8 +272,6 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\Devices]
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\DVDs]
-
-[HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Favorites\Files]
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\FileFormats2]
 "avi"="avi"
@@ -545,8 +543,8 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory]
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory\O1j4zqGmHMeW]
-"Position"=dword:00000000
-"LastUpdated"="2026-12-06T22:00:36.740673Z"
+"Position"=dword:ffffffff
+"LastUpdated"="2026-12-09T01:27:35.785914Z"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Recent Dub List]
 "Dub1"="http://149.202.91.31/temp/radarr/2012%20(2009)%20%5b1080p%5d/2012.2009.BluRay.720p.x264.YIFY.srt"
@@ -580,7 +578,7 @@ Windows Registry Editor Version 5.00
 "DefaultVideoFrame"=dword:00000004
 "KeepAspectRatio"=dword:00000001
 "CompMonDeskARDiff"=dword:00000000
-"Volume"=dword:00000046
+"Volume"=dword:0000005a
 "Balance"=dword:00000000
 "VolumeStep"=dword:00000005
 "SpeedStep"=dword:00000000
@@ -661,6 +659,7 @@ Windows Registry Editor Version 5.00
 "BlockVSFilter"=dword:00000001
 "EnableWorkerThreadForOpening"=dword:00000001
 "ReportFailedPins"=dword:00000001
+"DVDPath"="D:\\Torrents\\Point Break (2015) DVD5\\VIDEO_TS"
 "UseDVDPath"=dword:00000000
 "MenuLang"=dword:00000000
 "AudioLang"=dword:00000000
@@ -1098,3 +1097,4 @@ Windows Registry Editor Version 5.00
 "sizeVertCY"=dword:000000c8
 "sizeFloatCX"=dword:000000c8
 "sizeFloatCY"=dword:000000c8
+

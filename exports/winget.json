@@ -1,235 +1,97 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-11-24T03:39:43.179-00:00",
+	"CreationDate" : "2026-12-09T03:10:28.016-00:00",
 	"Sources" : 
 	[
 		{
 			"Packages" : 
 			[
 				{
-					"PackageIdentifier" : "NexusMods.Vortex"
-				},
-				{
-					"PackageIdentifier" : "CPUID.CPU-Z.AORUS"
-				},
-				{
-					"PackageIdentifier" : "voidtools.Everything"
-				},
-				{
-					"PackageIdentifier" : "Git.Git"
-				},
-				{
-					"PackageIdentifier" : "REALiX.HWiNFO"
-				},
-				{
-					"PackageIdentifier" : "MHNexus.HxD"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VSTOR"
-				},
-				{
-					"PackageIdentifier" : "Notepad++.Notepad++"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.OneDrive"
-				},
-				{
-					"PackageIdentifier" : "SumatraPDF.SumatraPDF"
-				},
-				{
-					"PackageIdentifier" : "JAMSoftware.TreeSize.Free"
+					"PackageIdentifier" : "7zip.7zip"
 				},
 				{
 					"PackageIdentifier" : "AntibodySoftware.WizTree"
 				},
 				{
-					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2010.x64"
-				},
-				{
-					"PackageIdentifier" : "7zip.7zip"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.ServerSpeechPlatformRuntime"
-				},
-				{
-					"PackageIdentifier" : "Logitech.GHUB"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2008.x64"
-				},
-				{
-					"PackageIdentifier" : "Google.GoogleDrive"
-				},
-				{
-					"PackageIdentifier" : "GOG.Galaxy"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.GameInput"
-				},
-				{
-					"PackageIdentifier" : "Corsair.iCUE.5"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.WindowsPCHealthCheck"
-				},
-				{
-					"PackageIdentifier" : "Nvidia.PhysX"
-				},
-				{
-					"PackageIdentifier" : "dotPDN.PaintDotNet"
-				},
-				{
-					"PackageIdentifier" : "Intel.IntelExtremeTuningUtility"
-				},
-				{
 					"PackageIdentifier" : "BelgianGovernment.eIDmiddleware"
-				},
-				{
-					"PackageIdentifier" : "Intel.ProcessorDiagnosticTool"
-				},
-				{
-					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
 				},
 				{
 					"PackageIdentifier" : "Blizzard.BattleNet"
 				},
 				{
-					"PackageIdentifier" : "Google.Chrome.EXE"
-				},
-				{
-					"PackageIdentifier" : "CodecGuide.K-LiteCodecPack.Standard"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.Edge"
-				},
-				{
-					"PackageIdentifier" : "CreativeTechnology.OpenAL"
-				},
-				{
-					"PackageIdentifier" : "RockstarGames.Launcher"
-				},
-				{
-					"PackageIdentifier" : "Valve.Steam"
-				},
-				{
-					"PackageIdentifier" : "Ubisoft.Connect"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2013.x64"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.6"
-				},
-				{
-					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
-				},
-				{
-					"PackageIdentifier" : "Python.Launcher"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.WindowsInstallationAssistant"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.9"
+					"PackageIdentifier" : "CPUID.CPU-Z.AORUS"
 				},
 				{
 					"PackageIdentifier" : "Chocolatey.ChocolateyGUI"
 				},
 				{
-					"PackageIdentifier" : "Futuremark.FuturemarkSystemInfo"
+					"PackageIdentifier" : "CodecGuide.K-LiteCodecPack.Standard"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2012.x86"
+					"PackageIdentifier" : "Corsair.iCUE.5"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.DotNet.SDK.7"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.7"
-				},
-				{
-					"PackageIdentifier" : "Nervosys.Nvtop"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2005.x86"
-				},
-				{
-					"PackageIdentifier" : "Intel.ProcessorIdentificationUtility"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.10"
+					"PackageIdentifier" : "CreativeTechnology.OpenAL"
 				},
 				{
 					"PackageIdentifier" : "Devolutions.UniGetUI"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2008.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2013.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.XNARedist"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2010.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.PowerShell"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2012.x64"
-				},
-				{
 					"PackageIdentifier" : "ElectronicArts.EADesktop"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.8"
+					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
 				},
 				{
-					"PackageIdentifier" : "amir1376.ABDownloadManager"
+					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
+				},
+				{
+					"PackageIdentifier" : "Futuremark.FuturemarkSystemInfo"
+				},
+				{
+					"PackageIdentifier" : "GOG.Galaxy"
+				},
+				{
+					"PackageIdentifier" : "Git.Git"
+				},
+				{
+					"PackageIdentifier" : "Google.Chrome.EXE"
+				},
+				{
+					"PackageIdentifier" : "Google.GeminiDesktop"
+				},
+				{
+					"PackageIdentifier" : "Google.GoogleDrive"
 				},
 				{
 					"PackageIdentifier" : "Gyan.FFmpeg"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.Sysinternals.Autoruns"
+					"PackageIdentifier" : "Intel.IntelExtremeTuningUtility"
 				},
 				{
-					"PackageIdentifier" : "OCBase.OCCT.Personal"
+					"PackageIdentifier" : "Intel.ProcessorDiagnosticTool"
 				},
 				{
-					"PackageIdentifier" : "Ookla.Speedtest.CLI"
+					"PackageIdentifier" : "Intel.ProcessorIdentificationUtility"
 				},
 				{
-					"PackageIdentifier" : "SatisfactoryModding.SatisfactoryModManager"
+					"PackageIdentifier" : "JAMSoftware.TreeSize.Free"
 				},
 				{
-					"PackageIdentifier" : "ebkr.r2modman"
+					"PackageIdentifier" : "JanDeDobbeleer.OhMyPosh"
 				},
 				{
-					"PackageIdentifier" : "ajeetdsouza.zoxide"
-				},
-				{
-					"PackageIdentifier" : "Session.Session"
-				},
-				{
-					"PackageIdentifier" : "ParadoxInteractive.ParadoxLauncher"
+					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
 				},
 				{
 					"PackageIdentifier" : "LOOT.LOOT"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.Teams"
+					"PackageIdentifier" : "Logitech.GHUB"
+				},
+				{
+					"PackageIdentifier" : "MHNexus.HxD"
 				},
 				{
 					"PackageIdentifier" : "MicaForEveryone.MicaForEveryone"
@@ -241,10 +103,49 @@
 					"PackageIdentifier" : "Microsoft.DirectX"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.10"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.6"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.7"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.8"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.9"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.DotNet.Native.Runtime"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.DotNet.SDK.7"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.Edge"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.GameInput"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.OneDrive"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.Outlook"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.PowerShell"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.ServerSpeechPlatformRuntime"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.Sysinternals.Autoruns"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.Teams"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.UI.Xaml.2.6"
@@ -259,10 +160,46 @@
 					"PackageIdentifier" : "Microsoft.VCLibs.12"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.VCLibs.14"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.VCLibs.Desktop.14"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.VCLibs.14"
+					"PackageIdentifier" : "Microsoft.VCRedist.2005.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2008.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2008.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2010.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2010.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2012.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2012.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2013.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2013.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VSTOR"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.2"
@@ -289,10 +226,85 @@
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.2"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.WindowsInstallationAssistant"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.WindowsPCHealthCheck"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.WindowsTerminal"
 				},
 				{
-					"PackageIdentifier" : "JanDeDobbeleer.OhMyPosh"
+					"PackageIdentifier" : "Microsoft.XNARedist"
+				},
+				{
+					"PackageIdentifier" : "Nervosys.Nvtop"
+				},
+				{
+					"PackageIdentifier" : "NexusMods.Vortex"
+				},
+				{
+					"PackageIdentifier" : "Notepad++.Notepad++"
+				},
+				{
+					"PackageIdentifier" : "Nvidia.PhysX"
+				},
+				{
+					"PackageIdentifier" : "OCBase.OCCT.Personal"
+				},
+				{
+					"PackageIdentifier" : "Ookla.Speedtest.CLI"
+				},
+				{
+					"PackageIdentifier" : "ParadoxInteractive.ParadoxLauncher"
+				},
+				{
+					"PackageIdentifier" : "Python.Launcher"
+				},
+				{
+					"PackageIdentifier" : "REALiX.HWiNFO"
+				},
+				{
+					"PackageIdentifier" : "Rclone.Rclone"
+				},
+				{
+					"PackageIdentifier" : "RockstarGames.Launcher"
+				},
+				{
+					"PackageIdentifier" : "SatisfactoryModding.SatisfactoryModManager"
+				},
+				{
+					"PackageIdentifier" : "Session.Session"
+				},
+				{
+					"PackageIdentifier" : "SumatraPDF.SumatraPDF"
+				},
+				{
+					"PackageIdentifier" : "Ubisoft.Connect"
+				},
+				{
+					"PackageIdentifier" : "Valve.Steam"
+				},
+				{
+					"PackageIdentifier" : "Vencord.Vesktop"
+				},
+				{
+					"PackageIdentifier" : "ajeetdsouza.zoxide"
+				},
+				{
+					"PackageIdentifier" : "amir1376.ABDownloadManager"
+				},
+				{
+					"PackageIdentifier" : "beeradmoore.dlss-swapper"
+				},
+				{
+					"PackageIdentifier" : "dotPDN.PaintDotNet"
+				},
+				{
+					"PackageIdentifier" : "ebkr.r2modman"
+				},
+				{
+					"PackageIdentifier" : "voidtools.Everything"
 				}
 			],
 			"SourceDetails" : 
@@ -307,10 +319,10 @@
 			"Packages" : 
 			[
 				{
-					"PackageIdentifier" : "XPFMNZ2F440G2L"
+					"PackageIdentifier" : "9PNRBTZXMB4Z"
 				},
 				{
-					"PackageIdentifier" : "9PNRBTZXMB4Z"
+					"PackageIdentifier" : "XPFMNZ2F440G2L"
 				}
 			],
 			"SourceDetails" : 
@@ -322,5 +334,5 @@
 			}
 		}
 	],
-	"WinGetVersion" : "1.29.380"
+	"WinGetVersion" : "1.30.310"
 }
