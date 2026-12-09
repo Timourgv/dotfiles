@@ -226,14 +226,14 @@ Windows Registry Editor Version 5.00
 "WindowPlacement"="158,51,795,289,1,0,-1,-1"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
-"WindowPlacement"="34,77,533,435,1,0,-1,-1"
+"WindowPlacement"="346,389,845,747,1,0,-1,-1"
 "DLUSize"="276,170"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
 "ColWidth"="150,441,100,40,40,70,250,40,40,"
 "SortColumn"=dword:00000005
 "SortOrder"=dword:ffffffff
-"WindowPlacement"="34,77,925,521,1,0,0,0"
+"WindowPlacement"="346,389,1237,833,1,0,0,0"
 "DLUSize"="500,216"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
@@ -544,7 +544,7 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\PlaylistHistory\O1j4zqGmHMeW]
 "Position"=dword:ffffffff
-"LastUpdated"="2026-12-09T01:27:35.785914Z"
+"LastUpdated"="2026-12-09T02:35:20.045889Z"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Recent Dub List]
 "Dub1"="http://149.202.91.31/temp/radarr/2012%20(2009)%20%5b1080p%5d/2012.2009.BluRay.720p.x264.YIFY.srt"
