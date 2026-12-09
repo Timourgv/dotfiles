@@ -1,6 +1,32 @@
-# Timour's dotfiles
+<h3 align="center">
+  <img src="https://raw.githubusercontent.com/Timourgv/dotfiles/master/assets/banner.svg" alt="dotfiles" width="640"/>
+</h3>
 
-One-shot setup for a Windows 11 machine: PowerShell 7 profile, oh-my-posh prompt, Windows Terminal with Catppuccin schemes, git config, fastfetch, the winget/choco/scoop package exports, MPC-HC/madVR settings, and Firefox profile files (scrubbed of personal data) with its extensions auto-installing from AMO via an enterprise policy.
+<p align="center">
+  One script to restore a whole <b>Windows 11</b> machine: the PowerShell 7 profile and oh-my-posh prompt,
+  Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco/scoop app lists,
+  MPC-HC/madVR settings, and a Firefox profile whose extensions install themselves from AMO.
+</p>
+
+<h6 align="center">
+  <a href="#-fresh-install">Install</a> ·
+  <a href="#-day-to-day-sync">Sync</a> ·
+  <a href="#-repo-layout">Layout</a> ·
+  <a href="#-what-each-file-restores">Restores</a> ·
+  <a href="#-firefox-extensions-automatic-install">Firefox</a> ·
+  <a href="#-privacy-what-gets-scrubbed">Privacy</a> ·
+  <a href="#-quirks-worth-knowing">Quirks</a>
+</h6>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PowerShell-7.7-8caaee?style=for-the-badge&labelColor=303446&logo=powershell&logoColor=c6d0f5" alt="PowerShell 7.7"/>
+  <img src="https://img.shields.io/badge/Windows-11-ca9ee6?style=for-the-badge&labelColor=303446&logo=windows11&logoColor=c6d0f5" alt="Windows 11"/>
+  <img src="https://img.shields.io/badge/Catppuccin-Frappe-f4b8e4?style=for-the-badge&labelColor=303446" alt="Catppuccin Frappe"/>
+  <img src="https://img.shields.io/badge/oh--my--posh-prompt-a6d189?style=for-the-badge&labelColor=303446" alt="oh-my-posh"/>
+  <img src="https://img.shields.io/badge/packages-winget%20%2F%20choco%20%2F%20scoop-ef9f76?style=for-the-badge&labelColor=303446" alt="winget, choco and scoop"/>
+</p>
+
+## 📁 Repo layout
 
 ```
 dotfiles/
@@ -14,7 +40,9 @@ dotfiles/
 └── exports/      ← winget / Chocolatey / Scoop package lists
 ```
 
-## Fresh install (elevated-free, self-elevates for Chocolatey)
+## 🚀 Fresh install
+
+Elevated-free, self-elevates for Chocolatey:
 
 ```powershell
 git clone https://github.com/Timourgv/dotfiles.git
@@ -34,7 +62,7 @@ Handy switches:
 
 On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
 
-## Day-to-day: sync your settings into the repo
+## 🔄 Day-to-day sync
 
 After changing your profile, Terminal settings, installed apps, ...:
 
@@ -45,33 +73,55 @@ git diff
 git add -A; git commit -m 'Sync dotfiles'; git push
 ```
 
-## What each file restores
+## 📦 What each file restores
+
+### 🐚 Shell & prompt
 
 | File | Restore target |
 | --- | --- |
 | `configs/$profile.ps1` | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` (profile + `cmds` cheat sheet) |
 | `configs/powershell.config.json` | `~\Documents\PowerShell\powershell.config.json` (ExecutionPolicy RemoteSigned) |
+| `configs/catppuccin.omp.json` | `~\Documents\PowerShell\themes\catppuccin.omp.json` (prompt theme fallback) |
+| `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
+
+### 🖥️ Windows Terminal & tools
+
+| File | Restore target |
+| --- | --- |
 | `configs/WindowsTerminal.settings.json` | Windows Terminal `settings.json` (kept unless `-ResetWt`; backup made as `.bak`) |
 | `configs/install-wt-schemes.ps1` | Windows Terminal Catppuccin color schemes |
-| `configs/catppuccin.omp.json` | `~\Documents\PowerShell\themes\catppuccin.omp.json` (prompt theme fallback) |
 | `configs/.gitconfig` | `~\.gitconfig` |
 | `configs/fastfetch.config.jsonc` | `~\.config\fastfetch\config.jsonc` |
-| `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
+
+### 🎬 MPC-HC / madVR
+
+| File | Restore target |
+| --- | --- |
 | `configs/mpc-hc/mpc-hc.reg` | MPC-HC settings via `reg import` (HKCU, no elevation) |
 | `configs/mpc-hc/madVR.reg` | madVR settings via `reg import` |
 | `configs/mpc-hc/mpc_video_renderer.reg` | MPC Video Renderer settings via `reg import` |
+
+### 🦊 Firefox
+
+| File | Restore target |
+| --- | --- |
 | `configs/firefox/prefs.js` | Firefox profile `prefs.js` (backup `.bak` made; Firefox must be closed) |
 | `configs/firefox/containers.json`, `handlers.json`, `extension-preferences.json` | same files in the default profile |
 | `configs/firefox/extension-list.json` | informational: snapshot of installed extensions/themes |
-| `configs/firefox/policies.json` | Firefox enterprise policy: auto-installs the extensions (latest from AMO) into `<Firefox install dir>\\distribution\\policies.json` |
+| `configs/firefox/policies.json` | Firefox enterprise policy: auto-installs the extensions (latest from AMO) into `<Firefox install dir>\distribution\policies.json` |
 | `configs/firefox/violentmonkey/*.user.js` | Violentmonkey userscripts, manual import via the VM dashboard |
+
+### 📋 Packages
+
+| File | Restore target |
+| --- | --- |
 | `exports/winget.json` | `winget import` (apps list) |
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
+**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
 
-## Firefox extensions: automatic install
+## 🦊 Firefox extensions: automatic install
 
 `configs/firefox/policies.json` is a Firefox [enterprise policy](https://support.mozilla.org/kb/setting-corporate-policies-firefox). install.ps1 copies it to `<Firefox install dir>\distribution\policies.json` (one elevated copy), and from the next launch Firefox installs every listed extension at its **latest AMO version** and keeps it updated like a normal add-on:
 
@@ -79,8 +129,12 @@ Not in the repo: modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed 
 - Extensions already installed from AMO just get picked up by the policy; nothing is reinstalled.
 - `about:addons`/`about:policies` will say "Managed by your organization" - that's this local file, not an actual organization.
 - When you install a **new** extension, `.\export.ps1` warns if it is missing from the policy; add a block with its GUID and `https://addons.mozilla.org/firefox/downloads/latest/<slug>/latest.xpi` to have it restored on fresh machines. The GUIDs/slugs were verified against the AMO API.
+- **Violentmonkey userscripts** can't be injected by policies: import the repo copies once from the VM dashboard.
 
-## Manual restore (no script)
+## 🧩 Manual restore (no script)
+
+<details>
+<summary>Click to expand the copy-paste version</summary>
 
 ```powershell
 $src = 'C:\path\to\dotfiles'
@@ -107,7 +161,9 @@ choco install "$src\exports\ChocolateyList.config" -y
 scoop import "$src\exports\scoop-packages.json"
 ```
 
-## Privacy: what gets scrubbed
+</details>
+
+## 🔒 Privacy: what gets scrubbed
 
 Nothing personal is meant to live in this repo. `export.ps1` re-applies these rules on every export, but **review the diff before pushing**:
 
@@ -116,7 +172,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
 - **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.
 
-## Quirks worth knowing
+## ⚠️ Quirks worth knowing
 
 - **Scoop refuses admin.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
 - **Portable theme fallback.** The fallback theme lives in `~\Documents\PowerShell\themes\` next to the theme pack, so nothing depends on a specific drive letter (this used to be `D:\Backup\`).
@@ -124,3 +180,5 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Close Firefox before restoring** its profile files; install.ps1 warns and skips if Firefox is running. A `.bak` of each overwritten file is made in the profile folder.
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
 - **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.
+
+<h6 align="center">Made with 💜 and Catppuccin Frappe</h6>
