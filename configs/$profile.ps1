@@ -374,6 +374,76 @@ Set-Alias gup Send-GDrive
 Set-Alias gls Get-GDriveChild
 Set-Alias gdc Set-GDriveLocation
 
+# --- Dotfiles Sync (github.com/Timourgv/dotfiles) ---
+# dotfiles: workflow reminder for the dotfiles repo
+#   'dotfiles'       show the pull / export / commit / push cheat card
+#   'dotfiles pull'  git pull in ~\dotfiles (always pull BEFORE exporting)
+#   'dotfiles sync'  pull + run export.ps1, then you review and push
+function Sync-Dotfiles {
+    <#
+    .SYNOPSIS
+    Reminder and helper for the dotfiles repo (github.com/Timourgv/dotfiles).
+    .DESCRIPTION
+    No args  : prints the pull / export / commit / push cheat card.
+    pull     : git pull in the clone (~\dotfiles).
+    sync     : pull, then run export.ps1 (stages changes; never commits).
+    #>
+    param([string]$Action = '')
+
+    $repo = Join-Path $HOME 'dotfiles'
+    $mauve  = "`e[38;2;203;166;247m"
+    $green  = "`e[38;2;166;227;161m"
+    $yellow = "`e[38;2;249;226;175m"
+    $blue   = "`e[38;2;137;180;250m"
+    $muted  = "`e[38;2;108;112;134m"
+    $reset  = "`e[0m"
+
+    if (-not (Test-Path (Join-Path $repo '.git'))) {
+        Write-Host "Clone not found at $repo" -ForegroundColor Red
+        Write-Host "Fresh machine? git clone https://github.com/Timourgv/dotfiles.git ~\dotfiles  then run .\install.ps1"
+        return
+    }
+
+    switch ($Action) {
+        'pull' {
+            git -C $repo pull
+        }
+        'sync' {
+            Write-Host "$mauve==> git pull$reset"
+            git -C $repo pull
+            Write-Host "$mauve==> .\export.ps1$reset"
+            Push-Location $repo
+            .\export.ps1
+            Pop-Location
+            Write-Host ""
+            Write-Host "$yellow Review the staged diff, then:$reset"
+            Write-Host "$muted    git -C ~\dotfiles diff --cached$reset"
+            Write-Host "$green    git -C ~\dotfiles commit -m 'Sync dotfiles'$reset"
+            Write-Host "$green    git -C ~\dotfiles push$reset"
+        }
+        default {
+            Write-Host ""
+            Write-Host "$mauve  dotfiles$reset $muted- github.com/Timourgv/dotfiles (clone: ~\dotfiles)$reset"
+            Write-Host ""
+            Write-Host "$green  1. Pull$reset   $muted(always before exporting - the privacy scrub lives in the repo)$reset"
+            Write-Host "     git -C ~\dotfiles pull"
+            Write-Host ""
+            Write-Host "$green  2. Export$reset  $muted(copies live configs, refreshes package exports, auto-scrubs)$reset"
+            Write-Host "     cd ~\dotfiles; .\export.ps1"
+            Write-Host ""
+            Write-Host "$green  3. Review$reset $muted(watch configs\firefox\ and configs\mpc-hc\ for personal data)$reset"
+            Write-Host "     git diff --cached"
+            Write-Host ""
+            Write-Host "$green  4. Ship it$reset"
+            Write-Host "     git commit -m 'Sync dotfiles'; git push"
+            Write-Host ""
+            Write-Host "$blue  shortcuts:$reset $muted'dotfiles pull' / 'dotfiles sync'  |  fresh machine: git clone + .\install.ps1$reset"
+            Write-Host ""
+        }
+    }
+}
+Set-Alias dotfiles Sync-Dotfiles
+
 # --- Gaming & Modding (Vortex Launcher with Tab-Completion) ---
 function Open-VortexGame {
     <#
