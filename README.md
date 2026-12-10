@@ -56,7 +56,7 @@ Handy switches:
 ```powershell
 .\install.ps1 -SkipPackages   # configs only, skip package installs
 .\install.ps1 -ResetWt        # overwrite existing Windows Terminal settings
-.\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
+.\install.ps1 -Flavor frappe    # any Catppuccin flavor (default: mocha)
 .\install.ps1 -SkipFirefox      # skip the Firefox profile restore
 .\install.ps1 -SkipMpc          # skip the MPC-HC/madVR registry import
 .\install.ps1 -SkipMpv          # skip the mpv config/uosc restore
@@ -130,7 +130,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo.
+**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-Flavor`/`-PromptTheme`, default `catppuccin_mocha`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo.
 
 ## 🦊 Firefox extensions: automatic install
 
@@ -155,7 +155,7 @@ Copy-Item "$src\configs\.gitconfig" "$HOME\.gitconfig" -Force
 Copy-Item "$src\configs\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force
 $wt = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState"
 Copy-Item "$src\configs\WindowsTerminal.settings.json" "$wt\settings.json" -Force
-& "$src\configs\install-wt-schemes.ps1" -Apply 'Catppuccin Frappe'
+& "$src\configs\install-wt-schemes.ps1" -Apply 'Catppuccin Mocha'   # or Latte / Frappe / Macchiato
 # MPC-HC / madVR (HKCU only, no elevation)
 foreach ($r in Get-ChildItem "$src\configs\mpc-hc" -Filter *.reg) {
     $tmp = "$env:TEMP\$($r.Name)"

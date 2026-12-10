@@ -18,18 +18,24 @@
 # Usage (from a NON-elevated PowerShell; the Chocolatey steps self-elevate):
 #   git clone https://github.com/Timourgv/dotfiles.git
 #   cd dotfiles
-#   .\install.ps1                          # everything
+#   .\install.ps1                          # everything (Catppuccin Mocha look)
+#   .\install.ps1 -Flavor frappe           # latte / frappe / macchiato / mocha
 #   .\install.ps1 -SkipPackages            # configs only, no package installs
 #   .\install.ps1 -ResetWt                 # overwrite existing Terminal settings
 #   .\install.ps1 -SkipMpv                # skip the mpv config/uosc restore
-#   .\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
+#
+# -PromptTheme / -WtScheme still override the names derived from -Flavor
+# (e.g. -WtScheme 'Catppuccin Mocha OLED' for a pure-black background).
 #
 # If git is missing on a fresh box: winget install Git.Git
 # (or download this repo as a ZIP from GitHub and run the script from there)
 
 param(
-    [string]$PromptTheme = 'catppuccin_frappe',  # remembered oh-my-posh theme
-    [string]$WtScheme    = 'Catppuccin Frappe',  # Windows Terminal color scheme
+    # Catppuccin flavor drives both the prompt theme and the WT color scheme
+    [ValidateSet('latte','frappe','macchiato','mocha')]
+    [string]$Flavor = 'mocha',
+    [string]$PromptTheme,  # optional override, defaults to catppuccin_<flavor>
+    [string]$WtScheme,     # optional override, defaults to 'Catppuccin <Flavor>'
     [switch]$SkipPackages,
     [switch]$SkipTools,
     [switch]$SkipMpc,
@@ -39,6 +45,14 @@ param(
 )
 
 $src = $PSScriptRoot
+
+# Derive the prompt theme and WT scheme names from the flavor
+# (unless -PromptTheme / -WtScheme were passed explicitly).
+if (-not $PromptTheme) { $PromptTheme = 'catppuccin_' + $Flavor.ToLower() }
+if (-not $WtScheme) {
+    $flavorName = @{ latte = 'Latte'; frappe = 'Frappe'; macchiato = 'Macchiato'; mocha = 'Mocha' }[$Flavor]
+    $WtScheme = "Catppuccin $flavorName"
+}
 
 # TLS 1.2 so downloads/module installs work from Windows PowerShell 5.1 too
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
@@ -60,6 +74,7 @@ function Invoke-Elevated {
 
 Write-Host "=== dotfiles install =========================================" -ForegroundColor Cyan
 Write-Host "Repo: $src`n"
+Write-Host "Flavor: $Flavor  (prompt theme '$PromptTheme', WT scheme '$WtScheme')" -ForegroundColor DarkGray
 
 # --------------------------------------------------------------------------
 # 1. Core tools via winget
