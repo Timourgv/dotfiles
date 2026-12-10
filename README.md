@@ -5,7 +5,7 @@
 <p align="center">
   One script to restore a whole <b>Windows 11</b> machine: the PowerShell 7 profile and oh-my-posh prompt,
   Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco/scoop app lists,
-  MPC-HC/madVR settings, and a Firefox profile whose extensions install themselves from AMO.
+  MPC-HC/madVR settings, the mpv player config (uosc, thumbfast, memo, subtitle-prefer), and a Firefox profile whose extensions install themselves from AMO.
 </p>
 
 <h6 align="center">
@@ -34,6 +34,7 @@ dotfiles/
 ├── export.ps1   ← run this to sync your live settings back into the repo
 ├── README.md
 ├── configs/      ← PowerShell profile, Terminal settings, git, fastfetch...
+│   ├── mpv/      ← mpv.conf, uosc options + player scripts (thumbfast, memo, subtitle-prefer)
 │   ├── mpc-hc/   ← MPC-HC + madVR + MPC Video Renderer settings (HKCU .reg)
 │   └── firefox/  ← Firefox profile files, extension auto-install policy + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
@@ -58,6 +59,7 @@ Handy switches:
 .\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
 .\install.ps1 -SkipFirefox      # skip the Firefox profile restore
 .\install.ps1 -SkipMpc          # skip the MPC-HC/madVR registry import
+.\install.ps1 -SkipMpv          # skip the mpv config/uosc restore
 ```
 
 On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
@@ -101,6 +103,15 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/mpc-hc/madVR.reg` | madVR settings via `reg import` |
 | `configs/mpc-hc/mpc_video_renderer.reg` | MPC Video Renderer settings via `reg import` |
 
+### 🎞️ mpv
+
+| File | Restore target |
+| --- | --- |
+| `configs/mpv/mpv.conf` | `%APPDATA%\mpv\mpv.conf` (HDR-tuned for the LG 34GS95QE, uosc integration) |
+| `configs/mpv/script-opts/*.conf` | `%APPDATA%\mpv\script-opts\` (uosc options) |
+| `configs/mpv/scripts/*.lua` | `%APPDATA%\mpv\scripts\` (subtitle-prefer, thumbfast, memo) |
+| - | **uosc itself** is installed/updated by its official installer (install.ps1 runs it); only its `uosc.conf` comes from this repo |
+
 ### 🦊 Firefox
 
 | File | Restore target |
@@ -119,7 +130,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.).
+**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-PromptTheme`, default `catppuccin_frappe`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo.
 
 ## 🦊 Firefox extensions: automatic install
 
@@ -151,6 +162,13 @@ foreach ($r in Get-ChildItem "$src\configs\mpc-hc" -Filter *.reg) {
     [IO.File]::WriteAllText($tmp, [IO.File]::ReadAllText($r.FullName, [Text.Encoding]::UTF8), [Text.Encoding]::Unicode)
     reg import $tmp
 }
+# mpv (uosc itself comes from its official installer:
+#   irm https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/windows.ps1 | iex )
+New-Item "$env:APPDATA\mpv\script-opts", "$env:APPDATA\mpv\scripts" -ItemType Directory -Force
+Copy-Item "$src\configs\mpv\mpv.conf" "$env:APPDATA\mpv\" -Force
+Copy-Item "$src\configs\mpv\script-opts\*.conf" "$env:APPDATA\mpv\script-opts\" -Force
+Copy-Item "$src\configs\mpv\scripts\*.lua" "$env:APPDATA\mpv\scripts\" -Force
+
 # Firefox (close Firefox first; $prof = default-release profile folder)
 Copy-Item "$src\configs\firefox\prefs.js","$src\configs\firefox\containers.json","$src\configs\firefox\handlers.json","$src\configs\firefox\extension-preferences.json" "$env:APPDATA\Mozilla\Firefox\Profiles\<profile>\" -Force
 # extension auto-install policy (elevated; adjust the path if Firefox lives elsewhere)
@@ -171,6 +189,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Firefox** (`configs/firefox/prefs.js`): all `services.sync.*` and `identity.fxaccounts.*` lines (account identity, device name) and any `C:\Users\...` paths are stripped. `containers.json`, `handlers.json` and `extension-preferences.json` are clean by construction; logins/cookies/history were never exported. `policies.json` holds only public extension IDs and AMO download URLs.
 - **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
 - **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.
+- **mpv** (`configs/mpv/`): mpv.conf, script-opts and the .lua scripts are clean by construction; watch-later files, playback history and the uosc cache never enter the repo.
 
 ## ⚠️ Quirks worth knowing
 
@@ -180,5 +199,6 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Close Firefox before restoring** its profile files; install.ps1 warns and skips if Firefox is running. A `.bak` of each overwritten file is made in the profile folder.
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
 - **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.
+- **mpv config lives in `%APPDATA%\mpv`** (the Program Files install cannot host portable_config without admin). uosc keeps itself updated via its official installer; this repo pins only its `uosc.conf` and the single-file scripts (thumbfast, memo, subtitle-prefer).
 
 <h6 align="center">Made with 💜 and Catppuccin Frappe</h6>

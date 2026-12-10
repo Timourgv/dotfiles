@@ -14,6 +14,8 @@
 # way in (playback history, file favorites, user paths, OpenSubtitles login).
 # Firefox profile files are scrubbed too (Sync account/identity lines, user
 # paths). Always review the diff before pushing.
+# The mpv payloads (mpv.conf, script-opts, scripts) are clean by
+# construction: watch-later files and playback history never enter the repo.
 
 param([switch]$NoExports)
 
@@ -99,6 +101,27 @@ foreach ($k in $regKeys.Keys) {
     } else {
         Write-Host "  skipped (registry key not found): $rel" -ForegroundColor Yellow
     }
+}
+
+# mpv player: config + addon option files + single-file scripts
+$mpvLive = "$env:APPDATA\mpv"
+if (Test-Path $mpvLive) {
+    Write-Host "`n==> mpv" -ForegroundColor Cyan
+    Copy-IntoRepo "$mpvLive\mpv.conf" 'configs/mpv/mpv.conf'
+    # addon option files (uosc, ...)
+    if (Test-Path "$mpvLive\script-opts") {
+        Get-ChildItem "$mpvLive\script-opts" -Filter *.conf | ForEach-Object {
+            Copy-IntoRepo $_.FullName "configs/mpv/script-opts/$($_.Name)"
+        }
+    }
+    # single-file scripts (subtitle-prefer.lua, thumbfast.lua, memo.lua, ...)
+    if (Test-Path "$mpvLive\scripts") {
+        Get-ChildItem "$mpvLive\scripts" -Filter *.lua | ForEach-Object {
+            Copy-IntoRepo $_.FullName "configs/mpv/scripts/$($_.Name)"
+        }
+    }
+} else {
+    Write-Host "  skipped: no mpv config dir (%APPDATA%\mpv)" -ForegroundColor Yellow
 }
 
 # Firefox profile files (scrubbed on the way in)

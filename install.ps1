@@ -8,6 +8,9 @@
 # Firefox enterprise policy that auto-installs the extensions (latest from
 # AMO).
 #
+# The mpv player config (mpv.conf, uosc options, player scripts) is
+# restored too.
+#
 # Repo layout: install.ps1, export.ps1 and README.md at the root; the config
 # payloads live in configs\, prompt themes in themes\, package exports in
 # exports\.
@@ -18,6 +21,7 @@
 #   .\install.ps1                          # everything
 #   .\install.ps1 -SkipPackages            # configs only, no package installs
 #   .\install.ps1 -ResetWt                 # overwrite existing Terminal settings
+#   .\install.ps1 -SkipMpv                # skip the mpv config/uosc restore
 #   .\install.ps1 -PromptTheme catppuccin_mocha -WtScheme 'Catppuccin Mocha'
 #
 # If git is missing on a fresh box: winget install Git.Git
@@ -29,6 +33,7 @@ param(
     [switch]$SkipPackages,
     [switch]$SkipTools,
     [switch]$SkipMpc,
+    [switch]$SkipMpv,
     [switch]$SkipFirefox,
     [switch]$ResetWt
 )
@@ -300,6 +305,41 @@ if (-not $SkipFirefox) {
         }
     } else {
         Write-Host "`n==> No configs\firefox directory - skipping Firefox settings." -ForegroundColor DarkGray
+    }
+}
+
+# --------------------------------------------------------------------------
+# 9. mpv player: config + addon options + scripts
+# --------------------------------------------------------------------------
+if (-not $SkipMpv) {
+    $mpvSrc = Join-Path $src 'configs\mpv'
+    if (Test-Path $mpvSrc) {
+        Write-Host "`n==> mpv config" -ForegroundColor Cyan
+        $mpvDst = "$env:APPDATA\mpv"
+        foreach ($d in 'script-opts','scripts') { New-Item (Join-Path $mpvDst $d) -ItemType Directory -Force | Out-Null }
+        if (Test-Path (Join-Path $mpvSrc 'mpv.conf')) { Copy-Item (Join-Path $mpvSrc 'mpv.conf') $mpvDst -Force }
+
+        # uosc is a frequently-updated multi-file addon: install/refresh it
+        # with its official installer, then re-apply the repo uosc.conf
+        # (the installer only writes a default conf if none exists yet, but
+        # restoring afterwards makes sure the repo copy always wins).
+        Write-Host "==> uosc (official installer, latest stable)" -ForegroundColor Cyan
+        try {
+            Invoke-RestMethod https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/windows.ps1 | Invoke-Expression
+        } catch {
+            Write-Warning "uosc installer failed - run it manually:"
+            Write-Host "  irm https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/windows.ps1 | iex" -ForegroundColor Yellow
+        }
+
+        if (Test-Path (Join-Path $mpvSrc 'script-opts')) {
+            Copy-Item (Join-Path $mpvSrc 'script-opts\*.conf') (Join-Path $mpvDst 'script-opts') -Force
+        }
+        if (Test-Path (Join-Path $mpvSrc 'scripts')) {
+            Copy-Item (Join-Path $mpvSrc 'scripts\*.lua') (Join-Path $mpvDst 'scripts') -Force
+        }
+        Write-Host "  restored: mpv.conf + script-opts + scripts (the mpv player itself is installed separately)" -ForegroundColor DarkGray
+    } else {
+        Write-Host "`n==> No configs\mpv directory - skipping mpv settings." -ForegroundColor DarkGray
     }
 }
 
