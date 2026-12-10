@@ -16,6 +16,9 @@
 # paths). Always review the diff before pushing.
 # The mpv payloads (mpv.conf, script-opts, scripts) are clean by
 # construction: watch-later files and playback history never enter the repo.
+# Mica for Everyone (rules JSON), Notepad++ (config.xml find history +
+# recent files scrubbed) and qBittorrent (log path + save-path history
+# stripped, theme path -> %QB_THEME_PATH% placeholder) are synced too.
 
 param([switch]$NoExports)
 
@@ -122,6 +125,163 @@ if (Test-Path $mpvLive) {
     }
 } else {
     Write-Host "  skipped: no mpv config dir (%APPDATA%\mpv)" -ForegroundColor Yellow
+}
+
+# Mica for Everyone (Store/MSIX): rules JSON (clean as-is)
+$mfePkg = Get-ChildItem "$env:LOCALAPPDATA\Packages" -Directory -Filter 'MicaForEveryone.MicaForEveryone2_*' -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($mfePkg -and (Test-Path (Join-Path $mfePkg.FullName 'LocalState\settings.json'))) {
+    Write-Host "`n==> Mica for Everyone" -ForegroundColor Cyan
+    Copy-IntoRepo (Join-Path $mfePkg.FullName 'LocalState\settings.json') 'configs/mica-for-everyone/settings.json'
+} else {
+    Write-Host "  skipped: no Mica for Everyone settings (Store install)" -ForegroundColor Yellow
+}
+
+# Notepad++: config (scrubbed) + shortcuts + stylers + the custom theme
+$nppLive = "$env:APPDATA\Notepad++"
+if (Test-Path $nppLive) {
+    Write-Host "`n==> Notepad++" -ForegroundColor Cyan
+    Copy-IntoRepo "$nppLive\shortcuts.xml" 'configs/notepadplusplus/shortcuts.xml'
+    Copy-IntoRepo "$nppLive\stylers.xml" 'configs/notepadplusplus/stylers.xml'
+    Copy-IntoRepo "$nppLive\themes\catppuccin-mocha.xml" 'configs/notepadplusplus/themes/catppuccin-mocha.xml'
+    Copy-IntoRepo "$nppLive\config.xml" 'configs/notepadplusplus/config.xml'
+    # strip the find/replace history + recent-file paths from config.xml
+    $cf = Join-Path $dst 'configs\notepadplusplus\config.xml'
+    if (Test-Path $cf) {
+        $clean = Get-Content $cf | Where-Object {
+            $_ -notmatch '^\s*<(Find|Replace) name=' -and
+            $_ -notmatch '^\s*<File filename='
+        }
+        Set-Content $cf $clean -Encoding UTF8
+        Write-Host "  scrubbed: find history + recent files (configs/notepadplusplus/config.xml)" -ForegroundColor Green
+    }
+} else {
+    Write-Host "  skipped: no Notepad++ config dir (%APPDATA%\Notepad++)" -ForegroundColor Yellow
+}
+
+# qBittorrent: settings (scrubbed) + custom UI theme
+$qbLive = "$env:APPDATA\qBittorrent"
+if (Test-Path "$qbLive\qBittorrent.ini") {
+    Write-Host "`n==> qBittorrent" -ForegroundColor Cyan
+    Copy-IntoRepo "$qbLive\qBittorrent.ini" 'configs/qbittorrent/qBittorrent.ini'
+    $qi = Join-Path $dst 'configs\qbittorrent\qBittorrent.ini'
+    if (Test-Path $qi) {
+        # theme path -> %QB_THEME_PATH%; drop the log path + save-path history
+        $themePath = $null
+        $clean = foreach ($line in (Get-Content $qi)) {
+            if ($line -match '^General\\CustomUIThemePath=(.+)
+$profRoot = "$env:APPDATA\Mozilla\Firefox\Profiles"
+$prof = $null
+if (Test-Path $profRoot) {
+    # prefer the modern .default-release profile; a bare ".default"
+    # folder is often a stale legacy stub (files missing there)
+    $prof = Get-ChildItem $profRoot -Directory |
+        Where-Object { $_.Name -match '\.default-release' } | Select-Object -First 1
+    if (-not $prof) {
+        $prof = Get-ChildItem $profRoot -Directory |
+            Where-Object { $_.Name -match '\.default' } | Select-Object -First 1
+    }
+}
+if ($prof) {
+    Write-Host "`n==> Firefox profile: $($prof.Name)" -ForegroundColor Cyan
+    foreach ($f in @('prefs.js','containers.json','handlers.json','extension-preferences.json')) {
+        Copy-IntoRepo (Join-Path $prof.FullName $f) "configs/firefox/$f"
+    }
+    # strip Sync account/identity lines and any user paths from prefs.js
+    $pf = Join-Path $dst 'configs\firefox\prefs.js'
+    if (Test-Path $pf) {
+        $clean = Get-Content $pf | Where-Object {
+            $_ -notmatch '^user_pref\("(services\.sync\.|identity\.fxaccounts\.)' -and
+            $_ -notmatch '^user_pref\("browser\.download\.lastDir"' -and
+            -not $_.Contains('C:\\Users\\')
+        }
+        Set-Content $pf $clean -Encoding UTF8
+    }
+    # clean extension list from the (machine-specific) extensions.json
+    $extJson = Join-Path $prof.FullName 'extensions.json'
+    if (Test-Path $extJson) {
+        $addons = (Get-Content $extJson -Raw | ConvertFrom-Json).addons
+        $list = foreach ($a in $addons) {
+            [pscustomobject]@{
+                id      = $a.id
+                name    = $a.defaultLocale.name
+                version = $a.version
+                type    = $a.type
+                enabled = -not $a.userDisabled
+                source  = $a.sourceURI
+            }
+        }
+        $list | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $dst 'configs\firefox\extension-list.json')
+        Write-Host "  updated: configs/firefox/extension-list.json" -ForegroundColor Green
+        # remind about extensions the auto-install policy doesn't cover yet
+        $polFile = Join-Path $dst 'configs\firefox\policies.json'
+        if (Test-Path $polFile) {
+            $policyIds = (Get-Content $polFile -Raw | ConvertFrom-Json).policies.ExtensionSettings.PSObject.Properties.Name
+            $uncovered = @($list | Where-Object {
+                $_.enabled -and
+                $_.type -eq 'extension' -and
+                $_.id -notmatch '@mozilla\.(org|com)$' -and
+                $policyIds -notcontains $_.id
+            })
+            if ($uncovered.Count) {
+                Write-Warning "Extensions not in configs/firefox/policies.json (won't auto-install):"
+                foreach ($u in $uncovered) { Write-Host "    $($u.id)  ($($u.name))" -ForegroundColor Yellow }
+                Write-Host "    Add them to policies.json to have install.ps1 deploy them." -ForegroundColor Yellow
+            }
+        }
+    }
+} else {
+    Write-Host "  skipped: no Firefox profile found" -ForegroundColor Yellow
+}
+
+# Package exports
+if (-not $NoExports) {
+    Write-Host "`n==> Refreshing package exports" -ForegroundColor Cyan
+    New-Item "$dst\exports" -ItemType Directory -Force | Out-Null
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        winget export -o "$dst\exports\winget.json" | Out-Null
+        Write-Host "  updated: exports/winget.json" -ForegroundColor Green
+    }
+    if (Get-Command choco -ErrorAction SilentlyContinue) {
+        choco export --output-file="$dst\exports\ChocolateyList.config" | Out-Null
+        Write-Host "  updated: exports/ChocolateyList.config" -ForegroundColor Green
+    }
+    if (Get-Command scoop -ErrorAction SilentlyContinue) {
+        scoop export | Out-File "$dst\exports\scoop-packages.json" -Encoding utf8
+        Write-Host "  updated: exports/scoop-packages.json" -ForegroundColor Green
+    }
+}
+
+Write-Host "`n=== Done =====================================================" -ForegroundColor Green
+if (Test-Path "$dst\.git") {
+    git -C $dst add -A
+    $status = git -C $dst status --short
+    if ($status) {
+        Write-Host $status
+        Write-Host "Review the diff ('git diff --cached'), then commit and push:" -ForegroundColor Cyan
+        Write-Host "  git commit -m 'Sync dotfiles' && git push"
+    } else {
+        Write-Host "Nothing changed."
+    }
+} else {
+    Write-Host "Not a git repo - copy these files into your dotfiles clone manually."
+}
+) {
+                $themePath = $Matches[1]
+                'General\CustomUIThemePath=%QB_THEME_PATH%'
+            } elseif ($line -notmatch '^FileLogger\\Path=' -and $line -notmatch '^SavePathHistory=') {
+                $line
+            }
+        }
+        Set-Content $qi $clean -Encoding UTF8
+        Write-Host "  scrubbed: log path + save-path history (configs/qbittorrent/qBittorrent.ini)" -ForegroundColor Green
+        # copy the .qbtheme from wherever the live ini points (undo ini escaping)
+        if ($themePath) {
+            $themeFile = $themePath.Replace('\\', '\')
+            Copy-IntoRepo $themeFile "configs/qbittorrent/$(Split-Path $themeFile -Leaf)"
+        }
+    }
+} else {
+    Write-Host "  skipped: no qBittorrent config dir (%APPDATA%\qBittorrent)" -ForegroundColor Yellow
 }
 
 # Firefox profile files (scrubbed on the way in)

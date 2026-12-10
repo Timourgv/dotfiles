@@ -9,7 +9,8 @@
 # AMO).
 #
 # The mpv player config (mpv.conf, uosc options, player scripts) is
-# restored too.
+# restored too, plus Mica for Everyone rules, the Notepad++ config with
+# its Catppuccin Mocha theme, and qBittorrent settings + custom UI theme.
 #
 # Repo layout: install.ps1, export.ps1 and README.md at the root; the config
 # payloads live in configs\, prompt themes in themes\, package exports in
@@ -41,6 +42,9 @@ param(
     [switch]$SkipMpc,
     [switch]$SkipMpv,
     [switch]$SkipFirefox,
+    [switch]$SkipMica,
+    [switch]$SkipNpp,
+    [switch]$SkipQbittorrent,
     [switch]$ResetWt
 )
 
@@ -355,6 +359,80 @@ if (-not $SkipMpv) {
         Write-Host "  restored: mpv.conf + script-opts + scripts (the mpv player itself is installed separately)" -ForegroundColor DarkGray
     } else {
         Write-Host "`n==> No configs\mpv directory - skipping mpv settings." -ForegroundColor DarkGray
+    }
+}
+
+# --------------------------------------------------------------------------
+# 10. Mica for Everyone (Store/MSIX): title bar + backdrop rules
+# --------------------------------------------------------------------------
+if (-not $SkipMica) {
+    $mfeSrc = Join-Path $src 'configs\mica-for-everyone\settings.json'
+    if (Test-Path $mfeSrc) {
+        $mfePkg = Get-ChildItem "$env:LOCALAPPDATA\Packages" -Directory -Filter 'MicaForEveryone.MicaForEveryone2_*' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $mfePkg) {
+            Write-Host "`n==> Mica for Everyone (Store) not installed - skipped its settings." -ForegroundColor DarkGray
+            Write-Host "    Re-run install.ps1 after installing it from the Microsoft Store." -ForegroundColor DarkGray
+        } elseif (Get-Process MicaForEveryone -ErrorAction SilentlyContinue) {
+            Write-Warning "Mica for Everyone is running - close it first, then re-run (it rewrites settings.json on exit)."
+        } else {
+            Write-Host "`n==> Mica for Everyone rules" -ForegroundColor Cyan
+            Copy-Item $mfeSrc (Join-Path $mfePkg.FullName 'LocalState\settings.json') -Force
+            Write-Host "  restored: settings.json (restart the app to apply)" -ForegroundColor DarkGray
+        }
+    }
+}
+
+# --------------------------------------------------------------------------
+# 11. Notepad++: config + Catppuccin Mocha theme (session.xml stays out)
+# --------------------------------------------------------------------------
+if (-not $SkipNpp) {
+    $nppSrc = Join-Path $src 'configs\notepadplusplus'
+    if (Test-Path $nppSrc) {
+        if (Get-Process notepad++ -ErrorAction SilentlyContinue) {
+            Write-Warning "Notepad++ is running - close it first, then re-run (it rewrites config.xml on exit)."
+        } else {
+            Write-Host "`n==> Notepad++ config + theme" -ForegroundColor Cyan
+            $nppDst = "$env:APPDATA\Notepad++"
+            New-Item $nppDst -ItemType Directory -Force | Out-Null
+            foreach ($f in @('config.xml','shortcuts.xml','stylers.xml')) {
+                Copy-Item (Join-Path $nppSrc $f) (Join-Path $nppDst $f) -Force
+            }
+            if (Test-Path (Join-Path $nppSrc 'themes')) {
+                New-Item (Join-Path $nppDst 'themes') -ItemType Directory -Force | Out-Null
+                Copy-Item (Join-Path $nppSrc 'themes\*.xml') (Join-Path $nppDst 'themes') -Force
+            }
+            Write-Host "  restored: config + shortcuts + stylers + themes (session.xml intentionally NOT restored)" -ForegroundColor DarkGray
+        }
+    }
+}
+
+# --------------------------------------------------------------------------
+# 12. qBittorrent: settings + custom UI theme
+# --------------------------------------------------------------------------
+if (-not $SkipQbittorrent) {
+    $qbSrc = Join-Path $src 'configs\qbittorrent'
+    if (Test-Path $qbSrc) {
+        if (Get-Process qbittorrent -ErrorAction SilentlyContinue) {
+            Write-Warning "qBittorrent is running - close it first, then re-run (it rewrites qBittorrent.ini on exit)."
+        } else {
+            Write-Host "`n==> qBittorrent settings + theme" -ForegroundColor Cyan
+            $qbDst = "$env:APPDATA\qBittorrent"
+            New-Item $qbDst -ItemType Directory -Force | Out-Null
+            $ini = Join-Path $qbDst 'qBittorrent.ini'
+            Copy-Item (Join-Path $qbSrc 'qBittorrent.ini') $ini -Force
+            # the repo copy stores a %QB_THEME_PATH% placeholder: put the
+            # theme next to the ini and expand it (ini doubles backslashes)
+            $theme = Get-ChildItem $qbSrc -Filter *.qbtheme | Select-Object -First 1
+            if ($theme) {
+                Copy-Item $theme.FullName (Join-Path $qbDst $theme.Name) -Force
+                $themeVal = (Join-Path $qbDst $theme.Name) -replace '\\', '\\'
+                $content = (Get-Content $ini -Raw) -replace '%QB_THEME_PATH%', $themeVal
+                [IO.File]::WriteAllText($ini, $content, (New-Object Text.UTF8Encoding $false))
+                Write-Host "  restored: qBittorrent.ini + $($theme.Name)" -ForegroundColor DarkGray
+            } else {
+                Write-Host "  restored: qBittorrent.ini" -ForegroundColor DarkGray
+            }
+        }
     }
 }
 

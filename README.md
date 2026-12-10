@@ -5,7 +5,8 @@
 <p align="center">
   One script to restore a whole <b>Windows 11</b> machine: the PowerShell 7 profile and oh-my-posh prompt,
   Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco/scoop app lists,
-  MPC-HC/madVR settings, the mpv player config (uosc, thumbfast, memo, subtitle-prefer), and a Firefox profile whose extensions install themselves from AMO.
+  MPC-HC/madVR settings, the mpv player config (uosc, thumbfast, memo, subtitle-prefer), a Firefox profile whose extensions install themselves from AMO,
+  Mica for Everyone rules, the Notepad++ config with its Catppuccin Mocha theme, and qBittorrent settings with its custom UI theme.
 </p>
 
 <h6 align="center">
@@ -36,6 +37,9 @@ dotfiles/
 ├── configs/      ← PowerShell profile, Terminal settings, git, fastfetch...
 │   ├── mpv/      ← mpv.conf, uosc options + player scripts (thumbfast, memo, subtitle-prefer)
 │   ├── mpc-hc/   ← MPC-HC + madVR + MPC Video Renderer settings (HKCU .reg)
+│   ├── mica-for-everyone/ ← Mica for Everyone rules (Store/MSIX settings.json)
+│   ├── notepadplusplus/   ← Notepad++ config + Catppuccin Mocha theme
+│   ├── qbittorrent/       ← qBittorrent.ini + custom UI theme (.qbtheme)
 │   └── firefox/  ← Firefox profile files, extension auto-install policy + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
 └── exports/      ← winget / Chocolatey / Scoop package lists
@@ -60,6 +64,9 @@ Handy switches:
 .\install.ps1 -SkipFirefox      # skip the Firefox profile restore
 .\install.ps1 -SkipMpc          # skip the MPC-HC/madVR registry import
 .\install.ps1 -SkipMpv          # skip the mpv config/uosc restore
+.\install.ps1 -SkipMica         # skip the Mica for Everyone rules
+.\install.ps1 -SkipNpp          # skip the Notepad++ config/theme restore
+.\install.ps1 -SkipQbittorrent  # skip the qBittorrent settings/theme restore
 ```
 
 On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
@@ -112,6 +119,29 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/mpv/scripts/*.lua` | `%APPDATA%\mpv\scripts\` (subtitle-prefer, thumbfast, memo) |
 | - | **uosc itself** is installed/updated by its official installer (install.ps1 runs it); only its `uosc.conf` comes from this repo |
 
+### 🪉 Mica for Everyone
+
+| File | Restore target |
+| --- | --- |
+| `configs/mica-for-everyone/settings.json` | Mica for Everyone (Store/MSIX) `LocalState\settings.json`: global MicaAlt + per-process rules (incl. the fullscreen `firefox`/`mpc-hc64` fix) |
+
+### 📝 Notepad++
+
+| File | Restore target |
+| --- | --- |
+| `configs/notepadplusplus/config.xml` | `%APPDATA%\Notepad++\config.xml` (Dark mode with the Catppuccin Mocha theme selected; find history + recent files scrubbed) |
+| `configs/notepadplusplus/shortcuts.xml` | `%APPDATA%\Notepad++\shortcuts.xml` (macros + Run-menu commands) |
+| `configs/notepadplusplus/stylers.xml` | `%APPDATA%\Notepad++\stylers.xml` (the active theme's full style set) |
+| `configs/notepadplusplus/themes/catppuccin-mocha.xml` | `%APPDATA%\Notepad++\themes\` (the theme in the picker) |
+| - | `session.xml` is intentionally NOT restored (no stale tabs/files) |
+
+### 🧲 qBittorrent
+
+| File | Restore target |
+| --- | --- |
+| `configs/qbittorrent/qBittorrent.ini` | `%APPDATA%\qBittorrent\qBittorrent.ini` (WebUI off, no credentials; log path + save-path history stripped) |
+| `configs/qbittorrent/*.qbtheme` | `%APPDATA%\qBittorrent\` and the `CustomUIThemePath` line is rewritten to it (no drive letters) |
+
 ### 🦊 Firefox
 
 | File | Restore target |
@@ -130,7 +160,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
 | `exports/scoop-packages.json` | `scoop import` |
 
-**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-Flavor`/`-PromptTheme`, default `catppuccin_mocha`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo.
+**Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-Flavor`/`-PromptTheme`, default `catppuccin_mocha`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo. Notepad++ sessions/backups and qBittorrent logs/torrent state (`BT_backup`) never enter the repo either.
 
 ## 🦊 Firefox extensions: automatic install
 
@@ -168,6 +198,14 @@ New-Item "$env:APPDATA\mpv\script-opts", "$env:APPDATA\mpv\scripts" -ItemType Di
 Copy-Item "$src\configs\mpv\mpv.conf" "$env:APPDATA\mpv\" -Force
 Copy-Item "$src\configs\mpv\script-opts\*.conf" "$env:APPDATA\mpv\script-opts\" -Force
 Copy-Item "$src\configs\mpv\scripts\*.lua" "$env:APPDATA\mpv\scripts\" -Force
+# Mica for Everyone + Notepad++ + qBittorrent (close the apps first)
+Copy-Item "$src\configs\mica-for-everyone\settings.json" ((Get-ChildItem "$env:LOCALAPPDATA\Packages\MicaForEveryone.MicaForEveryone2_*" -Directory | Select-Object -First 1).FullName + "\LocalState\settings.json") -Force
+New-Item "$env:APPDATA\Notepad++\themes" -ItemType Directory -Force
+Copy-Item "$src\configs\notepadplusplus\config.xml","$src\configs\notepadplusplus\shortcuts.xml","$src\configs\notepadplusplus\stylers.xml" "$env:APPDATA\Notepad++\" -Force
+Copy-Item "$src\configs\notepadplusplus\themes\*.xml" "$env:APPDATA\Notepad++\themes\" -Force
+New-Item "$env:APPDATA\qBittorrent" -ItemType Directory -Force
+Copy-Item "$src\configs\qbittorrent\qBittorrent.ini","$src\configs\qbittorrent\*.qbtheme" "$env:APPDATA\qBittorrent\" -Force
+#   (then point General\CustomUIThemePath in the ini at the copied .qbtheme)
 
 # Firefox (close Firefox first; $prof = default-release profile folder)
 Copy-Item "$src\configs\firefox\prefs.js","$src\configs\firefox\containers.json","$src\configs\firefox\handlers.json","$src\configs\firefox\extension-preferences.json" "$env:APPDATA\Mozilla\Firefox\Profiles\<profile>\" -Force
@@ -190,6 +228,9 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Violentmonkey**: only the public userscripts are kept (they are all downloadable scripts); the extension's stored *values* (per-site settings, forum logins) are not in the repo.
 - **Firefox search engines** (`search.json.mozlz4`) are not in the repo: Firefox rebuilds them on its own.
 - **mpv** (`configs/mpv/`): mpv.conf, script-opts and the .lua scripts are clean by construction; watch-later files, playback history and the uosc cache never enter the repo.
+- **Notepad++** (`configs/notepadplusplus/`): the find/replace history and the recent-file list (absolute paths) are stripped from `config.xml` on export; `session.xml` and the `backup/` folder are never exported. `stylers.xml`, `shortcuts.xml` and the theme are pure styling.
+- **qBittorrent** (`configs/qbittorrent/qBittorrent.ini`): the log path (`FileLogger\Path`) and the save-path history are stripped; no WebUI password is stored in the ini (WebUI is disabled). The theme path is replaced with a `%QB_THEME_PATH%` placeholder so no drive letters enter the repo.
+- **Mica for Everyone** (`configs/mica-for-everyone/settings.json`): only process names and color values; nothing personal.
 
 ## ⚠️ Quirks worth knowing
 
@@ -200,5 +241,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
 - **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.
 - **mpv config lives in `%APPDATA%\mpv`** (the Program Files install cannot host portable_config without admin). uosc keeps itself updated via its official installer; this repo pins only its `uosc.conf` and the single-file scripts (thumbfast, memo, subtitle-prefer).
+- **Close Notepad++, qBittorrent and Mica for Everyone before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run.
+- **The qBittorrent theme path is portable**: the repo ini stores a `%QB_THEME_PATH%` placeholder; install.ps1 copies the `.qbtheme` next to the ini and expands it, so no drive letters enter the repo.
 
 <h6 align="center">Made with 💜 and Catppuccin Frappe</h6>
