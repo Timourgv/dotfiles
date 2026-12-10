@@ -226,14 +226,14 @@ Windows Registry Editor Version 5.00
 "WindowPlacement"="158,51,795,289,1,0,-1,-1"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
-"WindowPlacement"="346,389,845,747,1,0,-1,-1"
+"WindowPlacement"="138,181,637,539,1,0,-1,-1"
 "DLUSize"="276,170"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
 "ColWidth"="150,441,100,40,40,70,250,40,40,"
 "SortColumn"=dword:00000005
 "SortOrder"=dword:ffffffff
-"WindowPlacement"="346,389,1237,833,1,0,0,0"
+"WindowPlacement"="138,181,1029,625,1,0,0,0"
 "DLUSize"="500,216"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
@@ -567,7 +567,7 @@ Windows Registry Editor Version 5.00
 "DefaultVideoFrame"=dword:00000004
 "KeepAspectRatio"=dword:00000001
 "CompMonDeskARDiff"=dword:00000000
-"Volume"=dword:0000005a
+"Volume"=dword:0000005f
 "Balance"=dword:00000000
 "VolumeStep"=dword:00000005
 "SpeedStep"=dword:00000000
@@ -775,7 +775,7 @@ Windows Registry Editor Version 5.00
 "JumpDistM"=dword:00000bb8
 "JumpDistL"=dword:00004e20
 "LimitWindowProportions"=dword:00000000
-"LastUsedPage"=dword:00002727
+"LastUsedPage"=dword:00002737
 "LogoFile"=""
 "LogoID2"=dword:00005df2
 "LogoExt"=dword:00000000

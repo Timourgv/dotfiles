@@ -360,28 +360,44 @@
     "source": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi"
   },
   {
+    "id": "newtab@mozilla.org",
+    "name": "New Tab",
+    "version": "163.0.20261126.170749",
+    "type": "extension",
+    "enabled": true,
+    "source": "https://archive.mozilla.org/pub/system-addons/newtab/newtab-163.0.0-build1/newtab.xpi"
+  },
+  {
+    "id": "plasma-browser-integration@kde.org",
+    "name": "Plasma Integration",
+    "version": "2.2.1",
+    "type": "extension",
+    "enabled": false,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5353001/plasma_integration-2.2.1.xpi"
+  },
+  {
+    "id": "addon@darkreader.org",
+    "name": "Dark Reader",
+    "version": "4.9.137",
+    "type": "extension",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi"
+  },
+  {
     "id": "langpack-en-GB@firefox.mozilla.org",
     "name": "Language: English (GB)",
-    "version": "161.0.20261130.185826",
+    "version": "162.0.20261202.184225",
     "type": "locale",
     "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5334476/english_gb_language_pack-161.0.20261130.185826.xpi"
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5343915/english_gb_language_pack-162.0.20261202.184225.xpi"
   },
   {
     "id": "langpack-fr@firefox.mozilla.org",
     "name": "Language: Français (French)",
-    "version": "161.0.20261130.185826",
+    "version": "162.0.20261202.184225",
     "type": "locale",
     "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5334551/francais_language_pack-161.0.20261130.185826.xpi"
-  },
-  {
-    "id": "{5cce4ab5-3d47-41b9-af5e-8203eea05245}",
-    "name": "Control Panel for Twitter",
-    "version": "4.99.7",
-    "type": "extension",
-    "enabled": false,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5338508/control_panel_for_twitter-4.99.7.xpi"
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5343927/francais_language_pack-162.0.20261202.184225.xpi"
   },
   {
     "id": "formautofill@mozilla.org",
@@ -410,7 +426,7 @@
   {
     "id": "webcompat@mozilla.org",
     "name": "Web Compatibility Interventions",
-    "version": "161.1.0",
+    "version": "162.4.0",
     "type": "extension",
     "enabled": true,
     "source": null
@@ -418,7 +434,7 @@
   {
     "id": "newtab@mozilla.org",
     "name": "New Tab",
-    "version": "161.1.0",
+    "version": "162.2.0",
     "type": "extension",
     "enabled": true,
     "source": null
@@ -472,27 +488,11 @@
     "source": null
   },
   {
-    "id": "newtab@mozilla.org",
-    "name": "New Tab",
-    "version": "163.0.20261126.170749",
-    "type": "extension",
-    "enabled": true,
-    "source": "https://archive.mozilla.org/pub/system-addons/newtab/newtab-163.0.0-build1/newtab.xpi"
-  },
-  {
-    "id": "plasma-browser-integration@kde.org",
-    "name": "Plasma Integration",
-    "version": "2.2.1",
+    "id": "{5cce4ab5-3d47-41b9-af5e-8203eea05245}",
+    "name": "Control Panel for Twitter",
+    "version": "4.99.8",
     "type": "extension",
     "enabled": false,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5353001/plasma_integration-2.2.1.xpi"
-  },
-  {
-    "id": "addon@darkreader.org",
-    "name": "Dark Reader",
-    "version": "4.9.137",
-    "type": "extension",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi"
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5374060/control_panel_for_twitter-4.99.8.xpi"
   }
 ]

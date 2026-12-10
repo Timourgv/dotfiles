@@ -3,14 +3,14 @@
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main",
-            "Updated": "2026-12-03T21:29:04+01:00",
-            "Manifests": 1732
+            "Updated": "2026-12-10T09:33:11+01:00",
+            "Manifests": 1742
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-12-03T21:29:01+01:00",
-            "Manifests": 2479
+            "Updated": "2026-12-10T09:33:36+01:00",
+            "Manifests": 2482
         }
     ],
     "apps": [

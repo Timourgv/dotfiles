@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-09T03:44:49.055-00:00",
+	"CreationDate" : "2026-12-10T17:47:57.567-00:00",
 	"Sources" : 
 	[
 		{
@@ -302,6 +302,9 @@
 				},
 				{
 					"PackageIdentifier" : "ebkr.r2modman"
+				},
+				{
+					"PackageIdentifier" : "shinchiro.mpv"
 				},
 				{
 					"PackageIdentifier" : "voidtools.Everything"
