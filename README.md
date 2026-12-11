@@ -88,7 +88,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 
 | File | Restore target |
 | --- | --- |
-| `configs/$profile.ps1` | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` (profile + `cmds` cheat sheet) |
+| `configs/Microsoft.PowerShell_profile.ps1` | `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` (profile + `cmds` cheat sheet) |
 | `configs/powershell.config.json` | `~\Documents\PowerShell\powershell.config.json` (ExecutionPolicy RemoteSigned) |
 | `configs/catppuccin.omp.json` | `~\Documents\PowerShell\themes\catppuccin.omp.json` (prompt theme fallback) |
 | `themes/catppuccin_*.omp.json` | `~\Documents\PowerShell\themes\` (prompt theme pack) |
@@ -179,7 +179,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 
 ```powershell
 $src = 'C:\path\to\dotfiles'
-Copy-Item -LiteralPath (Join-Path $src 'configs\$profile.ps1') "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1" -Force
+Copy-Item -LiteralPath (Join-Path $src 'configs\Microsoft.PowerShell_profile.ps1') "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1" -Force
 Copy-Item "$src\configs\powershell.config.json" "$HOME\Documents\PowerShell\" -Force
 Copy-Item "$src\configs\.gitconfig" "$HOME\.gitconfig" -Force
 Copy-Item "$src\configs\fastfetch.config.jsonc" "$HOME\.config\fastfetch\config.jsonc" -Force

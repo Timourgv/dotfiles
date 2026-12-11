@@ -168,7 +168,7 @@ $psDir = "$HOME\Documents\PowerShell"
 New-Item $psDir -ItemType Directory -Force | Out-Null
 
 Write-Host "`n==> PowerShell profile + config" -ForegroundColor Cyan
-Copy-Item -LiteralPath (Join-Path $src 'configs\$profile.ps1') "$psDir\Microsoft.PowerShell_profile.ps1" -Force
+Copy-Item -LiteralPath (Join-Path $src 'configs\Microsoft.PowerShell_profile.ps1') "$psDir\Microsoft.PowerShell_profile.ps1" -Force
 Copy-Item "$src\configs\powershell.config.json" "$psDir\powershell.config.json" -Force
 Copy-Item "$src\configs\install-wt-schemes.ps1" "$psDir\install-wt-schemes.ps1" -Force
 

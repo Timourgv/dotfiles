@@ -41,7 +41,7 @@ function Copy-IntoRepo {
 Write-Host "=== dotfiles export =========================================" -ForegroundColor Cyan
 
 # PowerShell 7 profile + config + WT scheme installer
-Copy-IntoRepo $PROFILE 'configs/$profile.ps1'
+Copy-IntoRepo $PROFILE 'configs/Microsoft.PowerShell_profile.ps1'
 Copy-IntoRepo "$HOME\Documents\PowerShell\powershell.config.json" 'configs/powershell.config.json'
 Copy-IntoRepo "$HOME\Documents\PowerShell\install-wt-schemes.ps1" 'configs/install-wt-schemes.ps1'
 
