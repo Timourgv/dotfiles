@@ -21,7 +21,7 @@
         <GUIConfig name="ScintillaViewsSplitter">vertical</GUIConfig>
         <GUIConfig name="UserDefineDlg" position="undocked">hide</GUIConfig>
         <GUIConfig name="TabSetting" replaceBySpace="no" size="4" backspaceUnindent="no" />
-        <GUIConfig name="AppPosition" x="1689" y="558" width="1139" height="738" isMaximized="no" />
+        <GUIConfig name="AppPosition" x="1385" y="382" width="1139" height="738" isMaximized="no" />
         <GUIConfig name="FindWindowPosition" left="1465" top="571" right="2098" bottom="930" isLessModeOn="no" />
         <GUIConfig name="FinderConfig" wrappedLines="no" purgeBeforeEverySearch="no" showOnlyOneEntryPerFoundLine="yes" FiF_ignoreunsavedChangesInOpenedFiles="no" />
         <GUIConfig name="noUpdate" intervalDays="15" nextUpdateDate="20261213" autoUpdateMode="1">no</GUIConfig>

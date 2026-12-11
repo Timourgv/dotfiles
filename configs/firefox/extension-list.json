@@ -312,14 +312,6 @@
     "source": "https://addons.mozilla.org/firefox/downloads/file/5178437/firefox_oled-3.0.xpi"
   },
   {
-    "id": "firefox-integration@abdownloadmanager.com",
-    "name": "AB Download Manager Browser Integration",
-    "version": "1.5.2",
-    "type": "extension",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5191541/ab_download_manager-1.5.2.xpi"
-  },
-  {
     "id": "jid1-xUfzOsOFlzSOXg@jetpack",
     "name": "Reddit Enhancement Suite",
     "version": "5.26.3",
@@ -494,5 +486,13 @@
     "type": "extension",
     "enabled": false,
     "source": "https://addons.mozilla.org/firefox/downloads/file/5374060/control_panel_for_twitter-4.99.8.xpi"
+  },
+  {
+    "id": "firefox-integration@abdownloadmanager.com",
+    "name": "AB Download Manager Browser Integration",
+    "version": "1.6.0",
+    "type": "extension",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5383621/ab_download_manager-1.6.0.xpi"
   }
 ]

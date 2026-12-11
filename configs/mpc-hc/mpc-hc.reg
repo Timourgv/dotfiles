@@ -226,14 +226,14 @@ Windows Registry Editor Version 5.00
 "WindowPlacement"="158,51,795,289,1,0,-1,-1"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
-"WindowPlacement"="138,181,637,539,1,0,-1,-1"
+"WindowPlacement"="268,311,767,669,1,0,-1,-1"
 "DLUSize"="276,170"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
 "ColWidth"="150,441,100,40,40,70,250,40,40,"
 "SortColumn"=dword:00000005
 "SortOrder"=dword:ffffffff
-"WindowPlacement"="138,181,1029,625,1,0,0,0"
+"WindowPlacement"="268,311,1159,755,1,0,0,0"
 "DLUSize"="500,216"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
@@ -564,7 +564,7 @@ Windows Registry Editor Version 5.00
 "HideCaptionMenu"=dword:00000000
 "HideNavigation"=dword:00000000
 "ControlState"=dword:00000013
-"DefaultVideoFrame"=dword:00000004
+"DefaultVideoFrame"=dword:00000005
 "KeepAspectRatio"=dword:00000001
 "CompMonDeskARDiff"=dword:00000000
 "Volume"=dword:0000005f
@@ -657,7 +657,7 @@ Windows Registry Editor Version 5.00
 "RenderSSAUsingLibass"=dword:00000001
 "RenderSRTUsingLibass"=dword:00000000
 "ClosedCaptions"=dword:00000000
-"SPDefaultStyle"="20;20;20;20;2;0;3.000000;3.000000;1.000000;1.000000;0xe0e0e0;0x00ffff;0x000000;0x000000;0x20;0x20;0x20;0x20;1;Segoe UI Semibold;14.000000;150.000000;150.000000;0.000000;600;0;0;0;0;0.000000;0.000000;0.000000;0.000000;1"
+"SPDefaultStyle"="20;20;20;20;2;0;3.000000;3.000000;1.000000;1.000000;0xe0e0e0;0x00ffff;0x000000;0x000000;0x20;0x20;0x20;0x20;1;Segoe UI Semibold;14.000000;150.000000;150.000000;0.000000;600;0;0;0;0;0.000000;0.000000;0.000000;0.000000;2"
 "SPOverridePlacement"=dword:00000000
 "SPHorPos"=dword:00000032
 "SPVerPos"=dword:0000005a
@@ -775,7 +775,7 @@ Windows Registry Editor Version 5.00
 "JumpDistM"=dword:00000bb8
 "JumpDistL"=dword:00004e20
 "LimitWindowProportions"=dword:00000000
-"LastUsedPage"=dword:00002737
+"LastUsedPage"=dword:00002731
 "LogoFile"=""
 "LogoID2"=dword:00005df2
 "LogoExt"=dword:00000000

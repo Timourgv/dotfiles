@@ -750,6 +750,151 @@ function Flush-Dns {
     Clear-DnsClientCache
     Write-Host "DNS Resolver Cache Flushed." -ForegroundColor Green
 }
+Set-Alias flushdns Flush-Dns
+
+# --- System Helpers (uptime, drives, killname, mountiso, sha256, startup) ---
+
+# uptime: when the PC last booted and how long it has been up
+function Get-Uptime {
+    <#
+    .SYNOPSIS
+    Shows when the PC last booted and how long it has been up.
+    #>
+    $boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+    $up = (Get-Date) - $boot
+    [PSCustomObject]@{
+        LastBoot = $boot
+        Uptime   = '{0}d {1:00}h {2:00}m' -f $up.Days, $up.Hours, $up.Minutes
+    }
+}
+Set-Alias uptime Get-Uptime
+
+# drives: used/free space per local drive
+function Get-DriveSpace {
+    <#
+    .SYNOPSIS
+    One-table overview of used and free space on every local drive.
+    #>
+    Get-Volume | Where-Object { $_.DriveLetter } | Sort-Object DriveLetter | ForEach-Object {
+        $sizeGB = [math]::Round($_.Size / 1GB, 1)
+        $freeGB = [math]::Round($_.SizeRemaining / 1GB, 1)
+        $pct = if ($_.Size -gt 0) { [math]::Round(100 - ($_.SizeRemaining / $_.Size * 100), 1) } else { 0 }
+        [PSCustomObject]@{
+            Drive = "$($_.DriveLetter):"
+            Label = $_.FileSystemLabel
+            Used  = "$pct %"
+            Free  = "$freeGB GB"
+            Total = "$sizeGB GB"
+        }
+    }
+}
+Set-Alias drives Get-DriveSpace
+
+# killname: stop processes by name fragment (pkill-style)
+function Stop-ProcessByName {
+    <#
+    .SYNOPSIS
+    Stops every process whose name contains the given fragment.
+    .EXAMPLE
+    killname qbittorrent
+    #>
+    param([Parameter(Mandatory)][string]$Name)
+    $procs = Get-Process -Name "*$Name*" -ErrorAction SilentlyContinue
+    if (-not $procs) { Write-Host "No process matches '$Name'." -ForegroundColor Yellow; return }
+    foreach ($p in $procs) {
+        try {
+            Stop-Process -Id $p.Id -Force -ErrorAction Stop
+            Write-Host "Stopped: $($p.ProcessName) (PID $($p.Id))" -ForegroundColor Green
+        } catch {
+            Write-Host "Could not stop $($p.ProcessName): $($_.Exception.Message)" -ForegroundColor Red
+        }
+    }
+}
+Set-Alias killname Stop-ProcessByName
+
+# mountiso: mount an ISO file and show its drive letter
+function Mount-Iso {
+    <#
+    .SYNOPSIS
+    Mounts an ISO file as a virtual DVD drive and prints the drive letter.
+    .EXAMPLE
+    mountiso archlinux.iso
+    #>
+    param([Parameter(Mandatory)][string]$Path)
+    if (-not (Test-Path $Path)) { Write-Host "Not found: $Path" -ForegroundColor Red; return }
+    $img = Mount-DiskImage -ImagePath (Resolve-Path $Path).Path -PassThru
+    $letter = ($img | Get-Volume).DriveLetter
+    Write-Host "Mounted: $Path -> $letter`:" -ForegroundColor Green
+}
+Set-Alias mountiso Mount-Iso
+
+# umountiso: unmount ISO files ('umountiso' alone unmounts all of them)
+function Dismount-Iso {
+    <#
+    .SYNOPSIS
+    Unmounts ISO files. Without arguments, unmounts every mounted ISO.
+    .EXAMPLE
+    umountiso archlinux.iso
+    #>
+    param([string]$Path)
+    if ($Path) {
+        if (-not (Test-Path $Path)) { Write-Host "Not found: $Path" -ForegroundColor Red; return }
+        Dismount-DiskImage -ImagePath (Resolve-Path $Path).Path | Out-Null
+        Write-Host "Unmounted: $Path" -ForegroundColor Green
+    } else {
+        $mounted = Get-DiskImage | Where-Object { $_.Attached }
+        if (-not $mounted) { Write-Host "No mounted ISOs." -ForegroundColor Yellow; return }
+        foreach ($m in $mounted) {
+            Dismount-DiskImage -ImagePath $m.ImagePath | Out-Null
+            Write-Host "Unmounted: $($m.ImagePath)" -ForegroundColor Green
+        }
+    }
+}
+Set-Alias umountiso Dismount-Iso
+
+# sha256: SHA-256 (default) / SHA-1 / MD5 hash of a file
+function Get-Sha256 {
+    <#
+    .SYNOPSIS
+    Prints a file hash in lowercase, for verifying downloads.
+    .EXAMPLE
+    sha256 win11.iso
+    #>
+    param([Parameter(Mandatory)][string]$Path, [ValidateSet('SHA256','SHA1','MD5')][string]$Algorithm = 'SHA256')
+    if (-not (Test-Path $Path)) { Write-Host "Not found: $Path" -ForegroundColor Red; return }
+    (Get-FileHash -Path $Path -Algorithm $Algorithm).Hash.ToLower()
+}
+Set-Alias sha256 Get-Sha256
+
+# startup: list everything registered to launch at sign-in
+function Get-StartupItems {
+    <#
+    .SYNOPSIS
+    Lists registered startup items (Run keys, Startup folders and friends).
+    #>
+    $mySid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    Get-CimInstance Win32_StartupCommand |
+        Sort-Object Location, Name |
+        ForEach-Object {
+            $loc = if ($_.Location) { $_.Location } else { 'Unknown' }
+            # your own SID shows up as HKU\S-1-5-...: shorten it to HKCU
+            $loc = $loc -replace "^HKU\\$mySid\\", 'HKCU\'
+            # collapse long registry paths / startup folder paths to a short label
+            $src = switch -Regex ($loc) {
+                '^HKLM\\'     { 'HKLM ' + (($loc -split '\\')[-1]); break }
+                '^HKCU\\'     { 'HKCU ' + (($loc -split '\\')[-1]); break }
+                'Roaming'     { 'User Startup folder'; break }
+                'ProgramData' { 'All Users Startup folder'; break }
+                default       { $loc }
+            }
+            [PSCustomObject]@{
+                Name    = $_.Name
+                Source  = $src
+                Command = $_.Command
+            }
+        } | Format-Table -AutoSize -Wrap
+}
+Set-Alias startup Get-StartupItems
 
 # --- Hardware Quick Checks ---
 function Get-GpuStatus {
