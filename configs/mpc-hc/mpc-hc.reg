@@ -564,7 +564,7 @@ Windows Registry Editor Version 5.00
 "HideCaptionMenu"=dword:00000000
 "HideNavigation"=dword:00000000
 "ControlState"=dword:00000013
-"DefaultVideoFrame"=dword:00000005
+"DefaultVideoFrame"=dword:00000004
 "KeepAspectRatio"=dword:00000001
 "CompMonDeskARDiff"=dword:00000000
 "Volume"=dword:0000005f

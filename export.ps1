@@ -111,6 +111,7 @@ $mpvLive = "$env:APPDATA\mpv"
 if (Test-Path $mpvLive) {
     Write-Host "`n==> mpv" -ForegroundColor Cyan
     Copy-IntoRepo "$mpvLive\mpv.conf" 'configs/mpv/mpv.conf'
+    Copy-IntoRepo "$mpvLive\input.conf" 'configs/mpv/input.conf'
     # addon option files (uosc, ...)
     if (Test-Path "$mpvLive\script-opts") {
         Get-ChildItem "$mpvLive\script-opts" -Filter *.conf | ForEach-Object {

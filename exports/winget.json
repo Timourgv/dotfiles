@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-11T14:11:45.698-00:00",
+	"CreationDate" : "2026-12-14T18:04:00.480-00:00",
 	"Sources" : 
 	[
 		{
@@ -53,6 +53,9 @@
 				},
 				{
 					"PackageIdentifier" : "Git.Git"
+				},
+				{
+					"PackageIdentifier" : "GitHub.cli"
 				},
 				{
 					"PackageIdentifier" : "Google.Chrome.EXE"
@@ -302,6 +305,9 @@
 				},
 				{
 					"PackageIdentifier" : "ebkr.r2modman"
+				},
+				{
+					"PackageIdentifier" : "junegunn.fzf"
 				},
 				{
 					"PackageIdentifier" : "shinchiro.mpv"

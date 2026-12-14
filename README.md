@@ -241,7 +241,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
 - **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.
 - **mpv config lives in `%APPDATA%\mpv`** (the Program Files install cannot host portable_config without admin). uosc keeps itself updated via its official installer; this repo pins only its `uosc.conf` and the single-file scripts (thumbfast, memo, subtitle-prefer).
-- **Close Notepad++, qBittorrent and Mica for Everyone before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run.
+- **Close Notepad++, qBittorrent and Mica for Everyone before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run. All three are installed earlier by the package step (winget import + Chocolatey), so on a fresh box they are never running yet — this only matters when re-running on a machine where they are open.
 - **The qBittorrent theme path is portable**: the repo ini stores a `%QB_THEME_PATH%` placeholder; install.ps1 copies the `.qbtheme` next to the ini and expands it, so no drive letters enter the repo.
 
 <h6 align="center">Made with 💜 and Catppuccin Frappe</h6>

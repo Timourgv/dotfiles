@@ -363,6 +363,7 @@ if (-not $SkipMpv) {
         $mpvDst = "$env:APPDATA\mpv"
         foreach ($d in 'script-opts','scripts') { New-Item (Join-Path $mpvDst $d) -ItemType Directory -Force | Out-Null }
         if (Test-Path (Join-Path $mpvSrc 'mpv.conf')) { Copy-Item (Join-Path $mpvSrc 'mpv.conf') $mpvDst -Force }
+        if (Test-Path (Join-Path $mpvSrc 'input.conf')) { Copy-Item (Join-Path $mpvSrc 'input.conf') $mpvDst -Force }
 
         # uosc is a frequently-updated multi-file addon: install/refresh it
         # with its official installer, then re-apply the repo uosc.conf
