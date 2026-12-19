@@ -226,14 +226,14 @@ Windows Registry Editor Version 5.00
 "WindowPlacement"="158,51,795,289,1,0,-1,-1"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\OrganizeFavorites]
-"WindowPlacement"="268,311,767,669,1,0,-1,-1"
+"WindowPlacement"="242,285,741,643,1,0,-1,-1"
 "DLUSize"="276,170"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Dialogs\SubtitleDl]
 "ColWidth"="150,441,100,40,40,70,250,40,40,"
 "SortColumn"=dword:00000005
 "SortOrder"=dword:ffffffff
-"WindowPlacement"="268,311,1159,755,1,0,0,0"
+"WindowPlacement"="242,285,1133,729,1,0,0,0"
 "DLUSize"="500,216"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\DVBConfiguration]
@@ -560,7 +560,7 @@ Windows Registry Editor Version 5.00
 "UseLegacyToolbar"=dword:00000000
 "DefaultToolbarSize"=dword:0000001c
 "IconLibVersion"=dword:00000539
-"SettingsVersion"=dword:00000009
+"SettingsVersion"=dword:0000000a
 "HideCaptionMenu"=dword:00000000
 "HideNavigation"=dword:00000000
 "ControlState"=dword:00000013
@@ -871,7 +871,7 @@ Windows Registry Editor Version 5.00
 "CustomPresetControlState"=dword:00000003
 "CustomPresetCaption"=dword:00000001
 "StartupPreset"=dword:00000000
-"LastGPUCheck"=dword:00079092
+"LastGPUCheck"=dword:00079e99
 "GPUID1"="10de:2705"
 "GPUID2"="1414:008c"
 "HistoryMaxAgeDays"=dword:0000016d
@@ -889,6 +889,7 @@ Windows Registry Editor Version 5.00
 "SubGlyphCacheMB"=dword:00000040
 "SPRoundedOpaqueBox"=dword:00000000
 "PauseWhenMinimized"=dword:00000000
+"GPUDriver1"="32.0.16.2147"
 
 [HKEY_CURRENT_USER\Software\MPC-HC\MPC-HC\Settings\FullscreenAutoChangeMode]
 "Enable"=dword:00000000
