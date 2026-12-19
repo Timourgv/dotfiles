@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-14T18:04:00.480-00:00",
+	"CreationDate" : "2026-12-19T23:29:56.026-00:00",
 	"Sources" : 
 	[
 		{
@@ -203,6 +203,9 @@
 				},
 				{
 					"PackageIdentifier" : "Microsoft.VSTOR"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.WSL"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.2"
