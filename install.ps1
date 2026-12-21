@@ -45,6 +45,7 @@ param(
     [switch]$SkipMica,
     [switch]$SkipNpp,
     [switch]$SkipQbittorrent,
+    [switch]$SkipVscodium,
     [switch]$ResetWt
 )
 
@@ -460,6 +461,40 @@ if (-not $SkipQbittorrent) {
                 Write-Host "  restored: qBittorrent.ini" -ForegroundColor DarkGray
             }
         }
+    }
+}
+
+# --------------------------------------------------------------------------
+# 13. VSCodium: editor settings (theme, fonts, integrated-terminal profiles)
+# --------------------------------------------------------------------------
+if (-not $SkipVscodium) {
+    if (Get-Process VSCodium -ErrorAction SilentlyContinue) {
+        Write-Host "==> VSCodium is running; skipping its settings (close it and re-run)" -ForegroundColor Yellow
+    } elseif (-not (Test-Path "$env:LOCALAPPDATA\Programs\VSCodium")) {
+        Write-Host "==> VSCodium not installed; skipping its settings (winget install VSCodium.VSCodium, then re-run)" -ForegroundColor Yellow
+    } else {
+        Write-Host "`n==> VSCodium editor settings" -ForegroundColor Cyan
+        $vscUser = "$env:APPDATA\VSCodium\User"
+        New-Item $vscUser -ItemType Directory -Force | Out-Null
+        $vscSettings = Join-Path $vscUser 'settings.json'
+        if (Test-Path $vscSettings) { Copy-Item $vscSettings "$vscSettings.bak" -Force }
+        Copy-Item "$src\configs\vscodium\settings.json" $vscSettings -Force
+        # The repo settings hardcode the Store-build pwsh path of the machine
+        # that exported them; a fresh box gets the winget MSI in Program Files
+        # instead, so repoint the terminal profile at the pwsh that exists.
+        try {
+            $pwshExe = (Get-Command pwsh -ErrorAction SilentlyContinue).Source
+            $vscJson = Get-Content $vscSettings -Raw | ConvertFrom-Json
+            $ps7 = $vscJson.'terminal.integrated.profiles.windows'.PowerShell
+            if ($ps7 -and $pwshExe -and -not (Test-Path $ps7.path)) {
+                $ps7.path = $pwshExe
+                $vscJson | ConvertTo-Json -Depth 32 | Set-Content $vscSettings -Encoding UTF8
+                Write-Host "  repointed the integrated-terminal pwsh profile at $pwshExe" -ForegroundColor DarkGray
+            }
+        } catch {
+            Write-Warning "Could not verify the pwsh path inside the restored VSCodium settings ($($_.Exception.Message))."
+        }
+        Write-Host "  restored: settings.json" -ForegroundColor DarkGray
     }
 }
 

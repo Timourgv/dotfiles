@@ -6,7 +6,8 @@
   One script to restore a whole <b>Windows 11</b> machine: the PowerShell 7 profile and oh-my-posh prompt,
   Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco/scoop app lists,
   MPC-HC/madVR settings, the mpv player config (uosc, thumbfast, memo, subtitle-prefer), a Firefox profile whose extensions install themselves from AMO,
-  Mica for Everyone rules, the Notepad++ config with its Catppuccin Mocha theme, and qBittorrent settings with its custom UI theme.
+  Mica for Everyone rules, the Notepad++ config with its Catppuccin Mocha theme, qBittorrent settings with its custom UI theme, and the VSCodium editor setup
+  (theme, fonts, integrated-terminal profiles).
 </p>
 
 <h6 align="center">
@@ -40,6 +41,7 @@ dotfiles/
 │   ├── mica-for-everyone/ ← Mica for Everyone rules (Store/MSIX settings.json)
 │   ├── notepadplusplus/   ← Notepad++ config + Catppuccin Mocha theme
 │   ├── qbittorrent/       ← qBittorrent.ini + custom UI theme (.qbtheme)
+│   ├── vscodium/          ← VSCodium settings.json (theme, fonts, terminal profiles)
 │   └── firefox/  ← Firefox profile files, extension auto-install policy + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
 └── exports/      ← winget / Chocolatey / Scoop package lists
@@ -67,6 +69,7 @@ Handy switches:
 .\install.ps1 -SkipMica         # skip the Mica for Everyone rules
 .\install.ps1 -SkipNpp          # skip the Notepad++ config/theme restore
 .\install.ps1 -SkipQbittorrent  # skip the qBittorrent settings/theme restore
+.\install.ps1 -SkipVscodium     # skip the VSCodium settings restore
 ```
 
 On a brand-new box without git: install "App Installer" from the Microsoft Store (gives you winget), then `winget install Git.Git`, or just download this repo as a ZIP from GitHub.
@@ -155,6 +158,13 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | `configs/firefox/policies.json` | Firefox enterprise policy: auto-installs the extensions (latest from AMO) into `<Firefox install dir>\distribution\policies.json` |
 | `configs/firefox/violentmonkey/*.user.js` | Violentmonkey userscripts, manual import via the VM dashboard |
 
+### ⌨️ VSCodium
+
+| File | Restore target |
+| --- | --- |
+| `configs/vscodium/settings.json` | `%APPDATA%\VSCodium\User\settings.json` (Catppuccin Mocha theme, CaskaydiaCove Nerd Font Mono 12pt for editor + terminal, pwsh default profile with `-nologo`; a `.bak` is made, and the hardcoded Store-build pwsh path is repointed like the Terminal one) |
+| - | Extensions (Catppuccin, PowerShell, Notepad++ keybindings) install manually from VSCodium's open-vsx marketplace; extensions and keybindings are not part of the repo |
+
 ### 📋 Packages
 
 | File | Restore target |
@@ -234,6 +244,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **Notepad++** (`configs/notepadplusplus/`): the find/replace history and the recent-file list (absolute paths) are stripped from `config.xml` on export; `session.xml` and the `backup/` folder are never exported. `stylers.xml`, `shortcuts.xml` and the theme are pure styling.
 - **qBittorrent** (`configs/qbittorrent/qBittorrent.ini`): the log path (`FileLogger\Path`) and the save-path history are stripped; no WebUI password is stored in the ini (WebUI is disabled). The theme path is replaced with a `%QB_THEME_PATH%` placeholder so no drive letters enter the repo.
 - **Mica for Everyone** (`configs/mica-for-everyone/settings.json`): only process names and color values; nothing personal.
+- **VSCodium** (`configs/vscodium/settings.json`): theme, fonts and integrated-terminal profile paths only; no extensions, keybindings or editor state are stored.
 
 ## ⚠️ Quirks worth knowing
 
@@ -244,7 +255,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **madVR display data is machine-specific**: the calibration/`DisplayModeMeasurements` entries reference this machine's GPU and monitor (RTX 4070 Ti SUPER @ 3440x1440p240). They import harmlessly elsewhere; madVR re-measures per display.
 - **The .reg files are stored UTF-8 in the repo** (diff-friendly); install.ps1 converts them to the UTF-16 `reg.exe` expects on the fly, and export.ps1 converts back.
 - **mpv config lives in `%APPDATA%\mpv`** (the Program Files install cannot host portable_config without admin). uosc keeps itself updated via its official installer; this repo pins only its `uosc.conf` and the single-file scripts (thumbfast, memo, subtitle-prefer).
-- **Close Notepad++, qBittorrent and Mica for Everyone before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run. All three are installed earlier by the package step (winget import + Chocolatey), so on a fresh box they are never running yet — this only matters when re-running on a machine where they are open.
+- **Close Notepad++, qBittorrent, Mica for Everyone and VSCodium before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run. All of them are installed earlier by the package step (winget import + Chocolatey), so on a fresh box they are never running yet — this only matters when re-running on a machine where they are open.
 - **The qBittorrent theme path is portable**: the repo ini stores a `%QB_THEME_PATH%` placeholder; install.ps1 copies the `.qbtheme` next to the ini and expands it, so no drive letters enter the repo.
 - **Firefox JSON payloads are stored pretty-printed**: `handlers.json`, `containers.json` and `extension-preferences.json` are minified one-liners inside the profile; export.ps1 re-serializes them (`ConvertFrom-Json | ConvertTo-Json`) so `git diff` stays line-based. Firefox reads either format on restore, and install.ps1 just copies the file as-is.
 

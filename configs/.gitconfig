@@ -1,5 +1,13 @@
 [core]
 	editor = 'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin
+	pager = delta
 [user]
 	email = 55139207+Timourgv@users.noreply.github.com
 	name = Timourgv
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	side-by-side = true
+	line-numbers = true
+[merge]
+	conflictStyle = zdiff3

@@ -45,6 +45,9 @@ Copy-IntoRepo $PROFILE 'configs/Microsoft.PowerShell_profile.ps1'
 Copy-IntoRepo "$HOME\Documents\PowerShell\powershell.config.json" 'configs/powershell.config.json'
 Copy-IntoRepo "$HOME\Documents\PowerShell\install-wt-schemes.ps1" 'configs/install-wt-schemes.ps1'
 
+# VSCodium editor settings (theme, fonts, integrated-terminal profiles)
+Copy-IntoRepo "$env:APPDATA\VSCodium\User\settings.json" 'configs/vscodium/settings.json'
+
 # oh-my-posh: fallback theme + the custom themes pack
 Copy-IntoRepo "$HOME\Documents\PowerShell\themes\catppuccin.omp.json" 'configs/catppuccin.omp.json'
 New-Item "$dst\themes" -ItemType Directory -Force | Out-Null
