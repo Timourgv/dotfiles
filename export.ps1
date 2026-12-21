@@ -206,6 +206,14 @@ if ($prof) {
     foreach ($f in @('prefs.js','containers.json','handlers.json','extension-preferences.json')) {
         Copy-IntoRepo (Join-Path $prof.FullName $f) "configs/firefox/$f"
     }
+    # pretty-print minified Firefox JSON payloads so git diffs are line-based
+    foreach ($j in @('handlers.json','containers.json','extension-preferences.json')) {
+        $jp = Join-Path $dst "configs\\firefox\\$j"
+        if (Test-Path $jp) {
+            $pretty = Get-Content $jp -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 100
+            Set-Content $jp $pretty -Encoding UTF8
+        }
+    }
     # strip Sync account/identity lines and any user paths from prefs.js
     $pf = Join-Path $dst 'configs\firefox\prefs.js'
     if (Test-Path $pf) {
