@@ -77,10 +77,13 @@ After changing your profile, Terminal settings, installed apps, ...:
 
 ```powershell
 cd (git clone path)\dotfiles
+git pull
 .\export.ps1
 git diff
 git add -A; git commit -m 'Sync dotfiles'; git push
 ```
+
+`git pull` first keeps local and remote from diverging into a surprise merge; `git diff` reviews what the export staged (the Firefox JSONs are stored pretty-printed, so their diffs are line-based).
 
 ## 📦 What each file restores
 
@@ -243,5 +246,6 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **mpv config lives in `%APPDATA%\mpv`** (the Program Files install cannot host portable_config without admin). uosc keeps itself updated via its official installer; this repo pins only its `uosc.conf` and the single-file scripts (thumbfast, memo, subtitle-prefer).
 - **Close Notepad++, qBittorrent and Mica for Everyone before restoring**: each rewrites its settings on exit and would clobber the restored files; install.ps1 warns and skips while they run. All three are installed earlier by the package step (winget import + Chocolatey), so on a fresh box they are never running yet — this only matters when re-running on a machine where they are open.
 - **The qBittorrent theme path is portable**: the repo ini stores a `%QB_THEME_PATH%` placeholder; install.ps1 copies the `.qbtheme` next to the ini and expands it, so no drive letters enter the repo.
+- **Firefox JSON payloads are stored pretty-printed**: `handlers.json`, `containers.json` and `extension-preferences.json` are minified one-liners inside the profile; export.ps1 re-serializes them (`ConvertFrom-Json | ConvertTo-Json`) so `git diff` stays line-based. Firefox reads either format on restore, and install.ps1 just copies the file as-is.
 
 <h6 align="center">Made with 💜 and Catppuccin Frappe</h6>
