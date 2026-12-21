@@ -498,9 +498,9 @@
   {
     "id": "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}",
     "name": "Augmented Steam",
-    "version": "6.0.0",
+    "version": "6.0.1",
     "type": "extension",
     "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5429417/augmented_steam-6.0.0.xpi"
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5439656/augmented_steam-6.0.1.xpi"
   }
 ]
