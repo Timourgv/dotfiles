@@ -22,7 +22,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/PowerShell-7.7-8caaee?style=for-the-badge&labelColor=303446&logo=powershell&logoColor=c6d0f5" alt="PowerShell 7.7"/>
   <img src="https://img.shields.io/badge/Windows-11-ca9ee6?style=for-the-badge&labelColor=303446&logo=windows11&logoColor=c6d0f5" alt="Windows 11"/>
-  <img src="https://img.shields.io/badge/Catppuccin-Frappe-f4b8e4?style=for-the-badge&labelColor=303446" alt="Catppuccin Frappe"/>
+  <img src="https://img.shields.io/badge/Catppuccin-Mocha-f5c2e7?style=for-the-badge&labelColor=303446" alt="Catppuccin Mocha"/>
   <img src="https://img.shields.io/badge/oh--my--posh-prompt-a6d189?style=for-the-badge&labelColor=303446" alt="oh-my-posh"/>
   <img src="https://img.shields.io/badge/packages-winget%20%2F%20choco%20%2F%20scoop-ef9f76?style=for-the-badge&labelColor=303446" alt="winget, choco and scoop"/>
 </p>
@@ -248,4 +248,4 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 - **The qBittorrent theme path is portable**: the repo ini stores a `%QB_THEME_PATH%` placeholder; install.ps1 copies the `.qbtheme` next to the ini and expands it, so no drive letters enter the repo.
 - **Firefox JSON payloads are stored pretty-printed**: `handlers.json`, `containers.json` and `extension-preferences.json` are minified one-liners inside the profile; export.ps1 re-serializes them (`ConvertFrom-Json | ConvertTo-Json`) so `git diff` stays line-based. Firefox reads either format on restore, and install.ps1 just copies the file as-is.
 
-<h6 align="center">Made with 💜 and Catppuccin Frappe</h6>
+<h6 align="center">Made with 💜 and Catppuccin Mocha</h6>
