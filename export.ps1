@@ -2,7 +2,7 @@
 # export.ps1 - Sync the live machine's settings INTO this repo clone
 # ==============================================================================
 # Run from a clone of the dotfiles repo whenever the local setup changed:
-#   .\export.ps1           # copy configs + refresh winget/choco/scoop exports
+#   .\export.ps1           # copy configs + refresh winget/choco exports
 #   .\export.ps1 -NoExports# configs only
 # Afterwards: review the diff, then 'git add -A; git commit; git push'.
 #
@@ -275,10 +275,6 @@ if (-not $NoExports) {
     if (Get-Command choco -ErrorAction SilentlyContinue) {
         choco export --output-file="$dst\exports\ChocolateyList.config" | Out-Null
         Write-Host "  updated: exports/ChocolateyList.config" -ForegroundColor Green
-    }
-    if (Get-Command scoop -ErrorAction SilentlyContinue) {
-        scoop export | Out-File "$dst\exports\scoop-packages.json" -Encoding utf8
-        Write-Host "  updated: exports/scoop-packages.json" -ForegroundColor Green
     }
 }
 

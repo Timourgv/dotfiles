@@ -3,7 +3,7 @@
 # ==============================================================================
 # Restores: PowerShell 7 profile + execution policy, oh-my-posh themes,
 # Windows Terminal (settings + Catppuccin schemes), git config, fastfetch
-# config, Nerd Font, the winget/choco/scoop package exports, MPC-HC/madVR
+# config, Nerd Font, the winget/choco package exports, MPC-HC/madVR
 # settings (HKCU registry) and Firefox profile files (scrubbed), plus a
 # Firefox enterprise policy that auto-installs the extensions (latest from
 # AMO).
@@ -117,7 +117,7 @@ if (-not (Get-Command pwsh -ErrorAction SilentlyContinue)) {
 }
 
 # --------------------------------------------------------------------------
-# 2. Packages: winget import, Chocolatey (elevated), Scoop (non-admin only)
+# 2. Packages: winget import, Chocolatey (elevated)
 # --------------------------------------------------------------------------
 if (-not $SkipPackages) {
     if (Get-Command winget -ErrorAction SilentlyContinue) {
@@ -135,20 +135,6 @@ if (-not $SkipPackages) {
         Invoke-Elevated "choco install `"$src\exports\ChocolateyList.config`" -y" | Out-Null
     } else {
         Write-Warning "Chocolatey unavailable - skipping its packages."
-    }
-
-    if (Test-IsAdmin) {
-        Write-Warning "Running elevated: skipping Scoop (it must be installed from a normal window)."
-    } else {
-        if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
-            Write-Host "`n==> Installing Scoop" -ForegroundColor Cyan
-            Invoke-RestMethod -Uri https://get.scoop.dev | Invoke-Expression
-            $env:Path += ";$HOME\scoop\shims"
-        }
-        if (Get-Command scoop -ErrorAction SilentlyContinue) {
-            Write-Host "`n==> scoop import" -ForegroundColor Cyan
-            scoop import "$src\exports\scoop-packages.json"
-        }
     }
 }
 

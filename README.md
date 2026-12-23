@@ -4,7 +4,7 @@
 
 <p align="center">
   One script to restore a whole <b>Windows 11</b> machine: the PowerShell 7 profile and oh-my-posh prompt,
-  Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco/scoop app lists,
+  Windows Terminal with Catppuccin schemes, git and fastfetch config, the winget/choco app lists,
   MPC-HC/madVR settings, the mpv player config (uosc, thumbfast, memo, subtitle-prefer), a Firefox profile whose extensions install themselves from AMO,
   Mica for Everyone rules, the Notepad++ config with its Catppuccin Mocha theme, qBittorrent settings with its custom UI theme, and the VSCodium editor setup
   (theme, fonts, integrated-terminal profiles).
@@ -25,7 +25,7 @@
   <img src="https://img.shields.io/badge/Windows-11-ca9ee6?style=for-the-badge&labelColor=303446&logo=windows11&logoColor=c6d0f5" alt="Windows 11"/>
   <img src="https://img.shields.io/badge/Catppuccin-Mocha-f5c2e7?style=for-the-badge&labelColor=303446" alt="Catppuccin Mocha"/>
   <img src="https://img.shields.io/badge/oh--my--posh-prompt-a6d189?style=for-the-badge&labelColor=303446" alt="oh-my-posh"/>
-  <img src="https://img.shields.io/badge/packages-winget%20%2F%20choco%20%2F%20scoop-ef9f76?style=for-the-badge&labelColor=303446" alt="winget, choco and scoop"/>
+  <img src="https://img.shields.io/badge/packages-winget%20%2F%20choco-ef9f76?style=for-the-badge&labelColor=303446" alt="winget and choco"/>
 </p>
 
 ## 📁 Repo layout
@@ -44,7 +44,7 @@ dotfiles/
 │   ├── vscodium/          ← VSCodium settings.json (theme, fonts, terminal profiles)
 │   └── firefox/  ← Firefox profile files, extension auto-install policy + Violentmonkey userscripts
 ├── themes/       ← Catppuccin oh-my-posh themes (custom prompt pack)
-└── exports/      ← winget / Chocolatey / Scoop package lists
+└── exports/      ← winget / Chocolatey package lists
 ```
 
 ## 🚀 Fresh install
@@ -171,7 +171,6 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 | --- | --- |
 | `exports/winget.json` | `winget import` (apps list) |
 | `exports/ChocolateyList.config` | `choco install` (elevated) |
-| `exports/scoop-packages.json` | `scoop import` |
 
 **Not in the repo:** modules (`Terminal-Icons`, `Microsoft.WinGet.Client` installed on demand), the Nerd Font file (install.ps1 installs CaskaydiaCove automatically via `oh-my-posh font install`), the remembered theme pointer `~\Documents\PowerShell\.posh-theme` (recreated from `-Flavor`/`-PromptTheme`, default `catppuccin_mocha`), and all personal Firefox data: logins, cookies, history, Sync account identity, and Violentmonkey script values (forum logins etc.). The mpv player binary and the uosc addon code are not in the repo either (both installed by their official installers); mpv watch-later files and playback history never enter the repo. Notepad++ sessions/backups and qBittorrent logs/torrent state (`BT_backup`) never enter the repo either.
 
@@ -227,7 +226,6 @@ New-Item 'C:\Program Files\Mozilla Firefox\distribution' -ItemType Directory -Fo
 Copy-Item "$src\configs\firefox\policies.json" 'C:\Program Files\Mozilla Firefox\distribution\policies.json' -Force
 winget import -i "$src\exports\winget.json"
 choco install "$src\exports\ChocolateyList.config" -y
-scoop import "$src\exports\scoop-packages.json"
 ```
 
 </details>
@@ -248,7 +246,7 @@ Nothing personal is meant to live in this repo. `export.ps1` re-applies these ru
 
 ## ⚠️ Quirks worth knowing
 
-- **Scoop refuses admin.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
+- **Non-elevated by design.** Run install.ps1 from a normal (non-elevated) window; only the Chocolatey part self-elevates.
 - **Portable theme fallback.** The fallback theme lives in `~\Documents\PowerShell\themes\` next to the theme pack, so nothing depends on a specific drive letter (this used to be `D:\Backup\`).
 - **Windows Terminal schemes** are injected into the existing `settings.json` by `configs/install-wt-schemes.ps1`, so they survive Terminal updates; the full settings file is only applied with `-ResetWt` (a `.bak` is made first).
 - **Close Firefox before restoring** its profile files; install.ps1 warns and skips if Firefox is running. A `.bak` of each overwritten file is made in the profile folder.
