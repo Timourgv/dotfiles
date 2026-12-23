@@ -92,7 +92,7 @@ git add -A; git commit -m 'Sync dotfiles'; git push
 
 - **Non-elevated by design.** Only the Chocolatey part self-elevates.
 - **Close the apps before restoring** (Firefox, Notepad++, qBittorrent, Mica for Everyone, VSCodium): they rewrite settings on exit and would clobber the restored files; install.ps1 warns and skips while they run. On a fresh box they are never running yet.
-- **Portable theme fallback**: the fallback prompt theme lives in `~\Documents\PowerShell\themes\` next to the theme pack - nothing depends on a drive letter.
+- **Prompt themes ship with the repo**: install.ps1 restores all four `themes/catppuccin_*.omp.json` flavors (plus a single-file fallback) into `~\Documents\PowerShell\themes\` and points `.posh-theme` at the `-Flavor` pick - nothing depends on a drive letter.
 - **madVR display data is machine-specific** (this machine: RTX 4070 Ti SUPER @ 3440x1440p240). It imports harmlessly elsewhere; madVR re-measures per display.
 
 <h6 align="center">Made with 💜 and Catppuccin Mocha</h6>
