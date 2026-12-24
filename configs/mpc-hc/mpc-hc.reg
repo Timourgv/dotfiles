@@ -567,7 +567,7 @@ Windows Registry Editor Version 5.00
 "DefaultVideoFrame"=dword:00000004
 "KeepAspectRatio"=dword:00000001
 "CompMonDeskARDiff"=dword:00000000
-"Volume"=dword:0000005f
+"Volume"=dword:00000064
 "Balance"=dword:00000000
 "VolumeStep"=dword:00000005
 "SpeedStep"=dword:00000000
@@ -663,7 +663,7 @@ Windows Registry Editor Version 5.00
 "SPVerPos"=dword:0000005a
 "SubtitleARCompensation"=dword:00000001
 "SubDelayInterval"=dword:000001f4
-"EnableSubtitles"=dword:00000001
+"EnableSubtitles"=dword:00000000
 "PreferForcedDefaultSubtitles"=dword:00000001
 "PrioritizeExternalSubtitles"=dword:00000001
 "DisableInternalSubtitles"=dword:00000000

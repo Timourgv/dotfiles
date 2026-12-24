@@ -64,6 +64,10 @@
       "magnolia@12.34": {
         "installation_mode": "normal_installed",
         "install_url": "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.0.3.xpi"
+      },
+      "github-forks-addon@musicallyut.in": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/lovely-forks/latest.xpi"
       }
     }
   }

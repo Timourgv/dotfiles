@@ -328,28 +328,12 @@
     "source": "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.0.3.xpi"
   },
   {
-    "id": "uBlock0@raymondhill.net",
-    "name": "uBlock Origin",
-    "version": "1.77.4",
-    "type": "extension",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi"
-  },
-  {
     "id": "plasma-browser-integration@kde.org",
     "name": "Plasma Integration",
     "version": "2.2.1",
     "type": "extension",
     "enabled": false,
     "source": "https://addons.mozilla.org/firefox/downloads/file/5353001/plasma_integration-2.2.1.xpi"
-  },
-  {
-    "id": "addon@darkreader.org",
-    "name": "Dark Reader",
-    "version": "4.9.137",
-    "type": "extension",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi"
   },
   {
     "id": "firefox-integration@abdownloadmanager.com",
@@ -382,6 +366,38 @@
     "type": "extension",
     "enabled": true,
     "source": "https://archive.mozilla.org/pub/system-addons/newtab/newtab-164.0.0-build1/newtab.xpi"
+  },
+  {
+    "id": "{5cce4ab5-3d47-41b9-af5e-8203eea05245}",
+    "name": "Control Panel for Twitter",
+    "version": "4.99.9",
+    "type": "extension",
+    "enabled": false,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5413028/control_panel_for_twitter-4.99.9.xpi"
+  },
+  {
+    "id": "langpack-en-GB@firefox.mozilla.org",
+    "name": "Language: English (GB)",
+    "version": "162.0.20261218.144139",
+    "type": "locale",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5428484/english_gb_language_pack-162.0.20261218.144139.xpi"
+  },
+  {
+    "id": "langpack-fr@firefox.mozilla.org",
+    "name": "Language: Français (French)",
+    "version": "162.0.20261218.144139",
+    "type": "locale",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5428442/francais_language_pack-162.0.20261218.144139.xpi"
+  },
+  {
+    "id": "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}",
+    "name": "Augmented Steam",
+    "version": "6.0.2",
+    "type": "extension",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5445550/augmented_steam-6.0.2.xpi"
   },
   {
     "id": "formautofill@mozilla.org",
@@ -472,35 +488,19 @@
     "source": null
   },
   {
-    "id": "{5cce4ab5-3d47-41b9-af5e-8203eea05245}",
-    "name": "Control Panel for Twitter",
-    "version": "4.99.9",
-    "type": "extension",
-    "enabled": false,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5413028/control_panel_for_twitter-4.99.9.xpi"
-  },
-  {
-    "id": "langpack-en-GB@firefox.mozilla.org",
-    "name": "Language: English (GB)",
-    "version": "162.0.20261218.144139",
-    "type": "locale",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5428484/english_gb_language_pack-162.0.20261218.144139.xpi"
-  },
-  {
-    "id": "langpack-fr@firefox.mozilla.org",
-    "name": "Language: Français (French)",
-    "version": "162.0.20261218.144139",
-    "type": "locale",
-    "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5428442/francais_language_pack-162.0.20261218.144139.xpi"
-  },
-  {
-    "id": "{1be309c5-3e4f-4b99-927d-bb500eb4fa88}",
-    "name": "Augmented Steam",
-    "version": "6.0.1",
+    "id": "addon@darkreader.org",
+    "name": "Dark Reader",
+    "version": "4.9.138",
     "type": "extension",
     "enabled": true,
-    "source": "https://addons.mozilla.org/firefox/downloads/file/5439656/augmented_steam-6.0.1.xpi"
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5448875/darkreader-4.9.138.xpi"
+  },
+  {
+    "id": "uBlock0@raymondhill.net",
+    "name": "uBlock Origin",
+    "version": "1.78.2",
+    "type": "extension",
+    "enabled": true,
+    "source": "https://addons.mozilla.org/firefox/downloads/file/5456990/ublock_origin-1.78.2.xpi"
   }
 ]
